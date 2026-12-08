@@ -26,6 +26,7 @@ jobs:
       DATABASE_URL: postgres://postgres:postgres@127.0.0.1:5432/koledar365_test
       PDFTOPPM_BIN: /usr/bin/pdftoppm
       PYTHON_BIN: /usr/bin/python3
+      GA4_MEASUREMENT_ID: ${{ vars.GA4_MEASUREMENT_ID }}
     steps:
       - uses: actions/checkout@v4
       - name: Use the official HTTPS Ubuntu archive
