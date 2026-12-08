@@ -8,6 +8,7 @@ test('cookie consent appears without advertising before the main script loads', 
     if (sessionStorage.getItem('notice-test-reset') === 'done') return;
     localStorage.removeItem(key);
     localStorage.removeItem('k365.consent');
+    localStorage.removeItem('k365.analytics-consent');
     sessionStorage.setItem('notice-test-reset', 'done');
   }, noticeKey);
 
@@ -24,7 +25,7 @@ test('cookie consent appears without advertising before the main script loads', 
     const notice = page.locator('#storage-notice');
     await expect(notice).toBeVisible();
     await expect(notice.getByRole('link', { name: 'Politika piškotkov' })).toHaveAttribute('href', '/piskotki/');
-    await expect(notice.locator('button')).toHaveCount(2);
+    await expect(notice.locator('button')).toHaveCount(3);
     await expect(page.locator('[data-advertising-stage], [data-sponsored-link]')).toHaveCount(0);
 
     const layout = await notice.evaluate(bar => {
@@ -56,6 +57,7 @@ test('cookie consent appears without advertising before the main script loads', 
 test('closing this page and allowing the city are separate actions', async ({ page }) => {
   await page.addInitScript(key => {
     localStorage.removeItem(key);
+    localStorage.removeItem('k365.analytics-consent');
   }, noticeKey);
   await page.goto('/piskotki/');
   const notice = page.locator('#storage-notice');
@@ -68,16 +70,18 @@ test('closing this page and allowing the city are separate actions', async ({ pa
   await notice.getByRole('button', { name: 'Zapri obvestilo na tej strani' }).click();
 
   const opener = page.locator('main [data-cookie-open]').first();
-  const dialog = page.getByRole('dialog', { name: 'Pomnjenje izbranega mesta' });
+  const dialog = page.getByRole('dialog', { name: 'Nastavitve zasebnosti' });
   await opener.click();
   const checkbox = dialog.getByRole('checkbox', { name: 'Zapomni si izbrano mesto' });
-  await expect(dialog.getByRole('checkbox')).toHaveCount(1);
+  await expect(dialog.getByRole('checkbox')).toHaveCount(2);
   await expect(checkbox).not.toBeChecked();
+  await expect(dialog.getByRole('checkbox', { name: 'Dovoli analitiko obiskov' })).not.toBeChecked();
   await checkbox.check();
-  await dialog.getByRole('button', { name: 'Shrani izbiro' }).click();
+  await dialog.getByRole('button', { name: 'Shrani nastavitve' }).click();
   await expect(dialog).toBeHidden();
   await expect(opener).toBeFocused();
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem('k365.consent')).preferences)).toBe(true);
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('k365.analytics-consent')).allowed)).toBe(false);
 
   await page.evaluate(() => {
     localStorage.setItem('k365.city', JSON.stringify('maribor'));

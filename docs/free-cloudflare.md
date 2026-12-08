@@ -10,6 +10,8 @@ Cloudflare Pages configuration: production branch main, build command `node scri
 
 Production release order: wait for `Prepare verified Pages publication` to finish and commit its verified `site/` snapshot to `main`, then verify the Cloudflare Pages production deployment for that snapshot. A Pages build triggered before the generated snapshot reaches `main` can publish the previous `site/`; confirm the public URL after deployment before reporting it live.
 
+For the optional, opt-in GA4 integration, set the GitHub Actions repository variable `GA4_MEASUREMENT_ID` to the Koledar365 web data stream ID (`G-...`) before running the production publication workflow. The workflow deliberately stops before building if the ID is missing or malformed. Do not place the public measurement ID in a secret, and do not enable Google Signals or advertising features for this setup.
+
 `script/rebuild_free.rb` rebuilds public HTML from source and editorial JSON, preserves real name lastmod timestamps, checks cached print source versions, refreshes the browser Ruby package only when its deterministic payload changes, and refuses to finalize an incomplete/unverified catalogue. A changed holiday rule requires regeneration and both PDF/WebP checks before publication. Existing print fingerprints do not depend on daily horoscopes.
 
 Rollback uses Cloudflare Pages' previous verified deployment and the matching Git commit. Public content backups are Git history; personal users must export their own JSON/ICS before clearing browser data. No automatic cross-device synchronization is claimed.
