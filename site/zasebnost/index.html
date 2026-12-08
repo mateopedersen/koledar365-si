@@ -27,11 +27,11 @@
 <meta name="twitter:description" content="Preberite, kako Koledar365 varuje zasebnost: lokalni koledarji, podatki ob obisku, piškotki, ponudniki, roki hrambe in vaše pravice po GDPR.">
 <meta name="twitter:image" content="https://koledar365.si/druzabno/pages/330/67c4e8a957c0579bc103.png">
 <meta name="twitter:image:alt" content="Zasebnost">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://koledar365.si/#website","url":"https://koledar365.si/","name":"Koledar365","alternateName":"koledar365.si","inLanguage":"sl-SI","publisher":{"@id":"https://koledar365.si/#organization"}},{"@type":"WebPage","@id":"https://koledar365.si/zasebnost/#webpage","url":"https://koledar365.si/zasebnost/","name":"Zasebnost","description":"Preberite, kako Koledar365 varuje zasebnost: lokalni koledarji, podatki ob obisku, piškotki, ponudniki, roki hrambe in vaše pravice po GDPR.","inLanguage":"sl-SI","isPartOf":{"@id":"https://koledar365.si/#website"},"publisher":{"@id":"https://koledar365.si/#organization"},"dateModified":"2026-11-24T01:07:43Z"},{"@type":"Organization","@id":"https://koledar365.si/#organization","name":"Koledar365","url":"https://koledar365.si/","email":"koledar365@gmail.com"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Domov","item":"https://koledar365.si/"},{"@type":"ListItem","position":2,"name":"Zasebnost","item":"https://koledar365.si/zasebnost/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://koledar365.si/#website","url":"https://koledar365.si/","name":"Koledar365","alternateName":"koledar365.si","inLanguage":"sl-SI","publisher":{"@id":"https://koledar365.si/#organization"}},{"@type":"WebPage","@id":"https://koledar365.si/zasebnost/#webpage","url":"https://koledar365.si/zasebnost/","name":"Zasebnost","description":"Preberite, kako Koledar365 varuje zasebnost: lokalni koledarji, podatki ob obisku, piškotki, ponudniki, roki hrambe in vaše pravice po GDPR.","inLanguage":"sl-SI","isPartOf":{"@id":"https://koledar365.si/#website"},"publisher":{"@id":"https://koledar365.si/#organization"},"dateModified":"2026-12-08T17:33:23Z"},{"@type":"Organization","@id":"https://koledar365.si/#organization","name":"Koledar365","url":"https://koledar365.si/","email":"koledar365@gmail.com"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Domov","item":"https://koledar365.si/"},{"@type":"ListItem","position":2,"name":"Zasebnost","item":"https://koledar365.si/zasebnost/"}]}]}</script>
 
 
 
-<link rel="stylesheet" href="/assets/web-1bc0c85b6f580e33.css">
+<link rel="stylesheet" href="/assets/web-ca6bffb734a7b924.css">
 
 
 
@@ -572,9 +572,10 @@
       <p>Vaša zasebnost</p>
       <h2 id="storage-title">Kako uporabljamo shrambo brskalnika</h2>
     </div>
-    <p id="storage-description" class="storage-notice__description">Vaši koledarski vnosi in nastavitve ostanejo v tem brskalniku. Oglasnih in analitičnih piškotkov ne uporabljamo.</p>
+    <p id="storage-description" class="storage-notice__description">Koledarski vnosi ostanejo v tem brskalniku. Analitika obiskov se vklopi samo z vašim dovoljenjem.</p>
     <div class="storage-notice__actions">
       <a href="/piskotki/">Politika piškotkov</a>
+      <button type="button" data-cookie-open>Nastavitve</button>
       <button type="button" data-storage-dismiss>
         <svg viewbox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
         Zapri obvestilo
@@ -588,23 +589,25 @@
 
 <dialog class="cookie-preferences-dialog" aria-labelledby="cookie-settings-title">
   <form>
-    <h2 id="cookie-settings-title">Pomnjenje izbranega mesta</h2>
-    <p>Izbrano mesto za fotografijo in vremensko napoved lahko ta brskalnik hrani do 180 dni.</p>
+    <h2 id="cookie-settings-title">Nastavitve zasebnosti</h2>
+    <p>Vsako neobvezno možnost lahko posebej vklopite ali izklopite. Nastavitve lahko kadar koli spremenite.</p>
     <label><input id="cookie-preferences" type="checkbox" autofocus> Zapomni si izbrano mesto</label>
+    <p>Če dovolite analitiko, Google Analytics meri oglede strani in obiske za prikaz statistike Koledar365. Oglaševalske funkcije so izklopljene.</p>
+    <label><input id="cookie-analytics" type="checkbox"> Dovoli analitiko obiskov</label>
     <p class="cookie-preferences-status" role="status" hidden></p>
     <div class="cookie-preferences-actions">
       <button type="button" data-cookie-cancel>Prekliči</button>
-      <button type="submit">Shrani izbiro</button>
+      <button type="submit">Shrani nastavitve</button>
     </div>
     <a href="/piskotki/">Politika piškotkov</a>
   </form>
 </dialog>
-<script id="cookie-preferences-runtime" type="module" async src="/cookie-preferences.mjs?v=20261124-layout"></script>
+<script id="cookie-preferences-runtime" type="module" async src="/cookie-preferences.mjs?v=20261208-analytics" data-ga4-measurement-id="G-12PPY2LJ85"></script>
 <!-- END app/views/layouts/_cookies.html.erb -->
 <main id="vsebina" tabindex="-1"><!-- BEGIN app/views/pages/_privacy_free.html.erb
 --><section class="privacy-hero" aria-labelledby="privacy-title">
   <div class="privacy-hero__copy">
-    <p class="privacy-kicker"><span></span> ZASEBNOST · POSODOBLJENO 22.11.2026</p>
+    <p class="privacy-kicker"><span></span> ZASEBNOST · POSODOBLJENO 8.12.2026</p>
     <h1 id="privacy-title">Vaši načrti. <em>Vaša zasebnost.</em>
 </h1>
     <p class="privacy-hero__lead">Preprosto in pregledno: kaj ostane v vašem brskalniku, katere zahteve prejme ponudnik gostovanja, kako dolgo se podatki hranijo in kako uveljavite svoje pravice.</p>
@@ -712,7 +715,13 @@
 <div>
 <h3>Tehnični podatki ob obisku</h3>
 <p>Cloudflare, ki dostavlja in varuje spletno mesto, pri zahtevah obdela IP-naslov, čas, zahtevani naslov, podatke brskalnika, vrsto zahteve in odziv. Parametri v naslovu strani so del zahteve; lokalno shranjeni osebni načrti in fotografije podprtih orodij se pri običajnem obisku ne priložijo. Pravna podlaga za varnost in zanesljivo delovanje je zakoniti interes upravljavca (člen 6(1)(f) GDPR). Ob napaki lahko brskalnik Cloudflareju pošlje poročilo o napaki omrežne povezave; Cloudflare navaja, da IP obdela v pomnilniku med obravnavo poročila in ga v tej poti ne beleži.</p>
-<span class="privacy-data-card__basis">Oglasnih in analitičnih piškotkov ne uporabljamo.</span>
+<span class="privacy-data-card__basis">Oglasnega merjenja ne uporabljamo; obiskovno analitiko naložimo samo po vašem dovoljenju.</span>
+</div></article>
+        <article class="privacy-data-card"><div class="privacy-data-card__icon privacy-tone--blue"><svg class="ui-icon icon-clock" viewbox="0 0 64 64" width="24" height="24" aria-hidden="true" focusable="false" xmlns:xlink="http://www.w3.org/1999/xlink"><use href="/visuals/ui-material-v3.228ee48e131f03b3.svg#clock" xlink:href="/visuals/ui-material-v3.228ee48e131f03b3.svg#clock"></use></svg></div>
+<div>
+<h3>Google Analytics – samo z vašim dovoljenjem</h3>
+<p>Če v nastavitvah zasebnosti izrecno dovolite analitiko, Google Analytics prejme ogledano pot strani brez parametrov poizvedbe ter samo izvorno domeno napotitvene strani in osnovne podatke o brskalniku ter napravi. Tako lahko uredništvo spremlja obiske in aktivne uporabnike. Vrednosti iz osebnih koledarskih vnosov ne pošiljamo. Piškotka <code>_ga</code> in <code>_ga_*</code> sta omejena na 60 dni, rok pa se ob obisku ne podaljšuje; izbiro dovoljenja hranimo lokalno do 180 dni. Google Signals, oglaševalske funkcije in personalizacija so izklopljeni. Če analitiko zavrnete ali prekličete, se nadaljnje merjenje ustavi. Google pojasnjuje zbiranje v <a href="https://support.google.com/analytics/answer/6004245?hl=sl">informacijah o varovanju podatkov</a>, obravnavo IP-naslovov obiskovalcev iz EU pa v <a href="https://support.google.com/analytics/answer/12017362?hl=sl">navodilih za EU</a>; preberite tudi njegovo <a href="https://policies.google.com/privacy?hl=sl">politiko zasebnosti</a>.</p>
+<span class="privacy-data-card__basis">Izrecna privolitev; sprememba kadar koli v nastavitvah piškotkov</span>
 </div></article>
         <article class="privacy-data-card"><div class="privacy-data-card__icon privacy-tone--ink"><svg class="ui-icon icon-note" viewbox="0 0 64 64" width="24" height="24" aria-hidden="true" focusable="false" xmlns:xlink="http://www.w3.org/1999/xlink"><use href="/visuals/ui-material-v3.228ee48e131f03b3.svg#note" xlink:href="/visuals/ui-material-v3.228ee48e131f03b3.svg#note"></use></svg></div>
 <div>
@@ -742,6 +751,12 @@
 <h3>Google Forms in Gmail</h3>
 <p>Google gosti kontaktni obrazec in hrani oddane odgovore v računu uredništva. Naslov <a href="mailto:koledar365@gmail.com">koledar365@gmail.com</a> prejema obvestila o novih odgovorih in neposredno e-pošto. Do odgovorov dostopa uredništvo; ne objavljamo jih kot javne rezultate. Google lahko pri odprtju obrazca obdela IP-naslov in podatke brskalnika ter uporabi svoje varnostne mehanizme. Njegove storitve so globalne; veljajo njegova pravila obdelave in prenosov. Če ne želite uporabiti Google Forms, lahko sporočilo pošljete s svojim poštnim programom.</p>
 <a href="https://policies.google.com/privacy?hl=sl">Googlova politika zasebnosti</a>
+</div>
+</div>
+        <div>
+<span class="privacy-provider-list__symbol privacy-tone--red"><svg class="ui-icon icon-clock" viewbox="0 0 64 64" width="24" height="24" aria-hidden="true" focusable="false" xmlns:xlink="http://www.w3.org/1999/xlink"><use href="/visuals/ui-material-v3.228ee48e131f03b3.svg#clock" xlink:href="/visuals/ui-material-v3.228ee48e131f03b3.svg#clock"></use></svg></span><div>
+<h3>Google Analytics</h3>
+<p>Google Analytics prejme statistiko ogledov strani samo po vaši ločeni privolitvi za analitiko. Parametre poizvedbe odstranimo iz naslova strani, napotitveni naslov pa omejimo na izvorno domeno. Po Googlovih navedbah se IP-naslovi obiskovalcev iz EU ne beležijo ali shranjujejo: uporabijo se za približno določitev lokacije in se nato zavržejo. Google Signals, oglaševalska personalizacija in povezane oglaševalske funkcije so izklopljeni. Več je v <a href="https://support.google.com/analytics/answer/12017362?hl=sl">Googlovih navodilih za EU</a> in njegovi <a href="https://policies.google.com/privacy?hl=sl">politiki zasebnosti</a>.</p>
 </div>
 </div>
         <div>
@@ -786,7 +801,7 @@
 <span class="privacy-kicker">VAŠ NADZOR</span><h2>Pravice in kako jih uveljavite</h2>
 </div>
 </div>
-      <p>Če obdelujemo vaše osebne podatke, lahko pod pogoji GDPR zahtevate dostop, popravek, izbris, omejitev obdelave ali prenosljivost. Obdelavi, ki temelji na zakonitem interesu, lahko ugovarjate. Privolitev za pomnjenje mesta lahko kadar koli prekličete v <button class="privacy-inline-button" type="button" data-cookie-open>nastavitvah piškotkov</button>; preklic ne vpliva na zakonitost obdelave pred preklicem.</p>
+      <p>Če obdelujemo vaše osebne podatke, lahko pod pogoji GDPR zahtevate dostop, popravek, izbris, omejitev obdelave ali prenosljivost. Obdelavi, ki temelji na zakonitem interesu, lahko ugovarjate. Privolitev za pomnjenje mesta ali analitiko lahko kadar koli prekličete v <button class="privacy-inline-button" type="button" data-cookie-open>nastavitvah piškotkov</button>; preklic ne vpliva na zakonitost obdelave pred preklicem.</p>
       <p>Na zahtevo odgovorimo brez nepotrebnega odlašanja, najpozneje v enem mesecu. Če je zahteva zapletena, lahko rok podaljšamo za največ dva dodatna meseca; o podaljšanju in razlogih vas obvestimo v prvem mesecu. Kadar je to potrebno za zaščito podatkov, lahko prosimo za sorazmerno potrditev identitete.</p>
       <div class="privacy-rights-panel">
 <div>
@@ -807,7 +822,7 @@
 </div>
 </div>
       <p>Informacije so pripravljene glede na dejanske funkcije Koledar365 in trenutno veljavne predpise: <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj">Splošna uredba o varstvu podatkov (GDPR)</a>, trenutno prečiščeno besedilo slovenskega <a href="https://pisrs.si/pregledPredpisa?id=ZAKO7959">ZVOP-2</a> ter <a href="https://pisrs.si/pregledPredpisa?id=ZAKO8611">225. člen ZEKom-2</a>, ki ureja shranjevanje podatkov ali dostop do njih v terminalski opremi. Privolitev ni potrebna le za tehnologije, ki so izključno namenjene prenosu sporočila ali nujno potrebne za storitev, ki jo izrecno zahtevate. Pomnjenje mesta vključimo šele po privolitvi.</p>
-      <p>Uradna pojasnila o piškotkih in podobnih tehnologijah so na voljo pri <a href="https://www.ip-rs.si/?id=156">Informacijskem pooblaščencu</a>. Besedilo posodobimo, ko se spremenijo funkcije, ponudniki ali pravila. Zadnja vsebinska posodobitev: <time datetime="2026-11-22">22. november 2026</time>.</p>
+      <p>Uradna pojasnila o piškotkih in podobnih tehnologijah so na voljo pri <a href="https://www.ip-rs.si/?id=156">Informacijskem pooblaščencu</a>. Besedilo posodobimo, ko se spremenijo funkcije, ponudniki ali pravila. Zadnja vsebinska posodobitev: <time datetime="2026-12-08">8. december 2026</time>.</p>
     </section>
   </article>
 </div>
