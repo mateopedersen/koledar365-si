@@ -90,10 +90,12 @@ test('the mobile privacy choice stays a compact, usable bottom ribbon',async({pa
    const box=button.getBoundingClientRect();
    return{visible:box.width>0&&box.height>0,inside:box.top>=bar.top&&box.bottom<=bar.bottom+1};
   });
-  return{height:bar.height,choices};
+  const settings=document.querySelector('#storage-notice [data-cookie-open]')?.getBoundingClientRect();
+  return{height:bar.height,choices,settingsVisible:Boolean(settings?.width&&settings?.height)};
  });
  expect(layout.height).toBeLessThanOrEqual(225);
- expect(layout.choices).toHaveLength(3);
+ expect(layout.choices).toHaveLength(4);
+ expect(layout.settingsVisible).toBe(true);
  expect(layout.choices.every(choice=>choice.visible&&choice.inside)).toBe(true);
  await chooseNecessaryCookies(page);
  await expect(banner).toBeHidden();
