@@ -1,3 +1,4 @@
+<% ga4_measurement_id = ENV.fetch('GA4_MEASUREMENT_ID', '') %>
 <section id="storage-notice" class="storage-notice" aria-labelledby="storage-title" aria-describedby="storage-description" hidden>
   <div class="storage-notice__inner">
     <img class="storage-notice__art" src="/visuals/cookie-privacy.svg" width="88" height="88" alt="">
@@ -5,9 +6,10 @@
       <p>Vaša zasebnost</p>
       <h2 id="storage-title">Kako uporabljamo shrambo brskalnika</h2>
     </div>
-    <p id="storage-description" class="storage-notice__description">Vaši koledarski vnosi in nastavitve ostanejo v tem brskalniku. Oglasnih in analitičnih piškotkov ne uporabljamo.</p>
+    <p id="storage-description" class="storage-notice__description">Vaši osebni koledarski vnosi ostanejo v tem brskalniku. Google Analytics se naloži samo, če ga izrecno dovolite v nastavitvah.</p>
     <div class="storage-notice__actions">
       <a href="/piskotki/">Politika piškotkov</a>
+      <button type="button" data-cookie-open>Nastavitve</button>
       <button type="button" data-storage-dismiss>
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         Zapri obvestilo
@@ -21,15 +23,19 @@
 
 <dialog class="cookie-preferences-dialog" aria-labelledby="cookie-settings-title">
   <form>
-    <h2 id="cookie-settings-title">Pomnjenje izbranega mesta</h2>
-    <p>Izbrano mesto za fotografijo in vremensko napoved lahko ta brskalnik hrani do 180 dni.</p>
+    <h2 id="cookie-settings-title">Nastavitve zasebnosti</h2>
+    <p>Vsako neobvezno možnost lahko posebej vklopite ali izklopite. Nastavitve lahko kadar koli spremenite.</p>
     <label><input id="cookie-preferences" type="checkbox" autofocus> Zapomni si izbrano mesto</label>
+    <% if ga4_measurement_id.match?(/\AG-[A-Z0-9]+\z/) %>
+    <p>Če dovolite analitiko, Google Analytics meri oglede strani in obiske za prikaz statistike Koledar365. Oglaševalske funkcije so izklopljene.</p>
+    <label><input id="cookie-analytics" type="checkbox"> Dovoli analitiko obiskov</label>
+    <% end %>
     <p class="cookie-preferences-status" role="status" hidden></p>
     <div class="cookie-preferences-actions">
       <button type="button" data-cookie-cancel>Prekliči</button>
-      <button type="submit">Shrani izbiro</button>
+      <button type="submit">Shrani nastavitve</button>
     </div>
     <a href="/piskotki/">Politika piškotkov</a>
   </form>
 </dialog>
-<script id="cookie-preferences-runtime" type="module" async src="/cookie-preferences.mjs?v=20261124-layout"></script>
+<script id="cookie-preferences-runtime" type="module" async src="/cookie-preferences.mjs?v=20261208-analytics" data-ga4-measurement-id="<%= ga4_measurement_id %>"></script>
