@@ -90,7 +90,7 @@ test('closing this page and allowing the city are separate actions', async ({ pa
   await opener.click();
   await expect(checkbox).toBeChecked();
   await checkbox.uncheck();
-  await dialog.getByRole('button', { name: 'Shrani izbiro' }).click();
+  await dialog.getByRole('button', { name: 'Shrani nastavitve' }).click();
   await expect(dialog).toBeHidden();
   expect(await page.evaluate(() => localStorage.getItem('k365.city'))).toBeNull();
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem('k365.personal.v1')).notes.test)).toBe('hranimo');
