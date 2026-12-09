@@ -95,3 +95,24 @@ test('closing this page and allowing the city are separate actions', async ({ pa
   expect(await page.evaluate(() => localStorage.getItem('k365.city'))).toBeNull();
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem('k365.personal.v1')).notes.test)).toBe('hranimo');
 });
+
+
+test('analytics consent loads the Google tag through the production security policy', async ({ page }) => {
+  await page.addInitScript(() => localStorage.removeItem('k365.analytics-consent'));
+  const violations = [];
+  await page.exposeFunction('recordAnalyticsCspViolation', uri => violations.push(uri));
+  await page.addInitScript(() => document.addEventListener('securitypolicyviolation', event => {
+    if (/google(?:tagmanager|-[a-z]+)?\.com/.test(event.blockedURI)) window.recordAnalyticsCspViolation(event.blockedURI);
+  }));
+  await page.route('https://www.googletagmanager.com/gtag/js?*', route => route.fulfill({
+    contentType: 'application/javascript', body: 'window.k365GoogleTagLoaded = true;',
+  }));
+  await page.goto('/piskotki/');
+  expect(await page.evaluate(() => window.k365GoogleTagLoaded)).toBeUndefined();
+  await page.locator('main [data-cookie-open]').first().click();
+  const dialog = page.getByRole('dialog', { name: 'Nastavitve zasebnosti' });
+  await dialog.getByRole('checkbox', { name: 'Dovoli analitiko obiskov' }).check();
+  await dialog.getByRole('button', { name: 'Shrani nastavitve' }).click();
+  await expect.poll(() => page.evaluate(() => window.k365GoogleTagLoaded)).toBe(true);
+  expect(violations).toEqual([]);
+});
