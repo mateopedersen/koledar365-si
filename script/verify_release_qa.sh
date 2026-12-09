@@ -42,7 +42,7 @@ pnpm exec playwright test test/browser/city-card.spec.mjs test/browser/global-la
 pnpm exec playwright test test/browser/control-consistency.spec.mjs --grep 'shared controls have consistent'
 pnpm exec playwright test test/browser/ruby-runtime-recovery.spec.mjs --project=webkit --project=iphone-webkit --workers=1
 # Catch cookie migration overlaps before the long site-wide matrix.
-pnpm exec playwright test test/browser/consent-bar.spec.mjs test/browser/education.spec.mjs test/browser/garden-payments.spec.mjs --grep "cookie consent appears|school timetable keeps|payment coverage ends"
+pnpm exec playwright test test/browser/consent-bar.spec.mjs test/browser/education.spec.mjs test/browser/garden-payments.spec.mjs --grep "cookie consent appears|analytics consent loads|school timetable keeps|payment coverage ends"
 QA_WORKERS=1 node script/qa_browser.mjs
 QA_OUT=evidence/qa/css-layout node script/qa_css_layout.mjs
 QA_WORKERS=1 QA_MODE=a11y node script/qa_browser.mjs
