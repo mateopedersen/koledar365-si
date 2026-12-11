@@ -18,8 +18,13 @@ WIDTH,HEIGHT=1440,900
 BLUE,INK,MUTED,RED='#0054b8','#18314f','#647991','#c5253e'
 MONTHS=['Januar','Februar','Marec','April','Maj','Junij','Julij','Avgust','September','Oktober','November','December']
 DAYS=['ponedeljek','torek','sreda','četrtek','petek','sobota','nedelja']
-FONT='/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
-BOLD='/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
+font_dir=Path('/usr/share/fonts/truetype/dejavu')
+FONT=font_dir/'DejaVuSans.ttf'
+BOLD=font_dir/'DejaVuSans-Bold.ttf'
+if not FONT.exists():
+    font_dir=Path('/System/Library/Fonts/Supplemental')
+    FONT=font_dir/'Arial.ttf'
+    BOLD=font_dir/'Arial Bold.ttf'
 
 class Drawing:
     def __init__(self,title):
@@ -29,7 +34,7 @@ class Drawing:
         self.draw.rounded_rectangle((x,y,x+w,y+h),radius=r,fill=fill,outline=stroke,width=2)
         self.svg.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{fill}"'+(f' stroke="{stroke}" stroke-width="2"' if stroke else '')+'/>')
     def text(self,x,y,value,size=18,fill=INK,bold=False,anchor='left'):
-        font=ImageFont.truetype(BOLD if bold else FONT,size)
+        font=ImageFont.truetype(str(BOLD if bold else FONT),size)
         self.draw.text((x,y),value,font=font,fill=fill,anchor={'left':'ls','center':'ms','right':'rs'}[anchor])
         self.svg.append(f'<text x="{x}" y="{y}" font-family="DejaVu Sans, sans-serif" font-size="{size}" font-weight="{700 if bold else 400}" fill="{fill}" text-anchor="'+{'left':'start','center':'middle','right':'end'}[anchor]+'">'+html.escape(value)+'</text>')
     def save(self,stem):
@@ -76,3 +81,45 @@ for i,(category,labels) in enumerate(rows):
 canvas.text(65,834,'Vir: CSD · Preverjeno 21. 10. 2026 · Prikazani so izbrani prejemki.',17,MUTED)
 canvas.text(65,869,'Celoten pregled: koledar365.si/izplacila-socialnih-transferjev/',17,BLUE,True)
 canvas.save('socialni-transferji-2026')
+
+
+def status_graphic(title, subtitle, stem, cards, source):
+    canvas = Drawing(title)
+    canvas.rect(0, 0, WIDTH, 288, '#103457')
+    for index, color in enumerate(('#ffffff', BLUE, RED)):
+        canvas.rect(480*index, 0, 480, 8, color)
+    canvas.text(66, 76, 'KOLEDAR365 / SLOVENIJA', 19, '#c4def4', True)
+    canvas.text(66, 158, title, 50, '#ffffff', True)
+    canvas.text(68, 222, subtitle, 24, '#d7e7f4')
+    for index, (eyebrow, heading, lines) in enumerate(cards):
+        x = 65 + 655*index
+        canvas.rect(x, 338, 620, 398, '#ffffff', 24, '#cbdcea')
+        canvas.rect(x+32, 374, 60, 7, RED if index else BLUE, 3)
+        canvas.text(x+32, 426, eyebrow, 18, BLUE, True)
+        canvas.text(x+32, 507, heading, 44, INK, True)
+        for row, line in enumerate(lines):
+            canvas.text(x+32, 576+36*row, line, 24, MUTED)
+    canvas.text(65, 814, source, 18, MUTED)
+    canvas.text(65, 858, 'Stanje objav: 11. 12. 2026', 18, BLUE, True)
+    canvas.save(stem)
+
+
+carryover = next(event for event in DATA['events'] if event['source_id'] == 'csd' and event['plan_month'] == '2026-12' and event['category'] == 'socialna-pomoc-2')
+day = date.fromisoformat(carryover['date'])
+status_graphic(
+    'Socialni transferji 2027', 'Kaj je potrjeno in kje preveriti naslednje nakazilo',
+    'socialni-transferji-2027', [
+        ('POTRJENO V NAČRTU CSD ZA 2026', f'{day.day}. januar {day.year}', [
+            'Denarna socialna pomoč: II. obdelava', 'Izplačilo po decembrskem načrtu.']),
+        ('CELOTNI NAČRT ZA 2027', 'Čaka na objavo', [
+            'Za nove termine preverite načrt CSD', 'in obvestila svojega centra.']),
+    ], 'Vir: CSD Savinjsko-Šaleška in pregled terminskih planov na GOV.SI.')
+
+status_graphic(
+    'Izplačila pokojnin 2027', 'Kako brati mesečni pregled rokov in objavljenih datumov',
+    'pokojnine-2027', [
+        ('REDNA MESEČNA NAKAZILA', 'Zadnji delovni dan', [
+            'Zakonski rok za redna izplačila.', 'Okvirni pregled je v koledarju.']),
+        ('URADNI RAZPORED ZPIZ', 'Čaka na objavo', [
+            'Točen datum preverite pri ZPIZ.', 'Za prvo nakazilo velja tudi odločba.']),
+    ], 'Vir: ZPIZ in ZPIZ-2, 111. člen.')

@@ -1057,7 +1057,8 @@
         }
       ],
       "period": "Junij in julij",
-      "photo": "lent-2009"
+      "photo": "lent-2009",
+      "planning_year": 2027
     },
     {
       "slug": "festival-idrijske-cipke",
@@ -1082,7 +1083,8 @@
         }
       ],
       "period": "Junij",
-      "photo": "city:idrija"
+      "photo": "city:idrija",
+      "planning_year": 2027
     },
     {
       "slug": "pikin-festival",
@@ -1101,7 +1103,8 @@
           "source_url": "https://www.festival-velenje.si/medijsko-sredisce/sporocila-za-medije/2026/08/417-Pikine-zgodbe-V-mesto-prihaja-37-Pikin-festival"
         }
       ],
-      "photo": "city:velenje"
+      "photo": "city:velenje",
+      "planning_year": 2027
     },
     {
       "slug": "pivo-in-cvetje",
@@ -1120,7 +1123,9 @@
           "source_url": "https://2026.pivo-cvetje.si/"
         }
       ],
-      "photo": "city:lasko"
+      "photo": "city:lasko",
+      "planning_year": 2027,
+      "planning_note": "Turistični urad Laško je napovedal festival za julij 2027. Natančni dnevi še niso objavljeni."
     },
     {
       "slug": "liffe",
@@ -1139,7 +1144,8 @@
           "source_url": "https://cd-cc.si/kultura/film/37-ljubljanski-mednarodni-filmski-festival-liffe"
         }
       ],
-      "photo": "night:ljubljana"
+      "photo": "night:ljubljana",
+      "planning_year": 2027
     },
     {
       "slug": "vilenica",
@@ -1158,7 +1164,8 @@
           "source_url": "https://vilenica.si/en/program/2309/"
         }
       ],
-      "photo": "vilenica"
+      "photo": "vilenica",
+      "planning_year": 2027
     },
     {
       "slug": "jurjevanje",
@@ -1166,7 +1173,7 @@
       "kind": "dediscina",
       "place": "Črnomelj",
       "venue": "Jurjevanjska draga in staro mestno jedro",
-      "source_url": "https://jurjevanje.si/",
+      "source_url": "https://jurjevanje.si/sl/novice/sedem-dni-tradicije-folklore-in-nepozabnih-dozivetij-uspesno-zakljuceno-62-jurjevanje-v-beli-krajini/",
       "source_title": "Jurjevanje v Beli krajini",
       "description": "Jurjevanje v Beli krajini je folklorna prireditev v Črnomlju. Slovenske in tuje skupine predstavljajo plese, glasbo in oblačilno dediščino.",
       "visit": "Folklorni festival in pomladne šege ob svetem Juriju sta povezana po izročilu, a imata ločena termina. Festivalu sledite po objavah organizatorja v Črnomlju.",
@@ -1178,7 +1185,9 @@
         }
       ],
       "period": "Junij",
-      "photo": "city:crnomelj"
+      "photo": "city:crnomelj",
+      "planning_year": 2027,
+      "planning_note": "Organizator je napovedal 63. Jurjevanje za junij 2027. Natančni dnevi še niso objavljeni."
     },
     {
       "slug": "praznik-cesenj",
@@ -1198,7 +1207,8 @@
         }
       ],
       "period": "Junij",
-      "photo": "brda"
+      "photo": "brda",
+      "planning_year": 2027
     },
     {
       "slug": "planica-poleti-2028",
@@ -1260,7 +1270,7 @@
       "kind": "dediscina",
       "place": "Ukanc",
       "venue": "Prireditveni prostor v Ukancu",
-      "source_url": "https://tdbohinj.si/prireditev/67-tradicionalni-kravji-bal/",
+      "source_url": "https://tdbohinj.si/prireditev/67-tradicionalni-kravji-bal-2027/",
       "source_title": "Turistično društvo Bohinj",
       "description": "Bohinjski Kravji bal oživlja vrnitev živine s planin ob koncu pašne sezone. V sprevodu pokažejo okrašene trope in opremo, s katero so se planšarji vračali v dolino.",
       "visit": "Ukanc leži na zahodnem koncu Bohinjskega jezera. V programu poiščite čas sprevoda, informacije o vstopnicah ter navodila za dostop z avtobusom ali parkiranje.",
@@ -1270,13 +1280,20 @@
           "start": "2026-09-20",
           "end": "2026-09-20",
           "source_url": "https://tdbohinj.si/prireditev/67-tradicionalni-kravji-bal/"
+        },
+        {
+          "start": "2027-09-19",
+          "end": "2027-09-19",
+          "label": "68. Tradicionalni Kravji bal",
+          "source_url": "https://tdbohinj.si/prireditev/67-tradicionalni-kravji-bal-2027/"
         }
       ],
       "places": [
         "Ukanc",
         "Bohinj"
       ],
-      "photo": "bohinj"
+      "photo": "bohinj",
+      "planning_year": 2027
     },
     {
       "slug": "dnevi-narodnih-nos",
@@ -1297,7 +1314,8 @@
         }
       ],
       "photo": "city:kamnik",
-      "highlight": "Osrednji del je povorka oblačil in folklornih skupin. Organizator v programu objavlja tudi razstave in nastope, kjer si lahko oblačila ogledate od blizu ter slišite razlago njihovega nastanka in rabe."
+      "highlight": "Osrednji del je povorka oblačil in folklornih skupin. Organizator v programu objavlja tudi razstave in nastope, kjer si lahko oblačila ogledate od blizu ter slišite razlago njihovega nastanka in rabe.",
+      "planning_year": 2027
     },
     {
       "slug": "solinarski-praznik",
@@ -1324,7 +1342,8 @@
         "Strunjan"
       ],
       "photo": "soline",
-      "highlight": "Soline in mesto predstavljajo različne dele zgodbe. Na solinskem prizorišču je v ospredju krajina pridelave soli, mestni program pa pokaže, kako je bila sol povezana z življenjem Pirana. V letu 2026 so se vključili tudi muzeji in kulturna društva."
+      "highlight": "Soline in mesto predstavljajo različne dele zgodbe. Na solinskem prizorišču je v ospredju krajina pridelave soli, mestni program pa pokaže, kako je bila sol povezana z življenjem Pirana. V letu 2026 so se vključili tudi muzeji in kulturna društva.",
+      "planning_year": 2027
     },
     {
       "slug": "bogracfest",
@@ -1344,7 +1363,8 @@
           "source_url": "https://www.lendava-lendva.si/dogodek/581/Festival-Vinarium%3A-Bogracfest-2026"
         }
       ],
-      "photo": "city:lendava"
+      "photo": "city:lendava",
+      "planning_year": 2027
     },
     {
       "slug": "lendavska-trgatev",
@@ -1365,7 +1385,8 @@
         }
       ],
       "photo": "city:lendava",
-      "highlight": "V povorki leta 2026 so domača društva prikazala nošenje polnih brent, tlačenje grozdja in nekdanje prešanje. Ob takšnem prikazu se lažje opazi, kako se je podeželsko delo razlikovalo od današnje pridelave."
+      "highlight": "V povorki leta 2026 so domača društva prikazala nošenje polnih brent, tlačenje grozdja in nekdanje prešanje. Ob takšnem prikazu se lažje opazi, kako se je podeželsko delo razlikovalo od današnje pridelave.",
+      "planning_year": 2027
     },
     {
       "slug": "praznik-idrijskih-zlikrofov",
@@ -1385,7 +1406,8 @@
           "source_url": "https://www.idrijski-zlikrofi.si/program/"
         }
       ],
-      "photo": "city:idrija"
+      "photo": "city:idrija",
+      "planning_year": 2027
     },
     {
       "slug": "festival-alpskega-cvetja",
@@ -1403,10 +1425,17 @@
           "start": "2026-05-22",
           "end": "2026-06-07",
           "source_url": "https://bohinj.si/mednarodni-festival-alpskega-cvetja/"
+        },
+        {
+          "start": "2027-05-21",
+          "end": "2027-06-06",
+          "source_url": "https://www.bohinj.si/mednarodni-festival-alpskega-cvetja/",
+          "label": "21. Mednarodni festival alpskega cvetja"
         }
       ],
       "photo": "planinska-pot",
-      "highlight": "Vodstva potekajo v različnih bohinjskih vaseh; izhodišče, višinski vzpon in tema so navedeni pri vsakem dogodku. Zanimiva izbira za krajši obisk so terenske delavnice, ki obravnavajo rastline na eni sami lokaciji."
+      "highlight": "Vodstva potekajo v različnih bohinjskih vaseh; izhodišče, višinski vzpon in tema so navedeni pri vsakem dogodku. Zanimiva izbira za krajši obisk so terenske delavnice, ki obravnavajo rastline na eni sami lokaciji.",
+      "planning_year": 2027
     },
     {
       "slug": "praznik-kakijev",
@@ -1426,7 +1455,8 @@
           "source_url": "https://www.portoroz.si/sl/dogodek/praznik-kakijev-strunjan/"
         }
       ],
-      "photo": "strunjan"
+      "photo": "strunjan",
+      "planning_year": 2027
     },
     {
       "slug": "praznik-refoska",
@@ -1446,7 +1476,8 @@
           "source_url": "https://praznik-refoska.si/"
         }
       ],
-      "photo": "marezige"
+      "photo": "marezige",
+      "planning_year": 2027
     },
     {
       "slug": "vuc-u-vodo",
@@ -1467,7 +1498,8 @@
         }
       ],
       "photo": "city:trzic",
-      "highlight": "Ime »Vuč u vodo« v tržiškem govoru pomeni luč v vodo. Razstava gregorčkov pride pred spuščanjem, zato je primerna tudi za obiskovalce, ki si običaj želijo ogledati zunaj obrežnega dela programa."
+      "highlight": "Ime »Vuč u vodo« v tržiškem govoru pomeni luč v vodo. Razstava gregorčkov pride pred spuščanjem, zato je primerna tudi za obiskovalce, ki si običaj želijo ogledati zunaj obrežnega dela programa.",
+      "planning_year": 2027
     },
     {
       "slug": "martinovanje-maribor",
@@ -1488,7 +1520,8 @@
         }
       ],
       "photo": "city:maribor",
-      "highlight": "Obiskovalci lahko izbirajo med stojnicami v središču, nastopi na Trgu Leona Štuklja in manjšimi praznovanji v okolici. Leta 2026 so bili nekateri spremljevalni programi večdnevni, čeprav je bila osrednja prireditev 11. novembra."
+      "highlight": "Obiskovalci lahko izbirajo med stojnicami v središču, nastopi na Trgu Leona Štuklja in manjšimi praznovanji v okolici. Leta 2026 so bili nekateri spremljevalni programi večdnevni, čeprav je bila osrednja prireditev 11. novembra.",
+      "planning_year": 2027
     },
     {
       "slug": "alpski-vecer",
@@ -1533,7 +1566,8 @@
         }
       ],
       "photo": "city:postojna",
-      "highlight": "Zasedbe se na državno srečanje uvrstijo po predhodnih selekcijah. Obisk je priložnost za ogled različnih gledaliških pristopov v kratkem času, od sodobnih avtorskih uprizoritev do priredb dramskih besedil."
+      "highlight": "Zasedbe se na državno srečanje uvrstijo po predhodnih selekcijah. Obisk je priložnost za ogled različnih gledaliških pristopov v kratkem času, od sodobnih avtorskih uprizoritev do priredb dramskih besedil.",
+      "planning_year": 2027
     }
   ],
   "festival_photos": {

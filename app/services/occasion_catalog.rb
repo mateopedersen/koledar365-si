@@ -58,6 +58,32 @@ class OccasionCatalog
     end
   end
 
+  def self.planning_edition(festival)
+    year = festival['planning_year']
+    festival.fetch('editions').find { |edition| date_range(edition).begin.year == year }
+  end
+
+  def self.festival_page_title(festival)
+    name = festival.fetch('title')
+    year = festival['planning_year']
+    year ? "#{name} #{year}" : name
+  end
+
+  def self.festival_description(festival)
+    year = festival['planning_year']
+    return festival.fetch('description') unless year
+
+    edition = planning_edition(festival)
+    dates = date_range(edition) if edition
+    prefix = if dates
+      period = dates.begin == dates.end ? dates.begin.strftime('%-d. %-m. %Y') : "#{dates.begin.strftime('%-d. %-m.')}–#{dates.end.strftime('%-d. %-m. %Y')}"
+      "Objavljeni termin: #{period}."
+    else
+      festival.fetch('planning_note', "Termin za leto #{year} še ni objavljen.")
+    end
+    "#{prefix} #{festival.fetch('description')}"
+  end
+
   def self.festival_search_text(festival)
     dates = festival.fetch('editions').flat_map do |edition|
       range = date_range(edition)
@@ -66,7 +92,7 @@ class OccasionCatalog
       end
     end
     [festival.fetch('title'), *festival_places(festival), festival.fetch('venue'),
-      KINDS.fetch(festival.fetch('kind')), festival['edition_year'], *dates].compact.join(' ')
+      KINDS.fetch(festival.fetch('kind')), festival['edition_year'], festival['planning_year'], *dates].compact.join(' ')
   end
 
   def self.ics(event)
@@ -92,8 +118,8 @@ class OccasionCatalog
       end.to_h
       festival_pages = festivals.to_h do |festival|
         [festival_detail_path(festival.fetch('slug')), {
-          title: festival.fetch('title'),
-          description: festival.fetch('description'),
+          title: festival_page_title(festival),
+          description: festival_description(festival),
           family: 'festival_detail'
         }]
       end

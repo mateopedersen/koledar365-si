@@ -62,7 +62,7 @@ class ExpansionCatalog
     return GardenCalendar.image if path==GardenCalendar::PATH
     if PaymentCalendar.paths.include?(path)
       pension=PaymentCalendar.page(path).fetch(:kind)=='pension'
-      return {'path'=>"/images/payments/#{pension ? 'pokojnine-2026':'socialni-transferji-2026'}.webp",'width'=>1440,'height'=>900,'alt'=>pension ? 'Koledar izplačil pokojnin 2026 po uradnih datumih ZPIZ.' : 'Datumi izbranih socialnih transferjev v zadnjih treh mesecih leta 2026.','credit'=>'Koledar365'}
+      return {'path'=>"/images/payments/#{pension ? 'pokojnine-2027':'socialni-transferji-2027'}.webp",'width'=>1440,'height'=>900,'alt'=>pension ? 'Izplačila pokojnin 2027: zakonski rok in stanje objave koledarja ZPIZ.' : 'Socialni transferji 2027: potrjeno januarsko izplačilo in stanje objave celotnega načrta CSD.','credit'=>'Koledar365'}
     end
     stem=case path
     when '/polna-luna/' then 'lunine-mene-slovenija'

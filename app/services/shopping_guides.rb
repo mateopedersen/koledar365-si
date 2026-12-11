@@ -14,6 +14,6 @@ class ShoppingGuides
   def self.image(path)
     index=DATA.fetch('paths').index(path);return unless index
     p=DATA.fetch('pages')[index]
-    {'path'=>'/shopping/'+p.fetch('slug')+'-og.png','width'=>1200,'height'=>630,'alt'=>p.fetch('name')+' 2026: izdelek in dostava','credit'=>'Koledar365'}
+    {'path'=>'/shopping/'+p.fetch('slug')+'-og.png','width'=>1200,'height'=>630,'alt'=>p.fetch('name')+' '+DATA.fetch('editionYear').to_s+': koledarski datum in cena z dostavo','credit'=>'Koledar365'}
   end
 end

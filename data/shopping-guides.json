@@ -29,11 +29,11 @@
   "labels": {
     "edition": "NAKUPOVALNI VODNIK",
     "checked": "Preverjeno 16. 11. 2026",
-    "stores": "Kje iskati ponudbe v Sloveniji?",
-    "storeIntro": "Objavljene akcije slovenskih trgovcev ter pogoji, ki vplivajo na končno ceno. Zalogo in dostavo preverite pri prodajalcu.",
+    "stores": "Arhiv akcij slovenskih trgovcev iz leta 2026",
+    "storeIntro": "Podatki v tem razdelku so iz leta 2026. Termine akcij za leto 2027 objavi vsak trgovec posebej.",
     "visit": "Odpri ponudbo trgovca",
     "when": "Datumi",
-    "offers": "Preverjeni primeri ponudb",
+    "offers": "Primeri cen iz leta 2026",
     "offerIntro": "Cene in pogoji so bili preverjeni 16. 11. 2026. To ni cenik v živo ali potrdilo o najnižji tržni ceni.",
     "source": "Informacije trgovca",
     "reference": "Primerjalna cena, prikazana na strani",
@@ -94,9 +94,9 @@
       "kind": "friday",
       "slug": "crni-petek",
       "name": "Črni petek",
-      "title": "Črni petek 2026 v Sloveniji: datum, popusti in trgovci",
-      "description": "Kdaj je črni petek 2026? Primeri ponudb pri Merkurju in mimovrste, roki akcij Shoppster, kuponi, primerjava cen ter datumi do leta 2030.",
-      "intro": "Črni petek 2026 bo v Sloveniji 27. novembra. Več trgovcev je akcije začelo že prej. Tukaj so konkretni primeri, objavljeni roki in praktična razlaga, kako preveriti popust, ne da bi vas prepričala samo velika prečrtana cena.",
+      "title": "Črni petek 2027 v Sloveniji: datum in primerjava cen",
+      "description": "Črni petek bo 26. novembra 2027. Primerjajte končno ceno z dostavo in si oglejte arhiv slovenskih akcij iz leta 2026.",
+      "intro": "Črni petek je 26. novembra 2027. Pred nakupom zabeležite točen model, običajno ceno in stroške dostave. Spodnji primeri slovenskih trgovcev so iz leta 2026.",
       "lead": "Dober nakup ima jasen namen in jasen račun.",
       "sections": [
         [
@@ -182,8 +182,8 @@
       ],
       "faq": [
         [
-          "Kdaj je črni petek 2026 v Sloveniji?",
-          "V petek, 27. novembra 2026. Posamezne akcije lahko trajajo več dni ali tednov pred tem datumom in po njem."
+          "Kdaj je črni petek 2027 v Sloveniji?",
+          "V petek, 26. novembra 2027. Trajanje akcije določi posamezni trgovec."
         ],
         [
           "Ali je črni petek dela prost dan?",
@@ -203,9 +203,9 @@
       "kind": "monday",
       "slug": "kibernetski-ponedeljek",
       "name": "Kibernetski ponedeljek",
-      "title": "Kibernetski ponedeljek 2026: spletni popusti v Sloveniji",
-      "description": "Kibernetski ponedeljek 2026 je 30. novembra. Preverite slovenske spletne ponudbe, veljavnost kod, dostavo in razliko do črnega petka; datumi 2026–2030.",
-      "intro": "Kibernetski ponedeljek bo 30. novembra 2026. Pri slovenskih trgovcih se roki razlikujejo: nekatere ponudbe trajajo do ponedeljka, druge se končajo že v nedeljo. Pred plačilom preverite točen izdelek in veljavnost ugodnosti.",
+      "title": "Kibernetski ponedeljek 2027 v Sloveniji: datum in spletni nakupi",
+      "description": "Kibernetski ponedeljek bo 29. novembra 2027. Preverite ceno z dostavo, pogoje kuponov in arhiv ponudb iz leta 2026.",
+      "intro": "Kibernetski ponedeljek je 29. novembra 2027. Ceno primerjajte s ponudbo, ki ste jo shranili na črni petek, pri istem prodajalcu in za isti model. Spodnji primeri iz leta 2026 so namenjeni primerjavi pogojev.",
       "lead": "Ponedeljkova ponudba velja toliko, kot piše v pogojih.",
       "sections": [
         [
@@ -213,8 +213,8 @@
           "Gre za ponedeljek po črnem petku, povezan predvsem s spletnimi nakupi. Nekateri trgovci objavijo nove ugodnosti, drugi zaključujejo daljšo novembrsko kampanjo. Nov napis na vrhu strani še ne pomeni novega znižanja. Za primerjavo uporabite isto košarico, ki ste jo preverili med vikendom."
         ],
         [
-          "Kdo ima objavljen rok do ponedeljka?",
-          "Pri izbranem seznamu mimovrste je naveden rok do 30. 11. 2026. Merkurjeva preverjena ponudba malih aparatov traja do 1. 12. 2026. Shoppsterjev objavljeni rok pa je 29. 11. 2026. To ni potrdilo, da bo v ponedeljek sledila nova akcija; če jo trgovec objavi, preverite njene pogoje posebej."
+          "Kako preveriti rok akcije?",
+          "Odprite pogoje za izbrano šifro izdelka. Zapišite datum in uro izteka ter preverite, ali velja ista cena ob dostavi in prevzemu."
         ],
         [
           "Košarica ni samo cena izdelka",
@@ -291,8 +291,8 @@
       ],
       "faq": [
         [
-          "Kdaj je kibernetski ponedeljek 2026?",
-          "V ponedeljek, 30. novembra 2026. To je ponedeljek po črnem petku, ki bo 27. novembra."
+          "Kdaj je kibernetski ponedeljek 2027?",
+          "V ponedeljek, 29. novembra 2027, tri dni po črnem petku."
         ],
         [
           "Kaj pomeni kibernetski ponedeljek?",
@@ -300,7 +300,7 @@
         ],
         [
           "Ali so vse akcije črnega petka veljavne tudi v ponedeljek?",
-          "Ne. Preverjena Shoppsterjeva kampanja se konča 29. 11. 2026, medtem ko imata navedena primera mimovrste in Merkur poznejša roka. Vedno preverite izbrani izdelek."
+          "Vsaka akcija ima svoj rok. Pred plačilom pri prodajalcu preverite, ali ponudba še velja za izbrani artikel."
         ],
         [
           "Kdaj bo kibernetski ponedeljek 2030?",
@@ -311,5 +311,7 @@
   ],
   "checked": "2026-11-16",
   "css": "/shopping/guides-e7475ee5ef2f.css",
-  "script": "/shopping/guide-ee9ad872239f.js"
+  "script": "/shopping/guide-ee9ad872239f.js",
+  "editionYear": 2027,
+  "updated": "2026-12-11"
 }
