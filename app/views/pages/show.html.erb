@@ -142,4 +142,5 @@
 
 <% if @page&.body.present? && page_path!='/koledar/' && !%w[observance school horoscope calendar_studio methodology garden_calendar payment_calendar education_calendar school_timetable moon_phases astronomy_events].include?(@section) %><section class="panel prose"><%= simple_format(@page.body) %></section><% end %>
 
+<%= render 'planning_notebook' unless %w[home festival_detail observance].include?(@section) || @blog_article %>
 <%= render 'editorial_note' unless %w[blog seasons].include?(@section) || @calendar_collection || ['/delovni-dnevi/', SlovenianSkyCalendar::PATH].include?(page_path) %>

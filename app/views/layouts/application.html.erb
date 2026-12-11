@@ -76,6 +76,10 @@
 <% if @section == 'seasons' %><%= stylesheet_link_tag 'seasons' %><% end %>
 <% if [LunarPhaseGuide::PATH, LunarPhaseGuide::NEW_MOON_PATH].include?(page_path) %><%= stylesheet_link_tag 'moon_phase_guide' %><% end %>
 <% if @calendar_collection_designs %><%= stylesheet_link_tag 'calendar_period' %><% end %>
+<% if @page || @sun_city_id || page_path == '/fotografije-in-licence/' %>
+  <%= stylesheet_link_tag 'planning_notebook' %>
+  <script type="module" src="/calendar-tools/planning-notebook.mjs"></script>
+<% end %>
 </head>
 <body id="page-top" data-direction-sprite="<%= IllustrationHelper.versioned_svg_url(IllustrationHelper::UI_ICON_SPRITE) %>" class="<%= [gallery_page? ? 'gallery-page' : nil, @section=='holidays' ? 'holiday-guide' : nil, @section=='home' ? 'home-page' : nil, @section=='terms' ? 'terms-page' : nil, page_path=='/druzinski-planer/' ? 'family-planner-page' : nil, page_path=='/razpored-izmen/' ? 'shift-page' : nil, page_path=='/solski-urnik/' ? 'student-timetable-page' : nil].compact.join(' ') %>">
 <%= development_ui_paint_definitions %>

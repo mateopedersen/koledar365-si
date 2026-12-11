@@ -1,4 +1,5 @@
 <div class="page-heading"><span class="eyebrow">KOLEDAR365 · AVTORSTVO</span><h1>Fotografije in licence</h1><p>Izvirni viri, avtorji in pogoji uporabe fotografij.</p><nav class="photo-license-nav" aria-label="Vrste fotografij"><a href="#fotografije-vrtnin">Vrtnine · <%= GardenCalendar.photos.size %></a><a href="#fotografije-praznikov">Prazniki in običaji · <%= @holiday_photos.size %></a><a href="#fotografije-mest">Slovenska mesta · <%= @cities.size %></a><a href="#fotografije-festivalov">Festivali</a><a href="#fotografije-luninih-men">Lunine mene</a><a href="#fotografije-mlaja">Mlaj</a><a href="#blog-images">Vodniki · <%= EditorialCatalog.articles.size %></a></nav></div>
+<%= render 'pages/planning_notebook' %>
 <%= render 'garden_licenses' %>
 <%= render 'holiday_licenses' %>
 <%= render 'festival_licenses' %>

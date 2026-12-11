@@ -24,6 +24,7 @@
 <section class="panel"><h2><%= ui_icon('calendar') %> Prihajajoči prazniki</h2><% @upcoming.each do |e| %><a class="upcoming" href="<%= event_path(e) %>"><time datetime="<%= e.on.iso8601 %>"><%= compact_day_month(e.on) %></time><span><b><%= e.title.sub(/\A./, &:upcase) %></b><small><%= e.work_free ? 'Dela prost dan':'Ni dela prost dan' %></small></span></a><% end %><a class="more" href="/prazniki/">Vsi prazniki</a></section>
 <section class="panel"><h2><%= ui_icon('check') %> Moji koledarji</h2><label class="check"><input type="checkbox" checked id="show-holidays"> <%= ui_icon('holidays') %> Slovenski prazniki</label><label class="check"><input type="checkbox" checked id="show-personal"> <%= ui_icon('personal') %> Osebni dogodki</label><% {'work'=>'Delo','family'=>'Družina','school'=>'Šola'}.each do |key,label| %><label class="check"><input type="checkbox" checked data-category-toggle="<%= key %>"><%= ui_icon(key) %><%= label %></label><% end %><p class="muted">Osebni zapisi ostanejo samo na tej napravi.</p></section></aside>
 <div class="home-calendar-followup">
+<%= render 'planning_notebook' %>
 <%= render 'editorial_home' %>
 <% local_events=OccasionCatalog.upcoming(@today, limit: 3) %>
 <section class="panel related-topics home-festivals">

@@ -1,5 +1,6 @@
 <% if @clock_change %>
 <%= render 'clock_change' %>
+<%= render 'planning_notebook' %>
 <% else %>
 <article class="observance-page tone-<%= @observance.theme %>">
   <header class="observance-hero <%= 'without-photo' unless @observance.photo %>">
@@ -60,8 +61,7 @@
         </section>
       <% end %>
       <% if @observance.events.first.category=='astronomical' %><div class="observance-astronomy"><h3>Natančen trenutek v Sloveniji</h3><% AstronomicalEvent.where(kind:@observance.slug).order(:instant).each do |event| %><p><strong><%= event.local_time.year %></strong><time datetime="<%= event.instant.iso8601 %>"><%= I18n.l(event.local_time) %></time><small><%= event.instant.utc.strftime('%H:%M UTC') %></small></p><% end %><p class="observance-fine">Krajevni čas: Europe/Ljubljana. Meteorološki letni časi se začnejo prvega dne marca, junija, septembra in decembra.</p></div><% end %>
-      <div class="observance-meaning"><%= ui_icon(@observance.state? ? 'shield' : 'calendar') %><div><h3><%= @observance.state? ? 'Državni praznik' : @observance.legal? ? 'Drug zakonsko določen dela prost dan' : 'Koledarski datum in pravni status' %></h3><p><%= @observance.legal? ? 'Status tega praznika določa ZPDPD. Prosti dnevi niso isto kot šolske počitnice ali individualni razpored dela.' : 'Obeležitev sama po sebi ne pomeni dodatnega prostega dne. Če na isti datum nastopi zakonski praznik, je to navedeno posebej pri datumu.' %></p></div></div>
-      <% unless @observance.legal? || @observance.events.first.category.in?(%w[astronomical civil_time]) %><p class="observance-fine">Datumi predstavljajo koledarsko obeležitev. Program posamezne prireditve, odprtje ustanov in lokalni običaji imajo lahko drugačen urnik.</p><% end %>
+      <%= render 'planning_notebook' %>
       <% if guide %>
         <section class="observance-local">
           <h3><%= @observance.events.first.category=='astronomical' ? 'Kako načrtovati dan v Sloveniji' : 'Kje in kako ga obeležujemo v Sloveniji' %></h3>

@@ -1,0 +1,51 @@
+<% if (plan = PlanningNotebook.for(page_path)) %>
+  <% options = plan[:options]
+     rows = options ? options.first.last : plan[:rows]
+     fieldwork = plan.fetch(:kind) %>
+  <section class="planning-notebook" data-fieldwork="<%= fieldwork %>" aria-labelledby="planning-question">
+    <div class="planning-copy">
+      <h2 id="planning-question"><%= plan.fetch(:title) %></h2>
+      <p><%= plan.fetch(:lead) %></p>
+      <%= link_to plan.fetch(:action), plan.fetch(:link), class: 'planning-next' %>
+    </div>
+    <% if rows %>
+      <div class="planning-calculation">
+        <% if options %>
+          <div class="planning-controls" hidden>
+            <label><%= plan.fetch(:prompt) %>
+              <select data-notebook-compare>
+                <% options.each do |option, values| %>
+                  <option data-rows="<%= values.to_json %>"><%= option %></option>
+                <% end %>
+              </select>
+            </label>
+          </div>
+          <p class="planning-static"><%= plan.fetch(:prompt) %> · <%= options.first.first %></p>
+        <% elsif plan[:capacity] %>
+          <div class="planning-controls" data-available="<%= plan.fetch(:capacity) %>" hidden>
+            <label>Dolžina delovnika
+              <select data-notebook-shift>
+                <% [[240,'4 h'],[360,'6 h'],[420,'7 h'],[450,'7 h 30 min'],[480,'8 h'],[600,'10 h'],[720,'12 h']].each do |minutes, label| %>
+                  <option value="<%= minutes %>" <%= 'selected' if minutes == 480 %>><%= label %></option>
+                <% end %>
+              </select>
+            </label>
+            <label>Dnevi odsotnosti
+              <input type="number" data-notebook-absent inputmode="numeric" min="0" step="1" max="<%= plan.fetch(:capacity) %>" value="2" required>
+            </label>
+          </div>
+        <% end %>
+        <dl class="planning-results" <% if options || plan[:capacity] %>aria-live="polite" aria-atomic="true"<% end %>>
+          <% rows.each do |term, value| %><div><dt><%= term %></dt><dd><%= value %></dd></div><% end %>
+        </dl>
+        <% if plan[:tip] %><p class="planning-tip"><%= plan.fetch(:tip) %></p><% end %>
+      </div>
+    <% elsif plan[:checks] %>
+      <div class="planning-calculation" data-visit-title="<%= @festival.fetch('title') %>" data-visit-venue="<%= @festival.fetch('venue') %>" data-visit-source="<%= @festival.fetch('source_url') %>">
+        <p><strong>Preden greste</strong></p>
+        <% plan.fetch(:checks).each do |task| %><label class="planning-check"><input type="checkbox"><span><%= task %></span></label><% end %>
+        <button type="button" data-visit-save hidden>Prenesite svoj seznam (.txt)</button>
+      </div>
+    <% end %>
+  </section>
+<% end %>

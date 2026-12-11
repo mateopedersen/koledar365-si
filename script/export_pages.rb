@@ -120,8 +120,10 @@ elsif path=='/solski-urnik/'
  end
  if path=='/zasebnost/'
    main = doc.at_css('main')
+   plan = main.at_css('.planning-notebook')&.unlink
    note = main.at_css('.editorial-note')&.unlink
    main.inner_html = ApplicationController.render(partial: 'pages/privacy_free')
+   main.add_child(plan) if plan
    main.add_child(note) if note
  end
  if path.start_with?('/koledar/','/tedenski-koledar/')

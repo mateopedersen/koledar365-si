@@ -76,6 +76,7 @@
     </div>
   </section>
 
+<%= render 'planning_notebook' %>
   <%= render 'occasion_planner', entries: OccasionPlanner.festival(festival, today: @today), pending: true %>
 
   <section class="festival-footer">
