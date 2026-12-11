@@ -22,6 +22,15 @@ class PlanningNotebook
   def self.days = (@days ||= read_rows('day-plans'))
   def self.examples = (@examples ||= read_rows('worked-examples'))
 
+  def self.period(year, month)
+    @periods ||= read_rows('monthly-applications').transform_values do |selection, calendar, work, moon|
+      raise ArgumentError, 'Expected weekdays for meetings and the Moon' unless selection.match?(/\A[1-7],[1-7]\z/)
+      meeting, sky = selection.split(',').map { |value| value.to_i - 1 }
+      { meeting:, sky:, calendar:, work:, moon: }.freeze
+    end.freeze
+    @periods.fetch(format('%04d-%02d', year, month || 0))
+  end
+
   def self.for(path)
     key = path.delete_prefix('/').delete_suffix('/')
     group, slug, month = key.split('/')
@@ -71,9 +80,12 @@ class PlanningNotebook
 
   def self.meetings(first, last, label, monthly)
     holidays = CalendarEngine.work_free_dates(first, last)
+    note = period(first.year, monthly)
+    sessions = []
     options = (first..last).group_by(&:cwday).sort.map do |number, dates|
       available = dates - holidays
       excluded = dates & holidays
+      sessions << available.map(&:iso8601)
       detail = if monthly
         ['Datumi srečanj', date_list(available)]
       else
@@ -83,18 +95,12 @@ class PlanningNotebook
         ["Največ terminov v mesecu (#{peak})", names.join(', ')]
       end
       [DAYS[number-1].capitalize, [
-        ['Možni termini brez praznikov', "#{available.length} od #{dates.size}"], detail,
+        ['Možni termini po izločitvi prostih dni', "#{available.length} od #{dates.size}"], detail,
         ['Izpuščeni dela prosti dnevi', date_list(excluded)]
       ]]
     end
-    work = (first..last).select { |d| d.cwday <= 5 && !holidays.include?(d) }
-    start, finish = work.first, work.last
-    lead = if monthly
-      "Če želite ponavljajočo se dejavnost začeti prvi delovni dan, je to #{full(start)}. Zadnji delovni dan je #{full(finish)}. Izberite dan za tedensko srečanje. Izločeni so le zakonsko dela prosti datumi, tudi če za srečanje izberete soboto ali nedeljo."
-    else
-      "Prvi delovni dan je #{full(start)}, zadnji pa #{full(finish)}. Primerjajte število srečanj po dnevih v tednu skozi vse leto. Šolske počitnice in osebne odsotnosti odštejte posebej."
-    end
-    { kind: 'meetings', title: "#{label} · kateri dan izbrati za redno srečanje?", lead:,
+    { kind: 'meetings', title: "#{label} · kateri dan izbrati za redno srečanje?", lead: note.fetch(:calendar),
+      sessions:, selected: note.fetch(:meeting), tip: 'Izločeni so zakonsko dela prosti dnevi. Počitnice in morebitno zaprtje prostora upoštevajte posebej. Datoteka CSV vsebuje datume izbranega dneva v tednu po izločitvi dela prostih dni.',
       prompt: 'Dan v tednu', options:, link: '/tedenski-koledar/', action: 'Razporedite uro v tedenski načrt' }
   end
 
@@ -103,12 +109,11 @@ class PlanningNotebook
     dates = result.fetch(:dates)
     groups = dates.group_by { |d| [d.cwyear, d.cweek] }
     full_weeks = groups.select { |_week, days| days.length == 5 }.values
-    longest = dates.chunk_while { |a,b| a.next_day == b }.max_by(&:size)
-    lead = "Od #{named(dates.first)} do #{named(dates.last)} je na voljo #{dates.size} delovnih dni. "
-    lead += if full_weeks.empty?
-      "Najdaljši neprekinjeni del tedna obsega dneve od #{named(longest.first)} do #{named(longest.last)}."
+    lead = if first.month == 1 && last.month == 12
+      period(first.year, nil).fetch(:work)
     else
-      "Za pet zaporednih dni brez prekinitve je prvi primerni termin od #{named(full_weeks.first.first)} do #{named(full_weeks.first.last)}. Delovni dnevi v polnih tednih skupaj predstavljajo #{full_weeks.size * 5} od #{dates.size} dni."
+      block = full_weeks.first
+      "Prvi polni teden za delo od ponedeljka do petka traja od #{named(block.first)} do #{named(block.last)}. Za načrt brez nadur izberite dolžino dneva in odštejte čas, ki ga boste porabili za druge naloge."
     end
     { kind: 'capacity', title: "#{label} · koliko časa ostane za projekt?", lead:,
       capacity: dates.size, rows: [['Po koledarju', "#{dates.size} × 8 h"], ['Po dveh dneh odsotnosti', duration((dates.size-2)*480)]],
@@ -169,6 +174,7 @@ class PlanningNotebook
 
   def self.moon(first, last, label, index)
     year = first.year
+    note = period(year, index)
     if year == 2026
       events = LunarPhaseSchedule.events.select { |r| r['date'].between?(first.iso8601, last.iso8601) }
       min, max = events.each_cons(2).minmax_by { |a,b| Time.iso8601(b['utc']) - Time.iso8601(a['utc']) }
@@ -177,7 +183,7 @@ class PlanningNotebook
         [key, "#{a['label']} (#{short(Date.iso8601(a['date']))}) in #{b['label'].downcase} (#{short(Date.iso8601(b['date']))}) · #{time.div(1440)} dni in #{duration(time%1440)}"]
       end
       return { kind: 'phases', title: "#{label} · koliko časa je med menama?",
-               lead: 'Od ene glavne mene do druge ne mine vedno natanko sedem dni. Primerjava zajema pare sosednjih men, ki sta obe znotraj izbranega obdobja. Časovni razmik je izračunan po UTC, zato prestavitev ure ne doda navidezne ure.',
+               lead: note.fetch(:moon), tip: 'Prikazani razmiki veljajo za zaporedni meni znotraj obdobja. Računamo v času UTC, da premik ure ne spremeni trajanja.',
                rows:, link: '/lunine-mene/', action: 'Preverite vse trenutke po slovenskem času' }
     end
     days = LunarCalendar.period(year,index)
@@ -190,8 +196,8 @@ class PlanningNotebook
     end
     near, far = extremes.map { |row| "#{named(Date.iso8601(row['date']))} (#{row['geocentricDistanceKm'].round} km)" }
     { kind: 'moon', title: "#{label} · dve primerjavi za opazovalni dnevnik", prompt: 'Prosti dan za opazovanje', options:,
-      lead: "Po izračunih za lokalno poldne je razdalja med središčema Zemlje in Lune najmanjša #{near}, največja pa #{far}. Če lahko opazujete vsak teden le isti dan, spodaj primerjajte še osvetljeni delež.",
-      tip: 'Primerjava uporablja izračun ob 12. uri po slovenskem času. Vidnost zvečer je odvisna tudi od krajevnega obzorja, ure vzhoda in oblačnosti.',
+      lead: note.fetch(:moon), selected: note.fetch(:sky),
+      tip: "Med izračuni za lokalno poldne je razdalja med središčema Zemlje in Lune najmanjša #{near}, največja pa #{far}. Za vidnost zvečer preverite še obzorje in oblačnost.",
       link: '/lunin-vzhod-in-zahod/', action: 'Kdaj bo Luna nad obzorjem?' }
   end
 

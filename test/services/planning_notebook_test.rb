@@ -38,6 +38,32 @@ class PlanningNotebookTest < ActiveSupport::TestCase
     assert_includes PlanningNotebook.for('/tedenski-koledar/2027/').fetch(:lead), '4. januarja'
   end
 
+  test 'every collection has a specific example and an accurate weekly export' do
+    leads = []
+    (2026..2030).each do |year|
+      [nil, *(year == 2026 ? (10..12) : (1..12))].each do |month|
+        suffix = [year, month && CalendarEngine::MONTHS.fetch(month-1)].compact.join('/')
+        plan = PlanningNotebook.for("/koledar/#{suffix}/")
+        moon = PlanningNotebook.for("/lunin-koledar/#{suffix}/")
+        leads.push(plan.fetch(:lead), moon.fetch(:lead))
+        first, last = Date.new(year, month || 1, 1), Date.new(year, month || 12, -1)
+        closed = CalendarEngine.work_free_dates(first, last)
+        plan.fetch(:sessions).each_with_index do |schedule, i|
+          expected = (first..last).select { |date| date.cwday == i+1 && !closed.include?(date) }
+          assert_equal expected.map(&:iso8601), schedule
+        end
+        assert_includes 0..6, plan.fetch(:selected)
+        assert_includes 0..6, moon.fetch(:selected) if year > 2026
+        next if year == 2026 && month
+        leads << PlanningNotebook.period(year, month).fetch(:work)
+        assert_equal CalendarEngine.working_days(first, last).fetch(:dates).size,
+                     PlanningNotebook.for("/delovni-dnevi/#{suffix}/").fetch(:capacity)
+      end
+    end
+    assert_equal 165, leads.uniq.size
+    assert leads.all? { |lead| lead.length > 75 }
+  end
+
   test 'moon series use matching data sets and sunsets are local' do
     assert_equal 'phases', PlanningNotebook.for('/lunin-koledar/2026/december/').fetch(:kind)
     assert_equal 7, PlanningNotebook.for('/lunin-koledar/2028/februar/').fetch(:options).size

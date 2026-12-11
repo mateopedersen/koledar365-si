@@ -257,7 +257,10 @@ const eventInPeriod=(row,first,last)=>row.on<=last&&eventEnd(row)>=first;
 const eventDateLabel=row=>row.ends_on?dateLabel(row.on)+' – '+dateLabel(row.ends_on):dateLabel(row.on);
 const calendarIsoDate=(year,month,day)=>new Date(Date.UTC(year,month-1,day)).toISOString().slice(0,10);
 async function prepareViews({year,month,view,selected,today}){
- for(const cell of $$('td[data-date]')){cell.classList.toggle('selected',cell.dataset.date===selected);cell.classList.toggle('today',cell.dataset.date===today);const link=cell.querySelector('.date-link');if(link){link.removeAttribute('aria-current');if(cell.dataset.date===today)link.setAttribute('aria-current','date')}}
+ for(const cell of $$('td[data-date]')){
+  cell.classList.toggle('selected',cell.dataset.date===selected)
+  updateTodayCell(cell,today)
+ }
  if(location.pathname==='/'){const d=new Date(selected+'T12:00Z'),mode=view,title=$('.calendar-title h2');let previous=new Date(d),following=new Date(d);if(mode==='week'){const iso=new Date(d);iso.setUTCDate(iso.getUTCDate()+4-(iso.getUTCDay()||7));const number=Math.ceil((((iso-new Date(Date.UTC(iso.getUTCFullYear(),0,1)))/86400000)+1)/7);title.textContent=`Teden ${number} · ${iso.getUTCFullYear()}`;previous.setUTCDate(previous.getUTCDate()-7);following.setUTCDate(following.getUTCDate()+7)}else if(mode==='day'){title.textContent=new Intl.DateTimeFormat('sl-SI',{timeZone:'UTC',day:'2-digit',month:'2-digit',year:'numeric'}).format(d);previous.setUTCDate(previous.getUTCDate()-1);following.setUTCDate(following.getUTCDate()+1)}else if(mode==='year'){previous=new Date(Date.UTC(year-1,month-1,1,12));following=new Date(Date.UTC(year+1,month-1,1,12))}else{previous=new Date(Date.UTC(year,month-2,1,12));following=new Date(Date.UTC(year,month,1,12))}const labels={week:['Prejšnji teden','Naslednji teden'],day:['Prejšnji dan','Naslednji dan'],year:['Prejšnje leto','Naslednje leto']};$$('.calendar-title a.square').forEach(link=>link.remove());[previous,following].forEach((date,index)=>{const iso=date.toISOString().slice(0,10);if(iso<'2026-01-01'||iso>'2030-12-31')return;const link=element('a',undefined,'button square');link.append(directionIcon(index?'chevron-right':'chevron-left'));link.setAttribute('aria-label',(labels[mode]||['Prejšnji mesec','Naslednji mesec'])[index]);link.href='/?'+new URLSearchParams({year:date.getUTCFullYear(),month:date.getUTCMonth()+1,date:iso,view:mode});if(index)title.after(link);else title.before(link)});const todayLink=$$('.calendar-title a.button').find(link=>link.textContent.trim()==='Danes');if(todayLink)todayLink.href='/?'+new URLSearchParams({year:today.slice(0,4),month:Number(today.slice(5,7)),date:today,view:mode})}
  if(location.pathname==='/')for(const link of $$('.calendar-toolbar .tabs a')){const mode=new URL(link.href).searchParams.get('view');link.href='/?'+new URLSearchParams({year,month,date:selected,view:mode});}
  const week=$('.week-view');if(week&&location.pathname==='/'){
@@ -289,9 +292,74 @@ async function prepareViews({year,month,view,selected,today}){
  }
 }
 
+// Stored month fragments can be older than today's Ljubljana date. Do not
+// let the selected month, a visitor's device zone or a cached countdown win.
+function updateTodayCell(cell,today) {
+ const active=cell.dataset.date===today
+ cell.classList.toggle('today',active)
+ const link=cell.querySelector('.date-link')
+ if(link){
+  if(active)link.setAttribute('aria-current','date')
+  else link.removeAttribute('aria-current')
+ }
+}
+function refreshHomeDay(today){
+ const stamp=$('[data-local-today]')
+ if(!stamp||stamp.dataset.checkedDay===today)return
+ stamp.dataset.checkedDay=today
+ stamp.dateTime=today
+ stamp.textContent=new Intl.DateTimeFormat('sl-SI',{timeZone:'UTC',weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date(today+'T12:00Z'))
+ for(const cell of $$('td[data-date]'))updateTodayCell(cell,today)
+ const label=row=>row.title[0].toLocaleUpperCase('sl-SI')+row.title.slice(1)
+ const mark=(node,on)=>{
+  node.dateTime=on
+  node.textContent=Number(on.slice(8,10))+'.'+Number(on.slice(5,7))+'.'
+ }
+ events().then(list=>{
+  if(!stamp.isConnected||stamp.dataset.checkedDay!==today)return
+  const ahead=list.filter(e=>e.category==='legal'&&e.on>=today&&/^\/prazniki\/[a-z0-9-]+\/$/.test(e.path)).sort((a,b)=>a.on.localeCompare(b.on))
+  for(const [index,item] of $$('.home-page .left-panel .upcoming').entries()){
+   const row=ahead[index]
+   item.hidden=!row
+   if(!row)continue
+   item.href=row.path
+   mark(item.querySelector('time'),row.on)
+   item.querySelector('b').textContent=label(row)
+   item.querySelector('small').textContent=row.work_free?'Dela prost dan':'Ni dela prost dan'
+  }
+  const next=ahead.find(e=>e.work_free)
+  const headline=$('.home-header-spotlight'),panel=$('.feature--holiday')
+  if(!next){
+   if(headline?.querySelector('time'))headline.hidden=true
+   if(panel?.querySelector('time'))panel.hidden=true
+   return
+  }
+  const count=(Date.parse(next.on)-Date.parse(today))/86400000
+  const rest=count===1?'1 dan':count===2?'2 dneva':count+' dni'
+  if(headline?.querySelector('time')){
+   headline.hidden=false
+   headline.href=next.path
+   mark(headline.querySelector('time'),next.on)
+   headline.querySelector('strong').textContent=label(next)
+   headline.querySelector('small').textContent=count?'Še '+rest:'Danes'
+  }
+  if(panel?.querySelector('time')){
+   panel.hidden=false
+   mark(panel.querySelector('time'),next.on)
+   panel.querySelector('.holiday-feature__date span').textContent=label(next)
+   panel.querySelector('.holiday-feature__footer a').href=next.path
+   panel.querySelector('.holiday-feature__footer span').textContent=count===0?'Danes':count===1?'Jutri':'Čez '+rest
+  }
+ }).catch(()=>{
+  // A saved offline copy still has dated links. Avoid showing stale offsets.
+  for(const badge of $$('.home-header-spotlight small,.holiday-feature__footer span'))badge.hidden=true
+ })
+}
+
 // Re-evaluate moving labels on open pages without changing the date of published text.
 function synchronizeLocalDay(){
  const today=ljubljanaDate();
+ refreshHomeDay(today);
  for(const panel of $$('[data-horoscope-day]')){
   if(panel.dataset.liveDay===today)continue;panel.dataset.liveDay=today;
   const heading=panel.querySelector('.section-heading h2');if(heading)heading.textContent='Dnevni horoskop za '+dateLabel(today);

@@ -1,6 +1,7 @@
 <% if (plan = PlanningNotebook.for(page_path)) %>
   <% options = plan[:options]
-     rows = options ? options.first.last : plan[:rows]
+     selected = plan.fetch(:selected, 0)
+     rows = options ? options.fetch(selected).last : plan[:rows]
      fieldwork = plan.fetch(:kind) %>
   <section class="planning-notebook" data-fieldwork="<%= fieldwork %>" aria-labelledby="planning-question">
     <div class="planning-copy">
@@ -14,13 +15,13 @@
           <div class="planning-controls" hidden>
             <label><%= plan.fetch(:prompt) %>
               <select data-notebook-compare>
-                <% options.each do |option, values| %>
-                  <option data-rows="<%= values.to_json %>"><%= option %></option>
+                <% options.each_with_index do |(option, values), i| %>
+                  <option <%= 'selected' if i == selected %> <% if plan[:sessions] %>data-sessions="<%= plan[:sessions].fetch(i).join(',') %>"<% end %> data-rows="<%= values.to_json %>"><%= option %></option>
                 <% end %>
               </select>
             </label>
           </div>
-          <p class="planning-static"><%= plan.fetch(:prompt) %> · <%= options.first.first %></p>
+          <p class="planning-static"><%= plan.fetch(:prompt) %> · <%= options.fetch(selected).first %></p>
         <% elsif plan[:capacity] %>
           <div class="planning-controls" data-available="<%= plan.fetch(:capacity) %>" hidden>
             <label>Dolžina delovnika
@@ -38,6 +39,9 @@
         <dl class="planning-results" <% if options || plan[:capacity] %>aria-live="polite" aria-atomic="true"<% end %>>
           <% rows.each do |term, value| %><div><dt><%= term %></dt><dd><%= value %></dd></div><% end %>
         </dl>
+        <% if plan[:sessions] %>
+          <button type="button" data-meetings-save hidden>Prenesite termine za izbrani dan (CSV)</button>
+        <% end %>
         <% if plan[:tip] %><p class="planning-tip"><%= plan.fetch(:tip) %></p><% end %>
       </div>
     <% elsif plan[:checks] %>

@@ -9,7 +9,7 @@
     <% end %>
   </nav>
   <% if @section == 'home' %>
-    <% next_header_holiday = @upcoming&.find(&:work_free) %>
+    <% next_header_holiday = @next_day_off %>
     <% if next_header_holiday %>
       <% header_holiday_days = (next_header_holiday.on - @today).to_i %>
       <%= link_to event_path(next_header_holiday), class: 'home-header-spotlight' do %>
@@ -17,7 +17,7 @@
         <span class="home-header-spotlight__content">
           <span class="home-header-spotlight__eyebrow">NASLEDNJI DELA PROST DAN</span>
           <span class="home-header-spotlight__event"><time datetime="<%= next_header_holiday.on.iso8601 %>"><%= next_header_holiday.on.strftime('%-d. %-m.') %></time><span aria-hidden="true"> · </span><strong><%= next_header_holiday.title.sub(/^./, &:upcase) %></strong></span>
-          <small><%= header_holiday_days.zero? ? 'Danes' : header_holiday_days == 1 ? 'Še 1 dan' : "Še #{header_holiday_days} dni" %></small>
+          <small><%= header_holiday_days.zero? ? 'Danes' : header_holiday_days == 1 ? 'Še 1 dan' : header_holiday_days == 2 ? 'Še 2 dneva' : "Še #{header_holiday_days} dni" %></small>
         </span>
         <span class="home-header-spotlight__arrow" aria-hidden="true"><%= ui_icon('arrow') %></span>
       <% end %>
@@ -50,7 +50,14 @@
       <% end %>
     </div>
     <% shortcut_links.each do |label, href, icon| %>
-      <%= link_to href, class: 'nav-shortcut', aria: { current: page_path == href ? 'page' : nil } do %><%= navigation_icon(icon) %><span><%= label %></span><% end %>
+      <%= link_to href, class: 'nav-shortcut', aria: { label:, current: page_path == href ? 'page' : nil } do %>
+        <%= navigation_icon(icon) %>
+        <% if icon == 'date-calculator' %>
+          <span><span class="shortcut-prefix">Datumski </span>kalkulator</span>
+        <% else %>
+          <span><%= label %></span>
+        <% end %>
+      <% end %>
     <% end %>
     <%= render 'layouts/tools_menu', main_destination: main_destination %>
   </div>

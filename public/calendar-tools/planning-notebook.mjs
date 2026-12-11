@@ -24,11 +24,33 @@ export function capacity(days, shift, absent) {
   ]
 }
 
+function download(text, name, type) {
+  const file = URL.createObjectURL(new Blob(['\ufeff', text], {type}))
+  const link = document.createElement('a')
+  link.href = file
+  link.download = name
+  document.body.append(link)
+  link.click()
+  link.remove()
+  setTimeout(() => URL.revokeObjectURL(file), 30000)
+}
+
 function activate(sheet) {
   const compare = sheet.querySelector('[data-notebook-compare]')
   const input = sheet.querySelector('[data-notebook-absent]')
   const save = sheet.querySelector('[data-visit-save]')
   if (compare) {
+    const exportDates = sheet.querySelector('[data-meetings-save]')
+    if (exportDates) {
+      exportDates.addEventListener('click', () => {
+        const selected = compare.selectedOptions[0]
+        const dates = selected.dataset.sessions.split(',')
+        if (!dates.every(value => /^\d{4}-\d{2}-\d{2}$/.test(value))) return
+        const rows = ['Datum;Dan;Ura;Prostor;Opombe', ...dates.map(date => date + ';' + selected.textContent + ';;;')]
+        download(rows.join('\r\n'), 'srecanja-' + dates[0] + '.csv', 'text/csv;charset=utf-8')
+      })
+      exportDates.hidden = false
+    }
     const update = () => paint(sheet, JSON.parse(compare.selectedOptions[0].dataset.rows))
     compare.addEventListener('change', update)
     update()
@@ -60,14 +82,7 @@ function activate(sheet) {
         (label.querySelector('input').checked ? '[x] ' : '[ ] ') + label.textContent.trim())
       const text = [visitTitle, visitVenue, visitSource, '', sheet.querySelector('.planning-copy p').textContent,
         '', ...tasks, '', 'Datum in ura:', 'Zbirno mesto:', '', location.origin + location.pathname].join('\r\n')
-      const file = URL.createObjectURL(new Blob(['\ufeff', text], {type: 'text/plain;charset=utf-8'}))
-      const link = document.createElement('a')
-      link.href = file
-      link.download = 'obisk-' + location.pathname.split('/').filter(Boolean).pop() + '.txt'
-      document.body.append(link)
-      link.click()
-      link.remove()
-      setTimeout(() => URL.revokeObjectURL(file), 30000)
+      download(text, 'obisk-' + location.pathname.split('/').filter(Boolean).pop() + '.txt', 'text/plain;charset=utf-8')
     })
     save.hidden = false
   }

@@ -94,7 +94,9 @@ class PagesController < ApplicationController
     end
     @events=calendar_events.select { |event| ImportantDays.overlaps?(event, range_start..range_end) }
     @event_map=ImportantDays.by_date(calendar_events, grid_range)
-    @upcoming=CalendarEvent.where(on:@today..).where(category:'legal').ordered.limit(3)
+    legal = CalendarEvent.where(on: @today.., category: 'legal').ordered
+    @upcoming = legal.limit(3)
+    @next_day_off = legal.where(work_free: true).first if path == '/'
     @blog_article = EditorialCatalog.article(path)
     @festival = OccasionCatalog.festival(path.split('/').last) if path.start_with?(OccasionCatalog::PATH) && path != OccasionCatalog::PATH
     @section=section_for(path)

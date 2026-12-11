@@ -20,7 +20,13 @@
 <% elsif page_path.start_with?('/tedenski-koledar/') %>
 <%= render 'weekly_calendar' %>
 <% elsif @section=='home' %>
-<div class="intro"><div><h1>Slovenski koledar za vaše načrte.</h1><p>Prazniki, osebni dogodki in orodja za vsak dan.</p></div><%= render 'calendar_studio_cta' %></div>
+<div class="intro">
+  <div>
+    <h1>Slovenski koledar</h1>
+    <p class="local-day">Danes je <time datetime="<%= @today.iso8601 %>" data-local-today><%= CalendarEngine::DAYS[@today.cwday-1] %>, <%= @today.day %>. <%= CalendarEngine::MONTHS[@today.month-1] %> <%= @today.year %></time>.</p>
+  </div>
+  <%= render 'calendar_studio_cta' %>
+</div>
 <%= render 'home' %>
 <% elsif @section=='tool' && page_path=='/nacrtovalnik-dopusta/' %>
 <%= render 'vacation_planner' %>

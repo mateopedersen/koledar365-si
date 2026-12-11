@@ -65,6 +65,7 @@ end %>
 <%= render 'designs', type: 'workdays' %>
 
 <% else %>
+<% first_date = Date.new(@year, @page.month, 1); last_date = Date.new(@year, @page.month, -1) %>
 <div class="download-workspace" data-download-workspace>
   <section class="panel gallery-context">
     <%= render 'context_heading', title: 'Delovni dnevi', expand: 'Razširi pregled' %>
@@ -72,11 +73,40 @@ end %>
       <div class="table-wrap"><table class="data-table" aria-label="Delovni dnevi in ure v letu <%= @year %>"><thead><tr><th scope="col">Mesec</th><th scope="col">Koledarski dnevi</th><th scope="col">Delovni dnevi</th><th scope="col">Ure (8 ur/dan)</th></tr></thead><tbody>
         <% (@page.month ? [@page.month] : (1..12)).each do |month| %><% result = CalendarEngine.working_days(Date.new(@year, month, 1), Date.new(@year, month, -1)) %><tr><td><a href="<%= month_url(@year, month, 'delovni-dnevi') %>"><%= CalendarEngine::MONTHS[month - 1].capitalize %></a></td><td><%= result[:calendar_days] %></td><td><%= result[:working_days] %></td><td><%= result[:working_days] * 8 %></td></tr><% end %>
       </tbody></table></div>
-      <p>Privzeti delovni teden traja od ponedeljka do petka; z zakonom določeni dela prosti dnevi se izločijo samo enkrat. Izračun ne določa vaših pogodbenih pravic.</p><a class="button primary" href="/kalkulator-delovnih-dni/">Prilagodi delovni teden in ure</a> <a href="/viri-in-metodologija/">Metodologija</a>
+      <p><%= PlanningNotebook.period(@year, @page.month).fetch(:work) %></p>
+      <p>Privzeti delovni teden traja od ponedeljka do petka; z zakonom določeni dela prosti dnevi se izločijo samo enkrat. Izračun ne določa vaših pogodbenih pravic.</p><a class="button primary" href="/kalkulator-delovnih-dni/?mode=range&amp;from=<%= first_date %>&amp;to=<%= last_date %>&amp;holidays=1&amp;hours=8&amp;start=1&amp;end=1">Prilagodi delovni teden in ure</a> <a href="/viri-in-metodologija/">Metodologija</a>
     </div>
   </section>
   <% unless @year == 2026 %><%= render 'designs', type: 'workdays' %><% end %>
 </div>
 <% end %>
 
-<% if @page.month %><section class="panel prose"><h2>Kako preverite mesečni fond ur?</h2><p>Pregled za <%= CalendarEngine::MONTHS[@page.month-1] %> <%= @year %> upošteva vse dni od ponedeljka do petka, nato odšteje zakonsko dela proste praznike, ki padejo na te dni. Ure so število preostalih delovnih dni, pomnoženo z osem. Dopust, bolniška odsotnost, krajši delovni čas in razpored izmen niso vključeni.</p><p>Za drugačen urnik ali dnevno obveznost odprite <a href="/kalkulator-delovnih-dni/?from=<%= Date.new(@year,@page.month,1) %>&amp;to=<%= Date.new(@year,@page.month,-1) %>&amp;holidays=1&amp;hours=8">kalkulator za ta mesec</a>. To je informativno štetje, ne obračun plače ali zakonskega roka.</p><p><a href="<%= month_url(@year,@page.month,'koledar') %>">Mesečni koledar z datumi</a> · <a href="/delovni-dnevi/<%= @year %>/">Primerjava vseh mesecev</a> · <a href="/prazniki/<%= @year %>/">Prazniki istega leta</a></p><p>Vir: <a href="https://www.gov.si/teme/drzavni-prazniki-in-dela-prosti-dnevi/">GOV.SI – prazniki in dela prosti dnevi</a>.</p></section><% end %>
+<% if @page.month %>
+  <% summary = CalendarEngine.working_days(first_date, last_date) %>
+  <section class="panel prose">
+    <h2>Kako preverite mesečni fond ur?</h2>
+    <p>Število dni od ponedeljka do petka pred odštevanjem praznikov je <%= summary[:working_days] + summary[:excluded_holidays].length %>.
+      <% if summary[:excluded_holidays].any? %>
+        Pri seštevku smo že upoštevali dela proste dneve.
+        <%= summary[:excluded_holidays].map { |d| PlanningNotebook.full(d).capitalize }.join(' · ') %>.
+      <% else %>
+        Noben od teh dni ni zakonsko dela prost dan.
+      <% end %>
+      Pri osmih urah na dan dobite <%= summary[:working_days] %> × 8 = <%= summary[:working_days]*8 %> ur.
+    </p>
+    <div class="table-wrap">
+      <table class="data-table">
+        <caption>Delovni tedni v mesecu, brez dopusta in drugih odsotnosti</caption>
+        <thead><tr><th scope="col">Teden ISO</th><th scope="col">Datumi dela</th><th scope="col">Dni</th><th scope="col">Ur</th></tr></thead>
+        <tbody>
+          <% summary[:dates].group_by { |d| [d.cwyear, d.cweek] }.each do |(iso_year, week), dates| %>
+            <tr><th scope="row"><%= week %><%= " (#{iso_year})" if iso_year != @year %></th><td><%= PlanningNotebook.date_list(dates) %></td><td><%= dates.size %></td><td><%= dates.size*8 %></td></tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+    <p>V tednih na meji dveh mesecev štejemo samo delovne dni izbranega meseca. Za izmene ali krajši delovnik prilagodite <a href="/kalkulator-delovnih-dni/?mode=range&amp;from=<%= first_date %>&amp;to=<%= last_date %>&amp;holidays=1&amp;hours=8">izračun za ta mesec</a>. Pri plači in pogodbenih obveznostih velja vaš dejanski razpored.</p>
+    <p><a href="<%= month_url(@year,@page.month,'koledar') %>">Mesečni koledar z datumi</a> · <a href="/delovni-dnevi/<%= @year %>/">Primerjava vseh mesecev</a> · <a href="/prazniki/<%= @year %>/">Prazniki istega leta</a></p>
+    <p>Vir: <a href="https://www.gov.si/teme/drzavni-prazniki-in-dela-prosti-dnevi/">GOV.SI, prazniki in dela prosti dnevi</a>.</p>
+  </section>
+<% end %>
