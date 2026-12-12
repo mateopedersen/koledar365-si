@@ -43,3 +43,28 @@ def restore_email_html(data):
     if counts['email_text'] or counts['mailto_links']:
         text, counts['decoder_scripts'] = re.subn(r'<script data-cfasync="false" src="/cdn-cgi/scripts/[0-9a-f]{8}/cloudflare-static/email-decode\.min\.js"></script>', '', text)
     return text.encode('utf-8'), counts
+
+
+# The edge consumes these two comments even when it leaves the public mail
+# address and mailto anchor untouched. Reinsert only literal source fragments,
+# in their original order. The caller still checks every byte of the result.
+EMAIL_OFF = re.compile(rb'<!--email_off-->(.*?)<!--/email_off-->', re.DOTALL)
+
+
+def restore_email_markers(data, source):
+    if b'<!--email_off-->' in data or b'<!--/email_off-->' in data:
+        return data, 0
+    pieces = []
+    offset = count = 0
+    for pair in EMAIL_OFF.finditer(source):
+        inner = pair[1]
+        if b'mailto:' not in inner and b'koledar365@gmail.com' not in inner:
+            return data, 0
+        pos = data.find(inner, offset)
+        if pos < 0:
+            return data, 0
+        pieces.extend((data[offset:pos], pair[0]))
+        offset = pos + len(inner)
+        count += 1
+    pieces.append(data[offset:])
+    return b''.join(pieces), count

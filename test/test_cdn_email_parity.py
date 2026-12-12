@@ -2,7 +2,7 @@ import sys
 import unittest
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'script'))
-from cdn_email_parity import restore_email_html
+from cdn_email_parity import restore_email_html, restore_email_markers
 
 def encoded(value):
     return '37' + bytes(c ^ 0x37 for c in value.encode()).hex()
@@ -39,5 +39,20 @@ class EmailParityTest(unittest.TestCase):
 
     def test_plain_source_is_unchanged(self):
         self.assertEqual(restore_email_html(self.source)[0], self.source)
+
+    def test_public_mail_markers_require_unmodified_source_bytes(self):
+        share = b'<a href="mailto:?subject=Hej">Deli</a>'
+        contact = b'<p>Kontakt: koledar365@gmail.com</p>'
+        def wrap(part):
+            return b'<!--email_off-->' + part + b'<!--/email_off-->'
+        source = wrap(share) + b'\n' + wrap(contact)
+        live = share + b'\n' + contact
+        self.assertEqual(restore_email_markers(live, source), (source, 2))
+        self.assertEqual(restore_email_markers(source, source), (source, 0))
+        for change in (live.replace(b'Hej', b'Bye'), live.replace(b'365', b'123'),
+                       live.replace(b'\n', b''), live+share, contact+share,
+                       live.replace(b'Kontakt', b'<!--/email_off-->Kontakt')):
+            self.assertNotEqual(restore_email_markers(change, source)[0], source)
+        self.assertEqual(restore_email_markers(b'No mail', wrap(b'No mail')), (b'No mail', 0))
 
 if __name__ == '__main__': unittest.main()

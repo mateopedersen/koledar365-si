@@ -6,6 +6,8 @@ on:
     paths:
       - 'site/release-manifest.json'
       - 'script/qa_production.py'
+      - 'script/cdn_email_parity.py'
+      - 'test/test_cdn_email_parity.py'
       - 'script/cdn_agent_search_parity.py'
       - 'test/test_cdn_agent_search_parity.py'
       - '.github/workflows/production-parity.yml'

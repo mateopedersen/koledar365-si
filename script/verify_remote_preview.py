@@ -8,7 +8,7 @@ sent to the preview host. TLS, exact commit and content hashes remain verified.
 import concurrent.futures,hashlib,json,os,re,sys,time
 from pathlib import Path
 from urllib.request import urlopen,Request
-from cdn_email_parity import restore_email_html
+from cdn_email_parity import restore_email_html, restore_email_markers
 from horoscope_parity import verify_daily
 from preview_source import publication_template
 
@@ -39,9 +39,12 @@ def check(p):
    if p.endswith('.html'):assert 'noindex' in row['x_robots_tag'].lower(),'Preview HTML lacks noindex header'
    if actual!=expected and p.endswith('.html'):
     body,counts=restore_email_html(body);actual=hashlib.sha256(body).hexdigest();row['email_transformations']=counts
-   if actual!=expected and re.fullmatch(r'horoskop/(?:[^/]+/)?index.html',p) and headers.get('X-Horoscope-Rendering')=='daily-html-v1':
+   if actual!=expected and p.endswith('.html'):
     local_path=Path('site',p)
     local=local_path.read_bytes() if local_path.is_file() else b''
+    body,counts['email_off_pairs']=restore_email_markers(body,local)
+    actual=hashlib.sha256(body).hexdigest()
+   if actual!=expected and re.fullmatch(r'horoskop/(?:[^/]+/)?index.html',p) and headers.get('X-Horoscope-Rendering')=='daily-html-v1':
     if hashlib.sha256(local).hexdigest()!=expected:
      # This preview belongs to an earlier verified publication. A later main
      # rebuild changes the local static template without changing the preview.
@@ -50,6 +53,8 @@ def check(p):
      snapshot=target.get('publication_commit','')
      local=publication_template(snapshot,p,expected,os.environ.get('K365_PREVIEW_GITHUB_TOKEN',''))
     assert hashlib.sha256(local).hexdigest()==expected,'Publication fallback differs from preview manifest'
+    if not counts['email_off_pairs']:
+     body,counts['email_off_pairs']=restore_email_markers(body,local)
     sign=p.split('/')[1] if p.count('/')==2 and '/izracun-znamenja/' not in p else ''
     verify_daily(local,body,sign,headers.get('X-Horoscope-Date'))
     row['match_type']='verified-daily-edge-render';actual=expected

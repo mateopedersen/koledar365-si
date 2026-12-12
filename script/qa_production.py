@@ -11,7 +11,7 @@ from urllib.request import Request,build_opener
 from urllib.error import HTTPError
 from audit_indexability import Redirects,ORIGIN
 from cdn_agent_search_parity import restore_agent_search_html
-from cdn_email_parity import restore_email_html
+from cdn_email_parity import restore_email_html, restore_email_markers
 from horoscope_parity import verify_daily
 parser=argparse.ArgumentParser();parser.add_argument('--base',default=ORIGIN);parser.add_argument('--downloads',type=Path);parser.add_argument('--out',type=Path,default=Path('evidence/qa/production'));args=parser.parse_args();args.out.mkdir(parents=True,exist_ok=True)
 site=Path('site');manifest=json.loads((site/'release-manifest.json').read_text());inventory=json.loads((site/'release-urls.json').read_text())['pages'];paths={r['path'] for r in inventory}
@@ -43,6 +43,7 @@ def check(route):
     elif suffix=='.html':
      restored,agent_meta=restore_agent_search_html(b''.join(html_chunks),args.base)
      restored,counts=restore_email_html(restored)
+     restored,counts['email_off_pairs']=restore_email_markers(restored,local.read_bytes())
      row['cdn_agent_search_transformation']=agent_meta
      row['normalized_sha256']=hashlib.sha256(restored).hexdigest();row['cdn_email_transformations']=json.dumps(counts,sort_keys=True)
      if row['normalized_sha256']==row['expected_sha256']:

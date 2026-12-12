@@ -63,6 +63,8 @@ on:
       # The live verifier has its own workflow and cannot change published bytes.
       - '!script/qa_production.py'
       - '!script/cdn_agent_search_parity.py'
+      - '!script/cdn_email_parity.py'
+      - '!script/verify_remote_preview.py'
 permissions:
   contents: write
 concurrency:
