@@ -51,7 +51,11 @@ function activate(sheet) {
       })
       exportDates.hidden = false
     }
-    const update = () => paint(sheet, JSON.parse(compare.selectedOptions[0].dataset.rows))
+    const update = () => {
+      const { rows, trip } = compare.selectedOptions[0].dataset
+      paint(sheet, JSON.parse(rows))
+      if (trip?.startsWith('/nacrtovalnik-dopusta/?')) sheet.querySelector('.planning-next').href = trip
+    }
     compare.addEventListener('change', update)
     update()
     sheet.querySelector('.planning-static').hidden = true

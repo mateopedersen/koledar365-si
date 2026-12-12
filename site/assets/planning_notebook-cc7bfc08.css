@@ -1,0 +1,89 @@
+.planning-notebook {
+  --notebook-ink: #132f50;
+  --notebook-blue: #0757a7;
+  color: var(--notebook-ink);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  gap: clamp(1rem, 2.3vw, 2rem);
+  padding: clamp(1rem, 2.25vw, 1.9rem);
+  border: 1px solid #cfddec;
+  border-radius: 1rem;
+  background: #fff;
+  margin: 1.25rem 0;
+  overflow-wrap: anywhere;
+  break-inside: avoid;
+  text-align: left;
+}
+.planning-notebook [hidden] { display: none !important }
+.planning-notebook .planning-copy { flex: 1.15 1 20rem; min-width: 0; max-width: 76ch }
+.planning-notebook .planning-copy:only-child { flex-basis: 100%; max-width: none }
+.planning-notebook .planning-copy:only-child p { max-width: 85ch }
+.planning-notebook .planning-copy h2 {
+  margin: 0 0 .6rem; line-height: 1.24;
+  font-size: clamp(1.22rem, 1.14rem + .47vw, 1.62rem);
+  color: var(--notebook-ink); letter-spacing: -.016em; text-wrap: balance;
+}
+.planning-notebook p { margin: 0; color: #364f69; font-size: 1rem; line-height: 1.58 }
+.planning-notebook .planning-next {
+  display: inline-block; margin-top: .8rem; color: var(--notebook-blue); font-weight: 700;
+  line-height: 1.45; text-underline-offset: .2em; text-decoration: underline; text-decoration-thickness: 1px;
+}
+.planning-notebook .planning-next:hover { text-decoration-thickness: 2px; color: #07366c }
+.planning-notebook .planning-calculation {
+  flex: 1 1 21rem; min-width: 0; padding: 1rem; background: #f3f8fc; border-radius: .75rem;
+}
+.planning-notebook .planning-controls { display: flex; gap: .75rem; flex-wrap: wrap; align-items: end; margin-bottom: .65rem }
+.planning-notebook .planning-controls label {
+  display: grid; grid-template-columns: minmax(0,1fr); flex: 1 1 9.5rem;
+  gap: .3rem; min-width: 0; line-height: 1.35; font-weight: 700; color: var(--notebook-ink); font-size: .93rem;
+}
+.planning-notebook .planning-controls :is(input, select) {
+  display: block; font-size: 1rem; line-height: 1.35; box-sizing: border-box;
+  padding: .6rem .75rem; min-width: 0; width: 100%; min-height: 46px; color: var(--notebook-ink);
+  background-color: #fff; border: 1px solid #7796b5; border-radius: .5rem;
+}
+.planning-notebook .planning-controls select { appearance: auto; background-image: none }
+.planning-notebook .planning-results { display: grid; margin: 0; font-variant-numeric: tabular-nums }
+.planning-notebook .planning-results > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1rem; padding-block: .55rem }
+.planning-results > div + div { border-top: 1px solid #ccdce9 }
+.planning-notebook .planning-results dt { color: #375675; font-size: .94rem; flex: 1 1 10rem; line-height: 1.4 }
+.planning-notebook .planning-results dd { color: var(--notebook-ink); font-size: 1rem; margin: 0; line-height: 1.42; font-weight: 700; flex: 1 1 11rem }
+.planning-notebook .planning-tip { margin-top: .55rem; font-size: .9rem; color: #405671 }
+.planning-notebook label.planning-check { padding-block: .5rem; display: flex; align-items: start; gap: .6rem; font-size: 1rem; cursor: pointer; line-height: 1.45; color: #163658 }
+.planning-notebook .planning-check input { appearance: auto; flex: none; height: 1.25rem; width: 1.25rem; margin: .08rem 0 0; accent-color: #085498 }
+.planning-notebook button:is([data-visit-save], [data-meetings-save]) { background: #084780; color: #fff; border: 1px solid #084780; padding: .65rem .85rem; min-height: 46px; height: auto; margin-top: .4rem; font: inherit; font-weight: 700; line-height: 1.32; white-space: normal; border-radius: .6rem; cursor: pointer }
+.planning-notebook button:is([data-visit-save], [data-meetings-save]):hover { background: #052f5f; color: white }
+.planning-notebook :is(a, input, select, button):focus-visible { outline: 3px solid #0758a9; outline-offset: 3px }
+/* The notebook spans the page. Keeping this a viewport rule avoids stale
+   media queries after rotation in WebKit 26.0 with inline-size containment. */
+@media (max-width: 38rem) {
+  .planning-notebook .planning-calculation { padding: .8rem }
+  .planning-notebook .planning-results > div { display: grid; grid-template-columns: minmax(0,1fr) }
+}
+@media print {
+  .planning-notebook .planning-next, .planning-notebook button { display: none }
+  .planning-notebook { padding: .6rem; border: 1px solid #999; color: #111 }
+}
+
+/* Long weekends. The request dates stay separate from the entire trip. */
+.break-comparison {container-type: inline-size}
+.break-comparison :is(h2,p) {max-width: 76ch}
+.break-comparison h2 {margin-block:1rem .45rem}
+.break-comparison .year-links {flex-wrap:wrap}
+.break-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(17rem,100%),1fr));gap:.8rem;margin-block:1rem}
+.break-choice {display:flex;flex-direction:column;min-width:0;overflow-wrap:anywhere;background:linear-gradient(#f3f8fd,#fff);border:1px solid #cfdeeb;border-radius:14px;padding:1.05rem}
+.break-choice h3 {font-size:1.02rem;line-height:1.4;margin:0;color:#15375f}
+.break-choice p {margin:0;line-height:1.5}
+.break-choice .break-choice-total {display:flex;align-items:baseline;gap:.45rem;margin:.45rem 0 .12rem;font-weight:700;color:#0b537e}
+.break-choice-total strong {font-size:2.4rem;line-height:1.15;font-variant-numeric:tabular-nums}
+.break-choice .break-leave {margin:.9rem 0;border-top:1px solid #dbe6f1;padding-top:.55rem;font-size:.94rem}
+.break-leave b {display:block;font-size:.86rem;color:#194d57}
+.break-choice .break-open {display:flex;justify-content:space-between;align-items:center;gap:.5rem;min-height:44px;margin-top:auto;padding:.6rem .8rem;border-radius:8px;background:#115691;color:white;font-weight:750;text-decoration:none}
+.break-choice .break-open:is(:hover,:focus-visible) {background:#0b3e6e;color:white;text-decoration:underline;text-underline-offset:.2em}
+.break-open .ui-icon {width:18px;height:18px;flex:none}
+.break-alternatives {margin:.75rem 0 0;padding:0;list-style:none}
+.break-alternatives li {display:grid;grid-template-columns:minmax(0,1fr) minmax(8rem,.6fr) minmax(0,1.3fr);align-items:baseline;gap:1rem;line-height:1.5;padding:.8rem 0;border-top:1px solid #dce6f1}
+.break-alternatives a {font-weight:750}
+@container (min-width:56rem) {.break-grid:has(>:nth-child(6)){grid-template-columns:repeat(3,minmax(0,1fr))}}
+@container (max-width:44rem) {.break-alternatives li {grid-template-columns:1fr;gap:.3rem}.break-grid:has(>:nth-child(5)) {grid-template-columns:repeat(auto-fit,minmax(min(15rem,100%),1fr))}}
