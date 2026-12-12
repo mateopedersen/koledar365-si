@@ -53,6 +53,21 @@ class SunEngine
     }
   end
 
+  # The azimuth is clockwise from true north. The shadow estimate is
+  # geometric, for a vertical metre on level ground, without refraction.
+  def self.sightline(instant, city_id)
+    _, latitude, longitude = CITIES.fetch(city_id)
+    angles = solar_position(instant, longitude, latitude)
+    rad = Math::PI / 180.0
+    hour = angles.fetch(:hour_angle) * rad
+    lat = latitude * rad
+    declination = angles.fetch(:declination) * rad
+    x = Math.cos(hour) * Math.sin(lat) - Math.tan(declination) * Math.cos(lat)
+    azimuth = (Math.atan2(Math.sin(hour), x) / rad + 180) % 360
+    altitude = angles.fetch(:altitude)
+    { altitude:, azimuth:, shadow: (1.0 / Math.tan(altitude * rad) if altitude >= 5) }
+  end
+
   def self.city?(city_id)
     CITIES.key?(city_id)
   end

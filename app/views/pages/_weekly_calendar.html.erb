@@ -12,7 +12,7 @@
 <header class="weekly-hero">
   <div>
     <h1><%= @title %></h1>
-    <p><%= catalogue_year ? "Odprite teden leta #{catalogue_year} po datumu ali številki ISO." : 'Odprite teden po datumu ali številki ISO.' %> Razporedite obveznosti od ponedeljka do nedelje, zapišite prednostne naloge in prenesite tedenski planer v PDF.</p>
+    <p><%= catalogue_year ? @description : 'Odprite teden po datumu ali številki ISO. Razporedite obveznosti od ponedeljka do nedelje, zapišite prednostne naloge in prenesite tedenski planer v PDF.' %></p>
   </div>
   <div class="weekly-hero__actions">
     <a href="#tedenski-nacrt" class="button primary">Odpri tedenski planer</a>

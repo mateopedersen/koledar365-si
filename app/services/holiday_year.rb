@@ -35,7 +35,6 @@ class HolidayYear
     chosen = []
     CalendarEngine.vacations(year, budget).each do |option|
       next if chosen.any? { |existing| option[:from] <= existing[:to] && option[:to] >= existing[:from] }
-      option[:leave_dates] = (option[:from]..option[:to]).select { |date| date.cwday <= 5 && !free_dates.include?(date) }
       chosen << option
       break if chosen.size == limit
     end

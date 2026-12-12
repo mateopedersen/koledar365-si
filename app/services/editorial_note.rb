@@ -1,9 +1,12 @@
 class EditorialNote
   MONTH_NAMES = %w[januar februar marec april maj junij julij avgust september oktober november december].freeze
   MONTH_GENITIVE = %w[januarja februarja marca aprila maja junija julija avgusta septembra oktobra novembra decembra].freeze
-  PERIOD = %r{\A/(koledar|tedenski-koledar|delovni-dnevi|prazniki|podaljsani-vikendi|lunin-koledar|pomembni-dnevi)/(202[6-9]|2030)(?:/([a-z]+))?/\z}
+  PERIOD = %r{\A/(koledar|delovni-dnevi|lunin-koledar)/(202[6-9]|2030)(?:/([a-z]+))?/\z}
 
   def self.for(path, city: nil)
+    if (example = PlanningNotebook.annual_case(path))
+      return annual_note(*path.split('/').drop(1), example)
+    end
     return EditorialCatalog.notes[path] if EditorialCatalog.notes.key?(path)
     return SunLocalEditorial.for(city) if city
 
@@ -34,48 +37,42 @@ class EditorialNote
     work = "/delovni-dnevi/#{year}/"
 
     case family
-    when 'koledar', 'tedenski-koledar'
-      calendar(family, label, from, to, month, month_route, holidays, work)
+    when 'koledar'
+      calendar(label, from, to, month, month_route, holidays, work)
     when 'delovni-dnevi'
       work_summary(label, from, to, month, holidays, work)
-    when 'prazniki'
-      holiday_summary(year, from, to, work)
-    when 'podaljsani-vikendi'
-      if year == 2027
-        start = Date.new(year, 6, 25)
-        leave = Date.new(year, 6, 28)
-        text = "Od #{date_label(start)} do #{date_label(leave)} so pri običajnem petdnevnem tednu lahko štirje prosti dnevi, če je odobren ponedeljek dopusta."
-      else
-        start = CalendarEngine.work_free_dates(from, to).find(&:friday?)
-        text = start ? "Primer za #{year}: #{date_label(start)} je praznični petek. Če sta sobota in nedelja v vašem urniku prosti, dobite z odobrenim naslednjim ponedeljkom štiri dni oddiha." :
-          "V letu #{year} najprej v koledarju poiščite proste dneve tik ob koncu tedna in pri vsakem izračunajte potrebno odsotnost."
-      end
-      note("#{year}: preverite predlog s svojim urnikom",
-        [text, 'Pri primerjavi terminov si zabeležite po dve številki: dolžino oddiha in delovne dni, ki bi jih morali pokriti z dopustom. Praznik med vašimi običajnimi prostimi dnevi sam po sebi ne poveča števila prostih dni.'],
-        [holidays, '/nacrtovalnik-dopusta/', '/blog/dopust-s-prazniki-in-solskim-letom/'], %w[holidays leave])
     when 'lunin-koledar'
       lunar_summary(label, from, to, month)
-    when 'pomembni-dnevi'
-      movable = CalendarEngine.easter(year)
-      note("#{year}: primerjajte stalne in premične dneve",
-        ["Velikonočna nedelja je #{date_label(movable)}, pri dnevu kulture pa izhajajte iz stalnega datuma 8. februarja. Dopust, običaj in mednarodno obeležje preverjajte v ustreznih pregledih.",
-         'Pri premičnem običaju za načrtovanje uporabite izbrano leto, pri lokalnem dogodku pa je merodajen program organizatorja. Tako se zlahka izognete kopiranju termina iz drugega leta.'],
-        [holidays, "/koledar/#{year}/", '/blog/letni-koledar-nacrt-za-12-mesecev/'], %w[holidays])
     end
   end
 
-  def self.calendar(family, label, from, to, month, month_route, holidays, work)
+  def self.annual_note(family, year, example)
+    _intro, question, *paragraphs = example
+    links, sources = case family
+    when 'tedenski-koledar'
+      [["/koledar/#{year}/", '/stevilka-tedna/', '/blog/tedenski-koledar-pregled-v-30-minutah/'], %w[iso holidays]]
+    when 'prazniki'
+      [["/delovni-dnevi/#{year}/", '/kalkulator-delovnih-dni/', '/blog/osebni-koledar-ics-med-napravami/'], %w[holidays]]
+    when 'pomembni-dnevi'
+      [["/prazniki/#{year}/", "/koledar/#{year}/", '/blog/letni-koledar-nacrt-za-12-mesecev/'], %w[holidays]]
+    when 'podaljsani-vikendi'
+      [["/prazniki/#{year}/", '/nacrtovalnik-dopusta/', '/blog/dopust-s-prazniki-in-solskim-letom/'], %w[holidays leave]]
+    else
+      raise ArgumentError, "Unknown annual record #{family}/#{year}"
+    end
+    note(question, paragraphs, links, sources)
+  end
+
+  def self.calendar(label, from, to, month, month_route, holidays, work)
     first_day = CalendarEngine::DAYS.fetch(from.cwday - 1)
     first_week = "#{from.cwyear}-W#{format('%02d', from.cweek)}"
     last_week = "#{to.cwyear}-W#{format('%02d', to.cweek)}"
-    text = if family == 'tedenski-koledar'
-      "Prvi datum leta #{label} je #{first_day} v tednu #{first_week}; zadnji datum je v tednu #{last_week}. Pri dogovoru tik ob novem letu poleg številke tedna vedno napišite tudi leto tedna."
-    elsif month
+    text = if month
       "#{label} ima #{to.day} dni. Prvi dan je #{first_day} in spada v #{first_week}. Za načrt, ki se nadaljuje v naslednji mesec, preglejte tudi zadnjo koledarsko vrstico (#{last_week})."
     else
       "Leto #{label} ima #{to.yday} dni in se začne na dan #{first_day} v tednu #{first_week}. Pri letnem načrtu zabeležite fiksne roke, nato poiščite konkreten mesec in izračunajte delovne dni za svoj urnik."
     end
-    calendar_link = month || family == 'tedenski-koledar' ? "/koledar/#{from.year}/" : month_route
+    calendar_link = month ? "/koledar/#{from.year}/" : month_route
     note("#{label}: datum, teden in delovni urnik",
       [text, 'Pri planiranju odsotnosti preverite še razliko med koledarskim datumom praznika in delovnim dnem. Pri tisku mesečnega ali letnega pregleda izberite format lista pred prenosom.'],
       [calendar_link, holidays, work, '/blog/tedenski-koledar-pregled-v-30-minutah/'], %w[iso holidays])
@@ -161,14 +158,5 @@ class EditorialNote
       [month ? "/lunin-koledar/#{from.year}/" : '/lunine-mene/', '/polna-luna/', '/blog/lunin-koledar-opazovalni-dnevnik/'], %w[moon sun])
   end
 
-  def self.holiday_summary(year, from, to, work)
-    days = CalendarEngine.work_free_dates(from, to)
-    weekdays = days.count { |day| day.cwday <= 5 }
-    note("#{year}: kateri prosti dnevi vplivajo na delovni teden?",
-      ["V letu #{year} je v koledarju #{days.size} različnih zakonsko dela prostih datumov, od tega #{weekdays} od ponedeljka do petka. Običajni petdnevni urnik zato izloči teh #{weekdays} delovnih datumov.",
-       'Pri razporedu, ki vključuje sobote ali nedelje, rezultat preračunajte s svojimi delovnimi dnevi. Če praznike uvozite v osebni koledar, najprej preverite, da je datoteka za izbrano leto.'],
-      [work, '/kalkulator-delovnih-dni/', '/blog/osebni-koledar-ics-med-napravami/'], %w[holidays])
-  end
-
-  private_class_method :note, :date_label, :period, :calendar, :work_summary, :workday_examples, :monthly_work_example, :lunar_summary, :holiday_summary
+  private_class_method :note, :date_label, :period, :calendar, :work_summary, :workday_examples, :monthly_work_example, :lunar_summary, :annual_note
 end

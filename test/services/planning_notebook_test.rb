@@ -93,6 +93,33 @@ class PlanningNotebookTest < ActiveSupport::TestCase
     end
   end
 
+  test 'all cities have individual observation questions and two testable solar positions' do
+    keys = SunEngine::CITIES.keys
+    assert_equal keys.sort, PlanningNotebook.read_rows('sunlight').keys.sort
+    examples = keys.map { |city| SunLocalEditorial.observation(city) }
+    %i[title body].each { |field| assert_equal keys.size, examples.pluck(field).uniq.size }
+    keys.zip(examples).each do |city, example|
+      first, last = example.fetch(:points)
+      assert_operator first.fetch(:time), :<, last.fetch(:time)
+      [first, last].each do |point|
+        assert_includes point.fetch(:path), "/#{city}/?date=#{example.fetch(:date)}&time=#{point.fetch(:time).tr('.', ':')}#pot-sonca"
+        assert_operator point.fetch(:altitude), :>=, 5
+        assert_operator point.fetch(:azimuth), :>, 0
+        assert_operator point.fetch(:azimuth), :<, 360
+        assert_in_delta 1, point.fetch(:shadow) * Math.tan(point.fetch(:altitude) * Math::PI / 180.0), 1e-8
+      end
+    end
+    assert_nil SunEngine.sightline(Time.utc(2027,12,1), 'maribor')[:shadow]
+  end
+
+  test 'image download labels preserve format names in explanatory copy' do
+    require Rails.root.join('lib/image_format_labels')
+    guidance = 'V obliki WebP. Naložite JPG, PNG ali WebP. Pretvorba v WebP. Slika WebP'
+    assert_equal guidance, ImageFormatLabels.localize(guidance)
+    assert_equal 'Prenesi sliko', ImageFormatLabels.localize('Prenesi WebP')
+    assert_equal 'Štiri predloge v formatih PDF in WebP.', ImageFormatLabels.localize('Štiri predloge PDF in WebP.')
+  end
+
   test 'moon series use matching data sets and sunsets are local' do
     assert_equal 'phases', PlanningNotebook.for('/lunin-koledar/2026/december/').fetch(:kind)
     assert_equal 7, PlanningNotebook.for('/lunin-koledar/2028/februar/').fetch(:options).size
@@ -101,5 +128,41 @@ class PlanningNotebookTest < ActiveSupport::TestCase
     reference = SunEngine.calculate(Date.new(2027,7,15),'koper')[:set]
     assert_equal reference.strftime('%H.%M'), city[6][1][2].last
     assert_equal (reference - 90.minutes).strftime('%H.%M'), city[6][1][0].last
+  end
+  test 'all eighteen annual pages answer a different question and use the matching introduction' do
+    records = PlanningNotebook.annual_cases
+    assert_equal 18, records.size
+    assert_equal 18, records.values.map(&:first).uniq.length
+    assert_equal 18, records.values.map(&:second).uniq.length
+    records.each do |path, (intro, title, first, second)|
+      assert_includes intro, path.split('/').last
+      route = "/#{path}/"
+      note = EditorialNote.for(route)
+      assert_equal title, note.fetch('title')
+      assert_equal [first, second], note.fetch('paragraphs')
+      assert_equal intro, PageMetadata.description(Page.find_by!(path: route), year: path.split('/').last.to_i)
+      assert note.fetch('sources').all? { |key| EditorialCatalog.sources.key?(key) }
+    end
+  end
+
+  test 'calendar allowance and single-trip day views use the same dates, even for long breaks' do
+    assert_equal [7, 6, 10, 13, 12], (2026..2030).map { |y| CalendarEngine.work_free_dates(Date.new(y,1,1), Date.new(y,12,31)).count { |d| d.cwday < 6 } }
+    (2027..2030).each do |year|
+      periods = CalendarEngine.break_windows(year, 1)
+      choice = periods.first
+      assert_equal({2027 => 4, 2028 => 6, 2029 => 6, 2030 => 5}.fetch(year), choice[:total])
+      assert_equal 1, choice[:leave]
+      assert_equal CalendarEngine.working_days(choice[:from], choice[:to]).fetch(:dates), choice[:leave_dates]
+      assert_equal 4, PlanningNotebook.breaks(year, season: true).fetch(:planner_links).uniq.size
+      assert_operator CalendarEngine.vacations(year, 30).first[:total], :>, 32
+    end
+    assert_raises(ArgumentError) { CalendarEngine.break_windows(2028, 31) }
+  end
+  test '2026 includes working holidays in spring but not the later Triglav amendment' do
+    days = CalendarEngine.statutory_events(2026)
+    assert_equal 22, days.size
+    assert_equal %w[06-08 08-17 09-15 09-23 10-25 11-10 11-23], days.reject { |e| e[:work_free] }.map { |e| e[:on].strftime('%m-%d') }
+    assert_equal 23, CalendarEngine.statutory_events(2027).size
+    assert_equal Date.new(2027,8,7), CalendarEngine.statutory_events(2027).find { |e| e[:slug] == 'dan-triglava' }.fetch(:on)
   end
 end

@@ -37,7 +37,7 @@
 <% if @section=='horoscope' %><%= stylesheet_link_tag 'horoscope' %><script type="module" src="/horoscope/experience-v2.mjs"></script><% end %>
 <% if page_path == '/ustvari-koledar/' %><link rel="stylesheet" href="/studio/studio.css?v=20261124-controls"><script type="module" src="/studio/studio.mjs?v=20261123-1"></script><% end %>
 <% if @section=='holidays' %><%= stylesheet_link_tag 'holidays' %><%= javascript_include_tag 'holidays',defer:true %><% end %>
-<% if page_path == '/kalkulator-delovnih-dni/' || (@section=='workdays' && !@page.month) %><%= stylesheet_link_tag 'workdays' %><%= javascript_include_tag 'workdays',defer:true %><% end %>
+<% if page_path == '/kalkulator-delovnih-dni/' || @section=='workdays' %><%= stylesheet_link_tag 'workdays' %><%= javascript_include_tag 'workdays',defer:true %><% end %>
 <% if @section=='observance' %><%= stylesheet_link_tag 'observances' %><% end %>
 <% if %w[observance festival_detail shopping_guide].include?(@section) %>
   <%= stylesheet_link_tag 'occasion_planner' %>

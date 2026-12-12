@@ -1,0 +1,58 @@
+<% first = Date.new(year, month, 1)
+   last = Date.new(year, month, -1)
+   result = CalendarEngine.working_days(first, last)
+   count = result.fetch(:working_days)
+   free = CalendarEngine.work_free_dates(first, last)
+   reduced = result.fetch(:excluded_holidays)
+   previous = first.prev_month
+   following = first.next_month
+   dates = (first..last).map { |day| [day.iso8601, day.cwday, day.cwyear, day.cweek, free.include?(day)] } %>
+<section class="work-month-lookup" data-work-month data-days="<%= dates.to_json %>" aria-labelledby="month-hours-title">
+  <header class="work-month-top">
+    <h1 id="month-hours-title"><%= @title %></h1>
+    <nav aria-label="Sosednja meseca">
+      <% if CalendarEngine::YEARS.include?(previous.year) %>
+        <a href="<%= month_url(previous.year, previous.month, 'delovni-dnevi') %>" data-work-link rel="prev"><%= ui_icon('chevron-left') %> <%= CalendarEngine::MONTHS[previous.month-1].capitalize %></a>
+      <% end %>
+      <% if CalendarEngine::YEARS.include?(following.year) %>
+        <a href="<%= month_url(following.year, following.month, 'delovni-dnevi') %>" data-work-link rel="next"><%= CalendarEngine::MONTHS[following.month-1].capitalize %> <%= ui_icon('chevron-right') %></a>
+      <% end %>
+    </nav>
+  </header>
+  <div class="work-month-strip">
+    <div>
+      <p class="work-month-figures" aria-live="polite" aria-atomic="true">
+        <strong data-period-count><%= I18n.t('work_days', count: count) %></strong>
+        <strong data-period-hours><%= count * 8 %> ur</strong>
+      </p>
+      <p data-period-schedule>Od ponedeljka do petka, 8 ur na dan. Dela prosti dnevi so že odšteti.</p>
+      <p data-period-excluded><%= reduced.empty? ? 'Noben praznik ne skrajša izbranega urnika.' : "Izločeni datumi: #{PlanningNotebook.date_list(reduced)}" %></p>
+    </div>
+    <div class="work-month-destinations">
+      <a href="#delovni-tedni">Po tednih</a>
+      <a href="#design-gallery"><%= ui_icon('print') %>15 predlog za tisk</a>
+    </div>
+  </div>
+  <details class="work-month-schedule" hidden>
+    <summary>Prilagodite dneve in ure</summary>
+    <div class="work-month-fields">
+      <fieldset>
+        <legend>Delam ob naslednjih dnevih</legend>
+        <div class="work-month-week">
+          <% CalendarEngine::DAYS.each_with_index do |day, i| %>
+            <label><input type="checkbox" data-period-day value="<%= i+1 %>" aria-label="<%= day %>" <%= 'checked' if i<5 %>><span><%= CalendarEngine::SHORT_DAYS[i] %></span></label>
+          <% end %>
+        </div>
+      </fieldset>
+      <label>Ur na dan<input type="number" min="0" max="24" step="0.25" inputmode="decimal" value="8" data-period-daily aria-describedby="period-error"></label>
+      <label><input type="checkbox" data-period-skip checked>Odštej zakonsko dela proste dni</label>
+      <button type="button" data-period-reset>Ponastavi</button>
+    </div>
+    <p id="period-error" role="status" hidden></p>
+  </details>
+  <div class="work-month-actions">
+    <button type="button" data-period-save hidden><%= ui_icon('download') %> Prenesi razpored CSV</button>
+    <a data-period-calculator href="/kalkulator-delovnih-dni/?mode=range&amp;from=<%= first %>&amp;to=<%= last %>&amp;start=1&amp;end=1&amp;hours=8&amp;holidays=1">Izberite drugo obdobje</a>
+  </div>
+  <p data-period-notice role="status" hidden></p>
+</section>

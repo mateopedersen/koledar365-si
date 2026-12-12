@@ -8,8 +8,8 @@
     <div class="holiday-intro">
       <span class="eyebrow"><span class="holiday-slovenia-mark" aria-hidden="true"></span> SLOVENIJA · VAŠ KOLEDAR PROSTIH DNI</span>
       <h1 id="holiday-title">Prazniki <span><%= @year %>.</span></h1>
-      <p class="holiday-hero-tagline">Več prostega časa.<br>Več lepih načrtov.</p>
-      <p>Vsi <strong>prazniki in dela prosti dnevi</strong> na enem mestu. Preverite datume, poiščite daljši oddih in načrtujte leto po svoje.</p>
+      <p class="holiday-hero-tagline"><%= @holidays.working_days %> delovnih dni<br>pri delu od ponedeljka do petka.</p>
+      <p><%= @description %></p>
       <nav class="holiday-years" aria-label="Leto praznikov"><% CalendarEngine::INTERACTIVE_YEARS.each do |year| %><a href="/prazniki/<%= year %>/" <%= 'aria-current=page' if year==@year %>><%= year %></a><% end %></nav>
       <div class="holiday-hero-actions"><a class="holiday-primary" href="#prazniki-seznam"><%= ui_icon('calendar') %> Pregled praznikov <%= ui_icon('chevron-right') %></a><a href="#holiday-downloads"><%= ui_icon('download') %> PDF in slike</a></div>
     </div>

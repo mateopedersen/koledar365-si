@@ -27,11 +27,19 @@ class CalendarEngine
     ((first-(first.cwday-1))..(last+(7-last.cwday))).to_a.each_slice(7).to_a
   end
   def self.statutory_work_free_events(year)
+    statutory_events(year, free_only: true)
+  end
+
+  def self.statutory_events(year, free_only: false)
     source=@statutory_source ||= PackageImporter.read('slovenia-localisation')
-    source.fetch('holiday_definitions').select { |row| row['work_free'] }.flat_map do |row|
+    source.fetch('holiday_definitions').flat_map do |row|
+      next [] if free_only && !row['work_free']
+      # ZPDPD-I entered into force on 17 October 2026. The first statutory
+      # observance on 7 August was therefore after the end of the 2026 list.
+      next [] if row.fetch('id') == 'dan-triglava' && year < 2027
       rule_dates(row.fetch('rule'),year).map do |date|
         {key:"legal:#{row.fetch('id')}:#{date.iso8601}",slug:row.fetch('id'),title:row.fetch('name_sl'),on:date,
-         category:'legal',work_free:true,state_holiday:row.fetch('state_holiday'),
+         category:'legal',work_free:row.fetch('work_free'),state_holiday:row.fetch('state_holiday'),
          source_url:source.fetch('sources').fetch('law').fetch('url')}
       end
     end.sort_by { |row| row.fetch(:on) }
@@ -52,20 +60,35 @@ class CalendarEngine
     working=days.select { |d| weekdays.include?(d.cwday) && !holidays.include?(d) }
     {calendar_days: days.size, working_days: working.size, dates: working, excluded_holidays: holidays.select { |d| days.include?(d)&&weekdays.include?(d.cwday) }}
   end
-  def self.vacations(year,budget)
-    free=CalendarEvent.where(on: Date.new(year,1,1)..Date.new(year,12,31),work_free: true).pluck(:on).to_set
-    dates=(Date.new(year,1,1)..Date.new(year,12,31)).to_a
-    options=[]
-    dates.each_with_index do |start,i|
-      next if start.cwday<6&&!free.include?(start)
-      used=0
-      dates[i,32].each do |finish|
-        used+=1 if finish.cwday<6&&!free.include?(finish)
-        break if used>budget
-        next if (finish-start)<2 || (finish.cwday<6&&!free.include?(finish))
-        options << {from:start,to:finish,leave:used,total:(finish-start).to_i+1}
+  # The split-year planner bridges days that are already free. A single
+  # continuous holiday may also start or finish on a booked workday.
+  def self.break_windows(year, budget, bridge_only: false)
+    raise ArgumentError, 'Nepodprto leto.' unless INTERACTIVE_YEARS.include?(year)
+    raise ArgumentError, 'Izberite od 0 do 30 dni dopusta.' unless budget.is_a?(Integer) && (0..30).cover?(budget)
+    first = Date.new(year, 1, 1)
+    last = Date.new(year, 12, 31)
+    holidays = work_free_dates(first, last).to_set
+    dates = (first..last).to_a
+    options = []
+    dates.each_with_index do |start, i|
+      next if bridge_only && start.cwday < 6 && !holidays.include?(start)
+      leave = []
+      weekend = false
+      i.upto(dates.length - 1) do |j|
+        finish = dates.fetch(j)
+        weekend ||= finish.cwday >= 6
+        working = finish.cwday < 6 && !holidays.include?(finish)
+        leave << finish if working
+        break if leave.size > budget
+        next if j - i < 2 || !weekend || (bridge_only && working)
+
+        options << { from: start, to: finish, leave: leave.size, leave_dates: leave.dup, total: j - i + 1 }
       end
     end
-    options.sort_by { |o| [-o[:total],o[:leave],o[:from]] }.uniq { |o| [o[:from],o[:leave]] }.first(20)
+    options.sort_by { |o| [-o[:total], o[:leave], o[:from]] }
+  end
+
+  def self.vacations(year, budget)
+    break_windows(year, budget, bridge_only: true).uniq { |o| [o[:from], o[:leave]] }.first(20)
   end
 end

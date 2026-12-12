@@ -250,6 +250,125 @@
     }
   }
 
+
+  const fmt = new Intl.NumberFormat('sl-SI', {useGrouping:false, maximumFractionDigits: 2});
+  const validShift = value => value !== '' && Number(value) >= 0 && Number(value) <= 24 && Number.isInteger(Number(value) * 4);
+  const initial = new URLSearchParams(location.search);
+  const readPattern = (dayInputs, daily, exclude) => {
+    const days = initial.get('weekdays') || '';
+    if (/^[1-7](?:,[1-7]){0,6}$/.test(days)) {
+      const set = new Set(days.split(','));
+      dayInputs.forEach(input => { input.checked = set.has(input.value); });
+    }
+    const time = initial.get('hours') || '';
+    if (/^\d{1,2}(?:\.\d{1,2})?$/.test(time) && validShift(time)) daily.value = String(Number(time));
+    if (initial.get('holidays') === '0') exclude.checked = false;
+  };
+  const scheduleLinks = Array.from(document.querySelectorAll('[data-work-link]'), link =>
+    [link, link.getAttribute('href')]);
+  function applyPattern(url, weekdays, hours, exclude) {
+    url.searchParams.set('weekdays', [...weekdays].join(','));
+    url.searchParams.set('hours', String(hours));
+    url.searchParams.set('holidays', exclude ? '1' : '0');
+    return url.pathname + url.search + url.hash;
+  }
+  function carryPattern(weekdays, hours, exclude) {
+    const standard = [...weekdays].join(',') === '1,2,3,4,5' && hours === 8 && exclude;
+    scheduleLinks.forEach(([link, href]) => {
+      link.setAttribute('href', standard ? href : applyPattern(new URL(href, location.href), weekdays, hours, exclude));
+    });
+    if (!/^https?:$/.test(location.protocol) || !scheduleLinks.length) return;
+    const url = new URL(location.href);
+    if (standard) {
+      for (const p of ['weekdays', 'hours', 'holidays']) url.searchParams.delete(p);
+    } else {
+      applyPattern(url, weekdays, hours, exclude);
+    }
+    if (url.href !== location.href) {
+      try { history.replaceState(history.state, '', url); } catch { /* Private session may restrict history. */ }
+    }
+  }
+
+  const period = document.querySelector('[data-work-month]');
+  if (period) {
+    const find = selector => period.querySelector(selector);
+    const dateRows = JSON.parse(period.dataset.days);
+    const daily = find('[data-period-daily]');
+    const skip = find('[data-period-skip]');
+    const inputs = [...period.querySelectorAll('[data-period-day]')];
+    const fields = find('.work-month-schedule');
+    const button = find('[data-period-save]');
+    const notice = find('[data-period-notice]');
+    const error = find('#period-error');
+    const calculatorLink = find('[data-period-calculator]');
+    const baseLink = calculatorLink.getAttribute('href');
+    const dayLabels = inputs.map(input => input.getAttribute('aria-label'));
+    const dayShort = inputs.map(input => input.parentElement.textContent.trim());
+    let csv;
+    function updateMonth() {
+      const weekdays = new Set(inputs.filter(input => input.checked).map(input => Number(input.value)));
+      const hours = Number(daily.value);
+      const valid = validShift(daily.value);
+      const problem = !weekdays.size ? 'Izberite vsaj en delovni dan.' :
+        !valid ? 'Vpišite število ur od 0 do 24 v korakih po četrt ure.' : '';
+      daily.setAttribute('aria-invalid', String(!valid));
+      error.textContent = problem ? problem + ' Zgoraj je zadnji veljavni izračun.' : '';
+      error.hidden = !problem;
+      button.disabled = Boolean(problem);
+      calculatorLink.hidden = Boolean(problem);
+      notice.hidden = true;
+      if (problem) return;
+      let count = 0;
+      const excluded = [];
+      const entries = ['Datum;Dan;Teden ISO;Vrsta dneva;Ure'];
+      for (const [date, day, isoYear, week, holiday] of dateRows) {
+        const planned = weekdays.has(day);
+        const working = planned && !(skip.checked && holiday);
+        if (working) count++;
+        if (planned && !working) excluded.push(date);
+        let label = working ? 'Delovni dan' : 'Prosti dan po urniku';
+        if (holiday) label = working ? 'Delo na dela prost dan' : planned ? 'Dela prost dan po zakonu' : 'Prost po urniku in zakonu';
+        entries.push([date, dayLabels[day - 1], `${isoYear}-W${String(week).padStart(2, '0')}`, label, fmt.format(working ? hours : 0)].join(';'));
+      }
+      csv = '\uFEFF' + entries.join('\r\n') + '\r\n';
+      const schedule = [...weekdays].join(',') === '1,2,3,4,5' ? 'Od ponedeljka do petka' :
+        [...weekdays].map(day => dayShort[day - 1]).join(', ');
+      find('[data-period-count]').textContent = `${count} ${workdayLabel(count)}`;
+      find('[data-period-hours]').textContent = hourText.format(count * hours);
+      find('[data-period-schedule]').textContent = `${schedule}, ${fmt.format(hours)} h na dan.`;
+      find('[data-period-excluded]').textContent = !skip.checked ? 'Zakonsko dela prosti dnevi se štejejo po vašem urniku.' :
+        excluded.length ? 'Odšteti datumi: ' + excluded.map(date => {
+          const [, m, d] = date.split('-');
+          return `${Number(d)}.${Number(m)}.`;
+        }).join(', ') : 'Noben praznik ne skrajša izbranega urnika.';
+      calculatorLink.setAttribute('href', applyPattern(new URL(baseLink, location.href), weekdays, hours, skip.checked));
+      carryPattern(weekdays, hours, skip.checked);
+    }
+    readPattern(inputs, daily, skip);
+    inputs.forEach(input => input.addEventListener('change', updateMonth));
+    skip.addEventListener('change', updateMonth);
+    daily.addEventListener('input', updateMonth);
+    find('[data-period-reset]').addEventListener('click', () => {
+      inputs.forEach(input => { input.checked = Number(input.value) <= 5; });
+      daily.value = '8';
+      skip.checked = true;
+      updateMonth();
+    });
+    button.addEventListener('click', () => {
+      if (!csv || button.disabled) return;
+      try {
+        globalThis.Calendar365Downloads.save(csv, 'delovni-dnevi-' + dateRows[0][0].slice(0,7) + '.csv', 'text/csv;charset=utf-8');
+        notice.textContent = 'V preglednici je za vsak datum navedeno število ur po izbranem urniku.';
+      } catch {
+        notice.textContent = 'Datoteke ni bilo mogoče pripraviti. Preverite povezavo in poskusite znova.';
+      }
+      notice.hidden = false;
+    });
+    updateMonth();
+    fields.hidden = false;
+    button.hidden = false;
+  }
+
   const dashboard = document.querySelector('[data-workdays-dashboard]');
   if (!dashboard) return;
 
@@ -265,7 +384,7 @@
 
   const update = () => {
     const hours = Number(hoursInput.value);
-    const validHours = Number.isFinite(hours) && hours >= 0 && hours <= 24 && Number.isInteger(hours * 4);
+    const validHours = validShift(hoursInput.value);
     if (!validHours) {
       hoursInput.setAttribute('aria-invalid', 'true');
       hoursInput.setCustomValidity('Vnesite od 0 do 24 ur v korakih po četrt ure.');
@@ -279,7 +398,14 @@
     hoursError.hidden = true;
 
     const weekdays = new Set(weekdayInputs.filter((input) => input.checked).map((input) => Number(input.value)));
+    const dayMessage = dashboard.querySelector('[data-workday-validation]');
+    if (dayMessage) {
+      dayMessage.hidden = weekdays.size > 0;
+      dayMessage.textContent = weekdays.size ? '' : 'Izberite vsaj en delovni dan. Prikazan je zadnji veljavni izračun.';
+    }
+    if (!weekdays.size) return;
     const excludesHolidays = excludeInput.checked;
+    carryPattern(weekdays, hours, excludesHolidays);
     let annualDays = 0;
     let annualHours = 0;
     let annualHolidays = 0;
@@ -329,6 +455,7 @@
     dashboard.querySelector('[data-year-holidays]').textContent = formatter.format(annualHolidays);
   };
 
+  readPattern(weekdayInputs, hoursInput, excludeInput);
   weekdayInputs.forEach((input) => input.addEventListener('change', update));
   excludeInput.addEventListener('change', update);
   hoursInput.addEventListener('input', update);

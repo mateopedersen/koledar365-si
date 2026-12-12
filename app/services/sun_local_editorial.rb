@@ -41,6 +41,24 @@ class SunLocalEditorial
     }
   end
 
+  # A fixed worked example remains explicit even when a visitor is
+  # experimenting with another date higher on the page.
+  def self.observation(city_id)
+    day = guides.fetch(city_id).fetch('date')
+    first, last, title, body = observations.fetch(city_id)
+    points = [first, last].map do |time|
+      instant = Time.find_zone!(SunEngine::TIME_ZONE).iso8601("#{day}T#{time}:00")
+      result = SunEngine.sightline(instant, city_id)
+      result.merge(time: time.tr(':', '.'), path: "#{BASE_PATH}#{city_id}/?date=#{day}&time=#{time}#pot-sonca")
+    end
+    { title:, body:, date: Date.iso8601(day), points: }
+  end
+
+  def self.observations
+    @observations ||= PlanningNotebook.read_rows('sunlight')
+  end
+  private_class_method :observations
+
   def self.description(city_id)
     guide = guides[city_id]
     return unless guide

@@ -140,3 +140,25 @@
   .vacation-hero__visual{width:min(100%,165px);justify-self:center;padding:0}
   .vacation-hero__note{display:none}
 }
+
+.vacation-page .vacation-hero {min-height:0;padding-block:clamp(1.25rem,2.2vw,2.25rem);gap:clamp(1rem,2vw,1.75rem)}
+.vacation-hero__visual>.page-hero-art {max-height:15rem}
+.vacation-page .vacation-controls {scroll-margin-top:8rem}
+.vacation-controls[inert] {opacity:.72}
+.vacation-controls .vacation-type {display:grid;gap:8px;min-width:0;font-size:.94rem;font-weight:750;color:#1e3958}
+.vacation-type select {display:block;width:100%;min-height:46px;min-width:0;padding:.5rem .65rem;border:1px solid #98b4cf;color:#113a68;font:inherit;background:#f6faff;border-radius:9px}
+.vacation-controls #vacation-type-help {font-size:.88rem;color:#405971;line-height:1.5;margin:7px 0 1.1rem}
+.vacation-page .vacation-plan-item__copy .vacation-request {font-size:.93rem;line-height:1.55;color:#154975;margin:.45rem 0 .35rem;font-variant-numeric:tabular-nums}
+.vacation-request strong {display:block;color:#163757;font-size:.83rem}
+.vacation-plan-item__copy {min-width:0;overflow-wrap:anywhere}
+.vacation-plan-item .vacation-remove-period {min-height:42px}
+.vacation-page .vacation-method p + p {margin-top:.55rem}
+.vacation-page .vacation-suggestion-card .vacation-add-period {min-height:46px;height:auto;line-height:1.25;padding:.6rem .7rem;white-space:normal}
+@media screen and (max-width:700px){
+  .vacation-page .vacation-hero__visual {display:none}
+  .vacation-page .vacation-hero {grid-template-columns:minmax(0,1fr);padding:1rem}
+  .vacation-page .vacation-hero h1 {font-size:clamp(1.8rem,8vw,2.35rem);letter-spacing:-.035em}
+  .vacation-page .vacation-hero__lead {font-size:1rem;line-height:1.55}
+  .vacation-controls .vacation-type select {font-size:1rem}
+  .vacation-page .vacation-controls {scroll-margin-top:5rem}
+}

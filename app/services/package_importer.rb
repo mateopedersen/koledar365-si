@@ -24,7 +24,7 @@ class PackageImporter
         items['events'].each { |e| store_event(e.merge('key'=>"legal:#{e['id']}:#{e['date']}",'category'=>'legal','source_url'=>data['sources']['law']['url'])) }
       end
       data['bridge_2026']['legal_events'].each { |e| store_event(e.merge('key'=>"legal:#{e['id']}:#{e['date']}",'category'=>'legal','source_url'=>data['sources']['law']['url'])) }
-      CalendarEngine.statutory_work_free_events(2026).each do |attributes|
+      CalendarEngine.statutory_events(2026).each do |attributes|
         event=CalendarEvent.find_or_initialize_by(key:attributes.fetch(:key))
         event.assign_attributes(attributes);event.save! if event.changed?
       end

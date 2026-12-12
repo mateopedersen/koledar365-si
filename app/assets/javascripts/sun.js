@@ -278,6 +278,21 @@
     const cloudWarmth = Math.max(0, 1 - Math.abs(elevation - 1) / 8);
     warmClouds.forEach((cloud) => { cloud.style.opacity = String(cloudWarmth * .82); });
   };
+  const heightInput = root.querySelector('[data-sun-height]');
+  const shadowOutput = root.querySelector('[data-sun-shadow]');
+  const shadowFormat = new Intl.NumberFormat('sl-SI', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const showShadow = ({ elevation, azimuth }) => {
+    const height = heightInput.valueAsNumber;
+    if (!Number.isInteger(height) || !heightInput.validity.valid) {
+      shadowOutput.textContent = 'Vnesite višino v celih centimetrih od 1 do 10000.';
+    } else if (elevation < 5) {
+      shadowOutput.textContent = elevation <= 0 ? 'Sonce je prenizko za izračun sence.' : 'Ocena sence je na voljo pri višini Sonca vsaj 5°.';
+    } else {
+      const metres = height / 100 / Math.tan(degreesToRadians(elevation));
+      const length = metres < 0.1 ? `${shadowFormat.format(metres * 100)} cm` : `${shadowFormat.format(metres)} m`;
+      shadowOutput.textContent = `Senca na ravnem · ${length} proti ${direction((azimuth + 180) % 360)} (${Math.round(azimuth + 180) % 360}°)`;
+    }
+  };
   const paintSun = (minute) => {
     if (!activeModel) return;
     const position = positionAt(activeModel, minute);
@@ -289,6 +304,7 @@
     const atmosphericReddening = Math.max(0, Math.min(.5, (11 - position.elevation) / 18));
     sunObject.style.filter = `sepia(${atmosphericReddening}) saturate(${1 + atmosphericReddening * .55})`;
     setSky(activeModel, position, minute);
+    showShadow(position);
     if (reflection) {
       reflection.setAttribute('d', `M${x.toFixed(1)} 332 Q${(x - 9).toFixed(1)} 344 ${x.toFixed(1)} 357`);
       reflection.style.opacity = position.elevation > -0.83 ? String(Math.max(.06, Math.min(.42, (11 - position.elevation) / 28))) : '0';
@@ -313,22 +329,47 @@
       positionText.textContent = `Sonce je ${degrees}° nad obzorjem, proti ${direction(position.azimuth)} (azimut ${bearing}°).`;
     }
   };
+  // Convert a wall-clock value to a minute on this particular local day.
+  // On a clock-change date the same label may map to zero or two instants.
+  const elapsedForTime = (value, second = false) => {
+    if (!/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(value)) return null;
+    const [hours, minutes] = value.split(':').map(Number);
+    const wall = hours * 60 + minutes;
+    const matches = [...new Set([wall, wall + activeModel.elapsedMinutes - 1440])]
+      .filter(minute => minute >= 0 && minute < activeModel.elapsedMinutes &&
+        minuteInZone(new Date(activeModel.startMs + minute * 60000)) === wall)
+      .sort((a, b) => a - b);
+    return (second ? matches[1] : matches[0]) ?? null;
+  };
+  const writeTime = (next) => {
+    const value = formatMinute(minuteInZone(new Date(activeModel.startMs + Number(slider.value) * 60000)));
+    next.searchParams.set('time', value);
+    if (elapsedForTime(value, true) === Number(slider.value)) next.searchParams.set('fold', '2');
+    else next.searchParams.delete('fold');
+    next.hash = 'pot-sonca';
+    return next;
+  };
   const cityUrl = () => {
     const next = new URL(`/soncni-vzhod-in-zahod/${encodeURIComponent(citySelect.value)}/`, window.location.origin);
     next.searchParams.set('date', requestedDateOrToday(dateInput.value));
     return next;
   };
-  const updateUrl = (replace = false) => {
+  const updateUrl = (replace = false, includeTime = false) => {
     // Keep the address of the guide we actually loaded. A local location
     // lookup changes only the calculator until someone opens the link.
     const next = new URL(window.location.href);
     next.searchParams.set('date', dateInput.value);
     if (citySelect.value === (routeCity || root.dataset.selectedCity)) next.searchParams.delete('city');
     else next.searchParams.set('city', citySelect.value);
+    if (includeTime) writeTime(next);
+    else {
+      next.searchParams.delete('time');
+      next.searchParams.delete('fold');
+    }
     if (replace) history.replaceState({ sun: true }, '', next);
     else history.pushState({ sun: true }, '', next);
   };
-  const render = ({ syncUrl = false, replaceUrl = false } = {}) => {
+  const render = ({ syncUrl = false, replaceUrl = false, query } = {}) => {
     const option = citySelect.selectedOptions[0];
     if (!option || !dateInput.value) return;
     const dateIso = dateInput.value;
@@ -368,10 +409,16 @@
     const midClock = minuteInZone(new Date(activeModel.startMs + activeModel.elapsedMinutes * 30000));
     root.querySelector('[data-sun-midpoint]').textContent = midClock === 720 ? '12.00 · poldne' :
       `${formatMinute(midClock).replace(':', '.')} · sredina`;
-    if (dateIso === localToday()) slider.value = String(Math.floor((Date.now() - activeModel.startMs) / 60000));
+    const time = query?.get('date') === dateIso ? query.get('time') : null;
+    const selectedMinute = time ? elapsedForTime(time, query.get('fold') === '2') : null;
+    if (selectedMinute !== null) slider.value = String(selectedMinute);
+    else if (dateIso === localToday()) slider.value = String(Math.floor((Date.now() - activeModel.startMs) / 60000));
     else slider.value = String(Math.round(activeModel.localNoon));
     paintSun(Number(slider.value));
     if (status) status.textContent = `Izračun posodobljen: ${city}, ${label}.`;
+    if (status && time && selectedMinute === null) {
+      status.textContent = `Ura v povezavi za izbrani dan ni veljavna. Prikazana je ura ${clockOutput.textContent}.`;
+    }
     if (syncUrl) updateUrl(replaceUrl);
   };
   const stopAnimation = () => {
@@ -411,7 +458,7 @@
   if ([...citySelect.options].some((option) => option.value === initialCity)) citySelect.value = initialCity;
   const initialDate = url.searchParams.get('date');
   dateInput.value = requestedDateOrToday(initialDate);
-  render();
+  render({query: url.searchParams});
   if (initialDate && initialDate !== dateInput.value && status) status.textContent = 'Datum v povezavi ni veljaven. Prikazan je današnji datum.';
 
   form.addEventListener('submit', (event) => {
@@ -430,6 +477,7 @@
   });
   dateInput.addEventListener('change', () => { stopAnimation(); render({ syncUrl: true }); });
   slider.addEventListener('input', () => { stopAnimation(); paintSun(Number(slider.value)); });
+  slider.addEventListener('change', () => updateUrl(true, true));
   playButton.addEventListener('click', startAnimation);
   root.querySelector('[data-sun-prev]')?.addEventListener('click', () => moveDate(-1));
   root.querySelector('[data-sun-next]')?.addEventListener('click', () => moveDate(1));
@@ -482,17 +530,26 @@
   root.querySelector('[data-sun-share]')?.addEventListener('click', async (event) => {
     if (!dateInput.reportValidity()) return;
     const button = event.currentTarget;
+    stopAnimation();
     try {
-      await navigator.clipboard.writeText(cityUrl().href);
+      await navigator.clipboard.writeText(writeTime(cityUrl()).href);
       button.textContent = 'Povezava je kopirana';
-      status.textContent = 'Povezava do mesta, datuma in izračuna je kopirana.';
+      status.textContent = 'Povezava do izračuna za izbrano mesto, datum in uro je kopirana.';
     } catch {
-      updateUrl(true);
+      updateUrl(true, true);
       button.textContent = 'Povezavo kopirajte iz naslovne vrstice';
       status.textContent = 'Brskalnik ni dovolil kopiranja. Povezavo lahko kopirate iz naslovne vrstice.';
     }
     setTimeout(() => { button.textContent = 'Kopiraj povezavo do izračuna'; }, 2400);
   });
+  // Static city pages may paint before the deferred script arrives.
+  // A first gesture must not be silently replaced with solar noon.
+  heightInput.addEventListener('input', () => showShadow(positionAt(activeModel, Number(slider.value))));
+  root.querySelector('[data-sun-measure]').hidden = false;
+  form.removeAttribute('inert');
+  slider.disabled = false;
+  playButton.disabled = false;
+  root.querySelector('[data-sun-share]').disabled = false;
   window.addEventListener('popstate', () => {
     const current = new URL(window.location.href);
     const city = current.searchParams.get('city') || current.pathname.match(/^\/soncni-vzhod-in-zahod\/([a-z0-9-]+)\/$/)?.[1];
@@ -500,7 +557,7 @@
     citySelect.value = [...citySelect.options].some(option => option.value === city) ? city : root.dataset.selectedCity;
     const date = current.searchParams.get('date');
     dateInput.value = requestedDateOrToday(date);
-    render();
+    render({query: current.searchParams});
   });
 
   if (cityFilter) {

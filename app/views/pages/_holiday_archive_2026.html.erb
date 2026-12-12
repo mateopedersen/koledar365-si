@@ -1,0 +1,28 @@
+<% events = CalendarEngine.statutory_events(2026).map { |row| CalendarEvent.new(row) }
+   free, observed = events.partition(&:work_free)
+   weekdays = free.count { |event| event.on.cwday < 6 } %>
+<header class="page-heading">
+  <span class="eyebrow">Slovenija · letni pregled</span>
+  <h1>Prazniki in dela prosti dnevi 2026</h1>
+  <p><%= @description %></p>
+  <nav class="year-links" aria-label="Izbira leta">
+    <% CalendarEngine::INTERACTIVE_YEARS.each do |year| %>
+      <a href="/prazniki/<%= year %>/" <%= 'aria-current=page class=active' if year==2026 %>><%= year %></a>
+    <% end %>
+  </nav>
+</header>
+<section class="panel break-comparison" aria-labelledby="free-2026">
+  <h2 id="free-2026">Kateri prazniki skrajšajo delovni teden?</h2>
+  <p>Od <%= free.length %> dela prostih datumov jih je <%= weekdays %> od ponedeljka do petka. Največ jih je januarja in aprila, v obeh mesecih po dva. Pri petdnevnem delovnem tednu in osmih urah na dan je razlika v letnem seštevku <%= weekdays * 8 %> ur. Za razčlenitev odprite <a href="/delovni-dnevi/2026/">delovne dni za leto 2026</a>.</p>
+  <p>Če datum pade na soboto ali nedeljo, se prosti dan ne prenese na ponedeljek. Posebej so navedeni <a href="#working-2026">državni prazniki, ki po zakonu niso dela prosti</a>.</p>
+  <%= render 'event_table', events: free %>
+  <div class="actions"><button type="button" data-print>Natisni pregled</button><a class="button" href="/koledar/2026/">Letni koledar 2026</a></div>
+</section>
+<section class="panel break-comparison" id="working-2026" aria-labelledby="working-2026-title">
+  <h2 id="working-2026-title">Državni prazniki brez dodatnega prostega dne</h2>
+  <p>Dan Primoža Trubarja, 8. junija 2026, je v ponedeljek. Dan suverenosti, 25. oktobra, je v nedeljo. Oba sta državna praznika, vendar je pri običajnem urniku od ponedeljka do petka prost le drugi datum, ker je nedelja.</p>
+  <%= render 'event_table', events: observed %>
+  <h3>Zakaj med prazniki leta 2026 ni 7. avgusta?</h3>
+  <p><a href="https://pisrs.si/pregledPredpisa?sop=2026-01-2227">Novela zakona ZPDPD-I</a> je začela veljati 17. oktobra 2026. Prvi <a href="/prazniki/dan-triglava/">dan Triglava</a> po spremembi zakona je v soboto, 7. avgusta 2027. Zato se število državnih praznikov pri <a href="/prazniki/2027/">pregledu za leto 2027</a> razlikuje, čeprav dodaten dela prost dan ni bil uveden.</p>
+  <p>Datume preverite v <a href="https://www.gov.si/teme/drzavni-prazniki-in-dela-prosti-dnevi/">državnem pregledu praznikov</a> in v <a href="<%= HolidayYear::LAW_URL %>">zakonu o praznikih in dela prostih dnevih</a>.</p>
+</section>

@@ -1,3 +1,64 @@
-<section class="panel"><%= render 'year_selector' %><p>Možnosti za delovni teden od ponedeljka do petka, z največ tremi dnevi dopusta.</p><div class="table-wrap"><table class="data-table" aria-label="Predlogi oddiha in potrebni dnevi dopusta"><thead><tr><th scope="col">Od</th><th scope="col">Do</th><th scope="col">Prosti dnevi skupaj</th><th scope="col">Poraba dopusta</th></tr></thead><tbody><% CalendarEngine.vacations(@year==2026 ? 2027:@year,3).each do |o| %><tr><td><%= I18n.l(o[:from]) %></td><td><%= I18n.l(o[:to]) %></td><td><%= o[:total] %></td><td><%= o[:leave] %></td></tr><% end %></tbody></table></div><a class="button primary" href="/nacrtovalnik-dopusta/">Nastavi svoj proračun dopusta</a></section>
+<% annual = @page.year.to_i.in?(CalendarEngine::YEARS)
+   if annual
+     options = CalendarEngine.break_windows(@year, 5)
+     rows = (0..5).map { |cap| [cap, options.find { |o| o[:leave] <= cap }] }
+   else
+     rows = CalendarEngine::YEARS.map { |year| [1, CalendarEngine.break_windows(year, 1).first] }
+   end
+   link_for = lambda { |limit, o|
+     "/nacrtovalnik-dopusta/?year=#{o[:from].year}&mode=single&budget=#{limit}&from=#{o[:from].iso8601}&to=#{o[:to].iso8601}#vacation-controls"
+   }
+   label_for = lambda { |o| "#{PlanningNotebook.named(o[:from])} do #{PlanningNotebook.named(o[:to])}" }
+%>
+<section class="panel break-comparison" aria-labelledby="breaks-comparison">
+  <nav class="year-links" aria-label="Izbira leta">
+    <% if annual %><a href="/podaljsani-vikendi/">Vsa leta</a><% end %>
+    <% CalendarEngine::YEARS.each do |year| %>
+      <a href="/podaljsani-vikendi/<%= year %>/" <%= 'aria-current=page class=active' if annual && year==@year %>><%= year %></a>
+    <% end %>
+  </nav>
+  <h2 id="breaks-comparison"><%= annual ? "Koliko dni zapored ste lahko prosti leta #{@year}?" : 'Kdaj en dan dopusta prinese najdaljši oddih?' %></h2>
+  <p><%= annual ? 'Izberite, koliko dni dopusta lahko porabite za en neprekinjen oddih. V načrtu lahko zamenjate termin ali ga prenesete v koledar.' : 'Primerjajte štiri leta pri enakem urniku od ponedeljka do petka. V vsakem letu poiščemo najdaljši oddih z največ enim dnem dopusta.' %></p>
+  <div class="break-grid">
+    <% rows.each do |cap, o| %>
+    <article class="break-choice">
+      <h3>
+        <% if annual %>
+          <%= ['Brez dopusta','Največ 1 dan dopusta','Največ 2 dneva dopusta','Največ 3 dni dopusta','Največ 4 dni dopusta','Največ 5 dni dopusta'].fetch(cap) %>
+        <% else %>
+          <a href="/podaljsani-vikendi/<%= o[:from].year %>/">Vikendi <%= o[:from].year %></a>
+        <% end %>
+      </h3>
+      <p class="break-choice-total"><strong><%= o[:total] %></strong> dni oddiha</p>
+      <p><time datetime="<%= o[:from] %>"><%= PlanningNotebook.named(o[:from]) %></time> do <time datetime="<%= o[:to] %>"><%= PlanningNotebook.named(o[:to]) %></time></p>
+      <p class="break-leave"><b>Dopust</b>
+        <%= o[:leave].zero? ? 'Ni potreben.' : o[:leave_dates].map { |date| PlanningNotebook.named(date) }.join(', ') %>
+      </p>
+      <a class="break-open" href="<%= link_for.call(cap, o) %>" aria-label="Odprite načrt za <%= label_for.call(o) %> <%= o[:to].year %>">Odprite načrt<%= ui_icon('chevron-right') %></a>
+    </article>
+    <% end %>
+  </div>
+  <p class="break-rule">Oddih obsega vsaj tri dni in vključuje vsaj en dan vikenda. Znotraj vsakega leta primerjamo vse možne začetke, tudi na delovnik. Pri enako dolgem oddihu izberemo manjšo porabo dopusta, nato zgodnejši začetek.</p>
+</section>
 
-<section class="panel prose"><h2>Kako izbrati podaljšani vikend?</h2><p>Pregled primerja oddihe v letu <%= @year==2026 ? 2027 : @year %> pri običajnem delovniku od ponedeljka do petka. »Prosti dnevi skupaj« vključujejo konec tedna, dela proste praznike in uporabljene dni dopusta; »Poraba dopusta« šteje le delovne dneve, ki jih morate nameniti oddihu. Prikazanih je največ 20 predlogov z največ tremi dnevi dopusta.</p><h3>Pred rezervacijo preverite svoj urnik</h3><p>Predlog ne pomeni odobrenega dopusta. Izmensko delo, šolski koledar in pravila delodajalca lahko vplivajo na izbiro. Praznika, ki pade na soboto ali nedeljo, ne prestavimo na ponedeljek. Za več dni dopusta uporabite <a href="/nacrtovalnik-dopusta/">osebni načrtovalnik dopusta</a>.</p><p><a href="/prazniki/<%= @year==2026 ? 2027 : @year %>/">Prazniki za isto leto</a> · <a href="/delovni-dnevi/<%= @year==2026 ? 2027 : @year %>/">Delovni dnevi in ure</a> · <a href="/solske-pocitnice/">Uradno objavljene šolske počitnice</a></p><p>Vir za dela proste dneve: <a href="https://www.gov.si/teme/drzavni-prazniki-in-dela-prosti-dnevi/">GOV.SI</a>. Prihodnje preglede računamo po trenutno veljavnem zakonu.</p></section>
+<% if annual %>
+<section class="panel break-comparison" aria-labelledby="bridges-heading">
+  <h2 id="bridges-heading">Kdaj lahko povežete dva že prosta dneva?</h2>
+  <p>Začetek in konec vsakega od teh oddihov sta prosta že po koledarju. Vmes porabite največ tri dni dopusta. Termini se med seboj ne prekrivajo.</p>
+  <ul class="break-alternatives">
+    <% HolidayYear.new(@year).breaks(budget: 3, limit: 6).sort_by { |item| item[:from] }.each do |o| %>
+      <li>
+        <a href="<%= link_for.call(o[:leave], o) %>"><%= label_for.call(o) %></a>
+        <strong><%= o[:total] %> dni skupaj</strong>
+        <span><%= o[:leave].zero? ? 'Brez dopusta' : "Dopust za #{o[:leave_dates].map { |day| PlanningNotebook.named(day) }.join(', ')}" %></span>
+      </li>
+    <% end %>
+  </ul>
+</section>
+<% end %>
+<section class="panel prose">
+  <h2>Kaj preveriti pred rezervacijo?</h2>
+  <p>Načrti veljajo za delo od ponedeljka do petka. Vštejemo dan odhoda in dan vrnitve, zato štirje prosti dnevi pomenijo največ tri nočitve. Za dva prosta dneva sredi tedna preverite, koliko delovnikov je še do sobote. Dopust za te datume se dogovorite z delodajalcem.</p>
+  <p>Razpored temelji na <a href="https://www.gov.si/teme/drzavni-prazniki-in-dela-prosti-dnevi/">slovenskem seznamu dela prostih dni</a>. Praznik ob koncu tedna se ne prenese na ponedeljek. Ob izmenskem delu primerjajte datume s <a href="/razpored-izmen/">svojim razporedom</a>, za družinski izlet pa še z <a href="/solske-pocitnice/">objavljenimi šolskimi počitnicami</a>.</p>
+  <p>Za daljši dopust v <a href="/nacrtovalnik-dopusta/?year=<%= annual ? @year : 2027 %>&amp;mode=single#vacation-controls">načrtovalniku</a> izberite do 30 dni. Za pregled po mesecih odprite <a href="/delovni-dnevi/<%= "#{@year}/" if annual %>">delovne dni in ure</a> ali <a href="/prazniki/<%= "#{@year}/" if annual %>">praznike v Sloveniji</a>.</p>
+</section>

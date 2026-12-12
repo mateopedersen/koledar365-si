@@ -26,3 +26,22 @@ for (let index = 1; index < annual.optimized.periods.length; index += 1) {
 }
 assert.ok(annual.suggestions.length <= 6);
 console.log(`Vacation planner rules passed (${annual.options.length} candidate periods checked).`);
+
+const singleTrip = planner.calculate(2027, 1, [uprisingDay], 'single');
+assert.equal(singleTrip.optimized.totalDays, 4);
+assert.equal(singleTrip.optimized.periods.length, 1);
+assert.deepEqual(singleTrip.optimized.periods[0].leaveDates, ['2027-04-26']);
+assert.equal(planner.calculate(2027, 1, [], 'single').optimized.totalDays, 3);
+assert.equal(planner.calculate(2027, 1, [], 'multi').optimized.totalDays, 0);
+const chosen = '2028-02-26/2028-02-29';
+const requested = planner.calculate(2028, 5, [], 'single', chosen);
+assert.deepEqual(requested.options.find(o => o.key === chosen).leaveDates, ['2028-02-28', '2028-02-29']);
+assert.ok(requested.optimized.totalDays > 4);
+assert.equal(planner.calculate(2028, 1, [], 'single', chosen).options.some(o => o.key === chosen), false);
+assert.equal(planner.calculate(2027, 30, [], 'single').optimized.totalDays, 44);
+assert.throws(() => planner.calculate(2027, 31, [], 'single'), RangeError);
+assert.throws(() => planner.calculate(2031, 1, [], 'single'), RangeError);
+assert.equal(planner.calculate(2027, 0, [{date:'2027-01-01',title:'Novo leto'}], 'single').optimized.totalDays, 3);
+// A holiday later in the interval cannot be copied to an earlier result.
+const before = planner.buildOptions(2027, 4, [uprisingDay], true, '2027-04-23/2027-04-25');
+assert.deepEqual(before.find(option => option.to === '2027-04-25' && option.from === '2027-04-23').holidayNames, []);

@@ -22,6 +22,9 @@ class PlanningNotebook
   def self.days = (@days ||= read_rows('day-plans'))
   def self.examples = (@examples ||= read_rows('worked-examples'))
 
+  def self.annual_cases = (@annual_cases ||= read_rows('annual-applications'))
+  def self.annual_case(path) = annual_cases[path.delete_prefix('/').delete_suffix('/')]
+
   def self.period(year, month)
     @periods ||= read_rows('monthly-applications').transform_values do |selection, calendar, work, moon|
       raise ArgumentError, 'Expected weekdays for meetings and the Moon' unless selection.match?(/\A[1-7],[1-7]\z/)
@@ -122,33 +125,28 @@ class PlanningNotebook
   end
 
   def self.breaks(year, season: false)
-    dates = (Date.new(year,1,1)..Date.new(year,12,31)).to_a
-    working = CalendarEngine.working_days(dates.first, dates.last).fetch(:dates).to_set
-    # Search every start, including an ordinary workday. The budget is a cap.
-    windows = []
-    dates.each_with_index do |start, i|
-      leave = []
-      (i...dates.length).each do |j|
-        day = dates.fetch(j)
-        leave << day if working.include?(day)
-        break if leave.size > 5
-        windows << [start, day, leave.dup, j - i + 1]
-      end
-    end
-    windows.sort_by! { |start, _finish, leave, length| [-length, leave.size, start] }
+    windows = CalendarEngine.break_windows(year, season ? 2 : 5)
+    planner_links = []
     options = (season ? [[1,3],[4,6],[7,9],[10,12]] : (0..5).to_a).map do |value|
-      budget = season ? 2 : value
-      start, finish, leave, length = windows.find { |a, b, l, _| l.length <= budget &&
-        (!season || (a.month >= value[0] && b.month <= value[1])) }
-      title = season ? "#{MONTHS[value[0]-1].capitalize} do #{MONTHS[value[1]-1]}" : value.to_s
+      pick = windows.find do |item|
+        if season
+          item[:from].month >= value[0] && item[:to].month <= value[1]
+        else
+          item[:leave] <= value
+        end
+      end
+      start, finish, leave, length = pick.values_at(:from, :to, :leave_dates, :total)
+      planner_links << "/nacrtovalnik-dopusta/?year=#{year}&mode=single&budget=#{season ? 2 : value}&from=#{start.iso8601}&to=#{finish.iso8601}#vacation-controls"
+      title = season ? "#{MONTHS[value[0]-1].capitalize} do #{MONTH_GEN[value[1]-1]}" : value.to_s
       [title, [['Skupaj dni oddiha', length.to_s], ['Od prvega do zadnjega dne', "#{named(start)} (#{weekday(start)}) do #{named(finish)} (#{weekday(finish)})"],
                ['Dopust potrebujete', leave.empty? ? 'Noben dan' : leave.map { |d| named(d) }.join(', ')]]]
     end
-    { kind: 'breaks', title: season ? "Kdaj se splača vzeti do dva dni dopusta v letu #{year}?" : "Koliko oddiha dobite za nekaj dni dopusta v letu #{year}?",
+    { kind: 'breaks', title: season ? "Kako z enim ali dvema dnevoma dopusta podaljšati vikend v letu #{year}?" : "Koliko oddiha dobite za nekaj dni dopusta v letu #{year}?",
       prompt: season ? 'Četrtletje' : 'Največ dni dopusta', options:,
-      lead: 'Za vsak možni začetek primerjamo zaporedne dni oddiha pri delu od ponedeljka do petka. Sobote, nedelje in zakonsko dela prosti dnevi ne porabijo dopusta. Ob izenačenju ima prednost krajši dopust in nato zgodnejši začetek.',
-      tip: season ? 'Vsi dnevi morajo biti v izbranem četrtletju.' : "Vsi prikazani dnevi so znotraj leta #{year}.",
-      link: '/nacrtovalnik-dopusta/', action: 'Primerjajte še druge termine' }
+      lead: season ? 'Primerjajte najdaljše oddihe v posameznih delih leta. Pri delu od ponedeljka do petka za sobote, nedelje in dela proste praznike ne potrebujete dopusta.' :
+        'V ponedeljek, 26. aprila 2027, lahko z enim dnem dopusta povežete vikend s torkovim praznikom. Koliko zaporednih dni lahko dobite še v drugih mesecih? Izberite, koliko dni dopusta bi porabili pri delu od ponedeljka do petka.',
+      tip: "Oddih vključuje vikend in je v celoti znotraj #{season ? 'izbranega četrtletja' : "leta #{year}"}. Ob enaki dolžini ima prednost manjša poraba dopusta, nato zgodnejši začetek.",
+      planner_links:, link: planner_links.first, action: 'Odprite termin v načrtovalniku' }
   end
 
   def self.sun(city)
@@ -211,13 +209,13 @@ class PlanningNotebook
     blocks = dates.group_by { |d| (d.month-1)/3 }
     options = (0..3).map do |q|
       days = blocks.fetch(q, [])
-      ["#{MONTHS[3*q].capitalize} do #{MONTHS[3*q+2]}", [
+      ["#{MONTHS[3*q].capitalize} do #{MONTH_GEN[3*q+2]}", [
         ['Med tednom', date_list(days & work)], ['V soboto ali nedeljo', date_list(days & weekend)],
         ['Manj ur pri osemurnem delovniku', "#{(days & work).size * 8} h"]
       ]]
     end
     { kind: 'holidays', title: "Kateri prazniki leta #{first.year} skrajšajo delovni teden?",
-      lead: "V letu #{first.year} je #{dates.size} različnih zakonsko dela prostih datumov. Ob delovniku od ponedeljka do petka jih upoštevate #{work.size}. Preostalih #{weekend.size} se z vikendom prekriva, zato jih pri seštevanju ne odštevajte znova.",
+      lead: "V letu #{first.year} je #{dates.size} različnih zakonsko dela prostih datumov. Ob delovniku od ponedeljka do petka jih upoštevate #{work.size}. Ob koncu tedna jih je #{weekend.size}, zato teh datumov pri štetju delovnih dni ne odštevajte še enkrat.",
       prompt: 'Četrtletje', options:, link: "/delovni-dnevi/#{first.year}/", action: 'Primerjajte ure po mesecih' }
   end
 

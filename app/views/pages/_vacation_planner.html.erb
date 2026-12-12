@@ -4,55 +4,62 @@
   <header class="vacation-hero">
     <div class="vacation-hero__copy">
       <p class="vacation-eyebrow"><%= slovenia_flag %><span>Načrt za Slovenijo · 2027–2030</span></p>
-      <h1>Načrtovalnik dopusta.<br><span>Več časa za oddih.</span></h1>
-      <p class="vacation-hero__lead">Povežite vikende s slovenskimi prazniki in hitro odkrijte, kdaj se vam en dan dopusta najbolj obrestuje.</p>
+      <h1>Načrtovalnik <span>dopusta</span></h1>
+      <p class="vacation-hero__lead">Kaj dobite za pet dni dopusta? Izberite en daljši oddih ali več podaljšanih vikendov. Za vsak predlog vidite točne datume, za katere zaprosite za dopust.</p>
       <%= render 'hero_features', label: 'Možnosti načrtovanja dopusta', items: [['holidays', 'Dela prosti dnevi'], ['calendar', 'Celoletni pregled'], ['shield', 'Brez prijave']] %>
     </div>
     <div class="vacation-hero__visual" aria-hidden="true">
       <%= page_hero_art('vacation') %>
-      <div class="vacation-hero__note"><span><%= ui_icon('sun') %></span><div><strong>Malo načrtovanja.</strong><small>Veliko več prostega časa.</small></div></div>
+      <div class="vacation-hero__note"><span><%= ui_icon('sun') %></span><div><strong>24. do 27. aprila 2027</strong><small>4 dni oddiha za 1 dan dopusta</small></div></div>
     </div>
   </header>
 
   <div class="vacation-workspace">
-    <form class="vacation-controls" id="vacation-controls" aria-label="Nastavitve načrta dopusta">
-      <div class="vacation-section-kicker"><span>01</span> TVOJ OKVIR</div>
-      <h2>Začni s svojim letom.</h2>
+    <form inert class="vacation-controls" id="vacation-controls" aria-label="Nastavitve načrta dopusta">
+      <div class="vacation-section-kicker"><span>01</span> NASTAVITVE</div>
+      <h2>Kdaj želite na dopust?</h2>
       <fieldset class="vacation-year-field">
-        <legend>Izberi leto</legend>
+        <legend>Izberite leto</legend>
         <div class="vacation-year-options">
           <% (2027..2030).each do |year| %><label><input type="radio" name="year" value="<%= year %>" <%= 'checked' if year==2027 %>><span><%= year %></span></label><% end %>
         </div>
       </fieldset>
+      <label class="vacation-type" for="vacation-type">Kako želite porabiti dopust?
+        <select id="vacation-type" name="mode" aria-describedby="vacation-type-help">
+          <option value="single">En daljši oddih</option>
+          <option value="multi">Več krajših oddihov</option>
+        </select>
+      </label>
+      <p id="vacation-type-help">Poiščemo najdaljši neprekinjen oddih, ki vključuje vikend.</p>
       <div class="vacation-budget-field">
-        <div class="vacation-budget-heading"><label for="vacation-budget">Koliko dni dopusta imaš?</label><output id="vacation-budget-value" for="vacation-budget">5 dni</output></div>
+        <div class="vacation-budget-heading"><label for="vacation-budget">Dni dopusta na voljo</label><output id="vacation-budget-value" for="vacation-budget">5 dni</output></div>
         <input id="vacation-budget" name="budget" type="range" min="0" max="30" value="5" step="1" aria-describedby="vacation-budget-help">
         <div class="vacation-range-labels"><span>0 dni</span><span>30 dni</span></div>
-        <p id="vacation-budget-help">Izračunaj načrt glede na število dni, ki jih želiš porabiti.</p>
+        <p id="vacation-budget-help">Izberite največje število dni, ki bi jih porabili. Pri 0 vidite le oddihe brez dopusta.</p>
         <div class="vacation-presets" role="group" aria-label="Hitre izbire števila dni dopusta">
           <button type="button" data-budget-preset="3">3 dni</button><button type="button" data-budget-preset="5" aria-pressed="true">5 dni</button><button type="button" data-budget-preset="10">10 dni</button><button type="button" data-budget-preset="20">20 dni</button>
         </div>
       </div>
-      <div class="vacation-control-footnote"><%= ui_icon('briefcase') %><p>Privzeto štejemo ponedeljek–petek kot delovne dni. Vikendi in zakonsko dela prosti prazniki ne porabijo dopusta.</p></div>
-      <button class="vacation-reset" type="button" data-vacation-reset><%= ui_icon('refresh') %> Znova optimiziraj moj načrt</button>
+      <div class="vacation-control-footnote"><%= ui_icon('briefcase') %><p>Štejemo delovnike od ponedeljka do petka. Vikendi in dela prosti prazniki so že prosti.</p></div>
+      <button class="vacation-reset" type="button" data-vacation-reset><%= ui_icon('refresh') %> Povrni začetni predlog</button>
     </form>
 
     <section class="vacation-results" aria-labelledby="vacation-results-title" aria-busy="true">
       <div class="vacation-summary">
-        <div class="vacation-summary__top"><span class="vacation-section-kicker"><span>02</span> NAJBOLJŠA RAZPOREDITEV</span><span class="vacation-summary__flag"><%= slovenia_flag %> Slovenija</span></div>
-        <h2 id="vacation-results-title"><span data-vacation-year>2027</span>: tvoj načrt oddiha</h2>
-        <p data-vacation-summary aria-live="polite">Iščemo najboljše priložnosti …</p>
+        <div class="vacation-summary__top"><span class="vacation-section-kicker"><span>02</span> IZRAČUN</span><span class="vacation-summary__flag"><%= slovenia_flag %> Slovenija</span></div>
+        <h2 id="vacation-results-title"><span data-vacation-year>2027</span> · načrt oddiha</h2>
+        <p data-vacation-summary aria-live="polite">Računamo termine …</p>
         <div class="vacation-metrics">
-          <div><strong data-vacation-total>—</strong><span>dni skupnega oddiha</span></div>
+          <div><strong data-vacation-total>—</strong><span>dni oddiha skupaj</span></div>
           <div><strong data-vacation-spent>—</strong><span>porabljeni dnevi dopusta</span></div>
-          <div><strong data-vacation-breaks>—</strong><span>ločeni oddihi</span></div>
+          <div><strong data-vacation-breaks>—</strong><span>število oddihov</span></div>
         </div>
         <div class="vacation-efficiency"><span><%= ui_icon('star') %></span><span data-vacation-efficiency>Pripravljamo predlog za izbrani proračun.</span></div>
       </div>
 
       <div class="vacation-plan-card">
-        <div class="vacation-card-heading"><div><span class="vacation-section-kicker">TVOJ LETNI NAČRT</span><h3>Oddihi, ki jih lahko povežeš</h3></div><span class="vacation-plan-badge" data-vacation-mode>Optimalen načrt</span></div>
-        <p class="vacation-plan-caption" data-vacation-plan-caption>Najboljši izbor glede na število dni dopusta, ki si ga nastavil.</p>
+        <div class="vacation-card-heading"><div><span class="vacation-section-kicker">TERMINI</span><h3>Datumi za vlogo</h3></div><span class="vacation-plan-badge" data-vacation-mode>Predlog</span></div>
+        <p class="vacation-plan-caption" data-vacation-plan-caption>Primerjamo oddihe v izbranem letu.</p>
         <div class="vacation-plan-list" data-vacation-plan-list><p class="vacation-loading">Izračunavamo predloge za dopust …</p></div>
         <div class="vacation-plan-actions"><button class="primary" type="button" data-vacation-export disabled><%= ui_icon('download') %> Prenesi v koledar</button><button type="button" data-vacation-copy disabled><%= ui_icon('note') %> Kopiraj načrt</button></div>
         <p class="vacation-status" data-vacation-status aria-live="polite"></p>
@@ -61,13 +68,13 @@
   </div>
 
   <section class="vacation-suggestions" aria-labelledby="vacation-suggestions-title">
-    <div class="vacation-section-heading"><div><span class="vacation-section-kicker"><span>03</span> ŠE VEČ IDEJ</span><h2 id="vacation-suggestions-title">Najboljši posamezni oddihi</h2><p>Predlogi so razvrščeni po številu prostih dni na dan porabljenega dopusta.</p></div><span class="vacation-suggestion-count" data-vacation-suggestion-count>— priložnosti</span></div>
-    <div class="vacation-suggestion-grid" data-vacation-suggestions><p class="vacation-loading">Tukaj se bodo prikazale najboljše priložnosti v letu.</p></div>
+    <div class="vacation-section-heading"><div><span class="vacation-section-kicker"><span>03</span> ŠE VEČ IDEJ</span><h2 id="vacation-suggestions-title">Primerjajte termine</h2><p data-vacation-suggestion-help>Izberite drug termin za enako število razpoložljivih dni.</p></div><span class="vacation-suggestion-count" data-vacation-suggestion-count>— priložnosti</span></div>
+    <div class="vacation-suggestion-grid" data-vacation-suggestions><p class="vacation-loading">Primerjamo proste dneve v tem letu.</p></div>
   </section>
 
   <aside class="vacation-method">
     <span class="vacation-method__icon"><%= ui_icon('info') %></span>
-    <div><h2>Kako računamo?</h2><p>Predlog upošteva uradne zakonsko dela proste dni v Sloveniji ter običajen delovni teden od ponedeljka do petka. Praznik, ki pade na soboto ali nedeljo, se ne prenese na naslednji delovni dan. Tvoj dejanski urnik in odobritev delodajalca lahko vplivata na uporabo dopusta.</p><a href="https://www.gov.si/teme/drzavni-prazniki-in-dela-prosti-dnevi/" target="_blank" rel="noopener noreferrer">Uradni pregled praznikov pri GOV.SI </a><span class="vacation-method__divider">·</span><a href="/viri-in-metodologija/">Viri in metodologija koledarja</a></div>
+    <div><h2>Kako računamo?</h2><p>Oddih traja vsaj tri dni, vključuje soboto ali nedeljo in je v celoti v izbranem letu. Pri enem oddihu je lahko tudi prvi ali zadnji dan na dopustu. Pri več oddihih povežemo že proste dneve in poiščemo največje skupno število dni brez prekrivanja. Pri enakem seštevku ima prednost manjša poraba dopusta.</p><p>Primer za leto 2027. Za <a href="?year=2027&amp;budget=1&amp;mode=single&amp;from=2027-04-24&amp;to=2027-04-27#vacation-controls">štiri dni od 24. do 27. aprila</a> zaprosite samo za ponedeljek, 26. aprila. Sobota, nedelja in torkov praznik so že prosti. V datoteki ICS je naveden celoten oddih, v opisu pa datumi dopusta.</p><p>Praznik ob koncu tedna se ne prenese na ponedeljek. Pri izmenskem delu primerjajte predlog s svojim urnikom. Dopust pred rezervacijo uskladite z delodajalcem.</p><a href="https://www.gov.si/teme/drzavni-prazniki-in-dela-prosti-dnevi/" target="_blank" rel="noopener noreferrer">Uradni pregled praznikov pri GOV.SI </a><span class="vacation-method__divider">·</span><a href="/viri-in-metodologija/">Viri in metodologija koledarja</a></div>
   </aside>
-  <noscript><p class="vacation-noscript">Za prilagojene predloge vključite JavaScript v brskalniku. Slovenija ima v koledarju praznike ločene od dela prostih dni.</p></noscript>
+  <noscript><p class="vacation-noscript">Za izračun po meri vključite JavaScript ali odprite <a href="/podaljsani-vikendi/">primerjavo po letih</a>.</p></noscript>
 </div>

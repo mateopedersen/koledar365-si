@@ -16,7 +16,7 @@
             <label><%= plan.fetch(:prompt) %>
               <select data-notebook-compare>
                 <% options.each_with_index do |(option, values), i| %>
-                  <option <%= 'selected' if i == selected %> <% if plan[:sessions] %>data-sessions="<%= plan[:sessions].fetch(i).join(',') %>"<% end %> data-rows="<%= values.to_json %>"><%= option %></option>
+                  <option <%= 'selected' if i == selected %> <% if plan[:sessions] %>data-sessions="<%= plan[:sessions].fetch(i).join(',') %>"<% end %> <% if plan[:planner_links] %>data-trip="<%= plan[:planner_links].fetch(i) %>"<% end %> data-rows="<%= values.to_json %>"><%= option %></option>
                 <% end %>
               </select>
             </label>

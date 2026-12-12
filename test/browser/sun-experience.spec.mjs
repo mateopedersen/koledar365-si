@@ -17,6 +17,8 @@ test('sunrise pages cover all official Slovenian cities and respond to city, dat
  await expect(page.locator('[data-sun-heading]')).toContainText('Koper');
  await expect(page.locator('[data-sun-coordinate-source]')).toHaveAttribute('href', 'https://en.wikipedia.org/wiki/Koper');
  await expect(page.locator('[data-sun-coordinate-source]')).toHaveText('Koordinate: Koper');
+ await expect(page.locator('[data-sun-time]')).toBeEnabled();
+ await expect(page.locator('[data-sun-date]')).toHaveValue('2027-07-15');
  await page.locator('[data-sun-time]').evaluate((slider)=>{slider.value='60';slider.dispatchEvent(new Event('input',{bubbles:true}))});
  await expect(page.locator('[data-sun-position]')).toContainText('pod obzorjem');
  const before=await page.locator('[data-sun-object]').getAttribute('transform');
@@ -197,4 +199,69 @@ test('solar slider skips the missing hour and identifies the repeated hour',asyn
  await position(210); await expect(clock).toHaveText('02:30');
  await expect(zone).toContainText('+1');
  await position(1499); await expect(clock).toHaveText('23:59');
+});
+
+test('a slow solar script never discards the first interaction after a city switch', async ({page}) => {
+ let releaseScript;
+ const wait = new Promise(resolve => { releaseScript = resolve; });
+ await page.goto('/soncni-vzhod-in-zahod/?date=2027-07-15');
+ await chooseNecessaryCookies(page);
+ await page.route(/\/sun(-[a-z0-9]+)?\.js(?:\?|$)/, async route => { await wait; await route.continue(); });
+ await page.locator('[data-sun-city]').selectOption('koper');
+ try {
+   await expect(page.locator('main h1')).toContainText('Koper');
+   await expect(page.locator('[data-sun-time]')).toBeDisabled();
+   await expect(page.locator('[data-sun-play]')).toBeDisabled();
+   await expect(page.locator('[data-sun-form]')).toHaveAttribute('inert','');
+ } finally { releaseScript(); }
+ const slider=page.locator('[data-sun-time]');
+ await expect(slider).toBeEnabled();
+ await slider.press('Home');
+ await expect(page.locator('[data-sun-clock]')).toHaveText('00:00');
+ await expect(page.locator('[data-sun-position]')).toContainText('pod obzorjem');
+});
+
+test('the sun example uses both the published clock time and the height the visitor enters', async ({page}) => {
+ await page.goto('/soncni-vzhod-in-zahod/ljubljana/');
+ await chooseNecessaryCookies(page);
+ const demo=page.locator('[data-sun-inspect]');
+ await expect(demo).toHaveCount(2);
+ const first=demo.first();
+ const reference=await first.locator('b').last().textContent();
+ await first.click();
+ await expect(page.locator('[data-sun-date]')).toHaveValue('2027-06-20');
+ await expect(page.locator('[data-sun-clock]')).toHaveText('17:30');
+ const output=page.locator('[data-sun-shadow]');
+ await expect(output).toContainText(reference);
+ const cm=page.locator('[data-sun-height]');
+ await cm.fill('0');
+ await expect(output).toContainText('Vnesite');
+ await cm.fill('200');
+ await expect(output).not.toContainText('Vnesite');
+ const length = text => Number(text.match(/([0-9]+,[0-9]+) m/)[1].replace(',', '.'));
+ expect(Math.abs(length(await output.textContent()) - 2 * length(reference))).toBeLessThan(.016);
+ await demo.last().click();
+ await expect(page.locator('[data-sun-clock]')).toHaveText('19:50');
+ await expect(page.locator('[data-sun-shadow]')).toContainText(await demo.last().locator('b').last().textContent());
+});
+
+test('solar links retain the second 02:30 and reject a springtime gap', async ({page}) => {
+ const root='/soncni-vzhod-in-zahod/maribor/';
+ await page.goto(root+'?date=2027-10-31&time=02:30&fold=2#pot-sonca');
+ await chooseNecessaryCookies(page);
+ const time = page.locator('[data-sun-time]');
+ await expect(time).toHaveValue('210');
+ await expect(page.locator('[data-sun-clock]')).toHaveText('02:30');
+ await expect(page.locator('[data-sun-time-note]')).toContainText('+1');
+ await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{value:{writeText:async href=>{ window.lastSunLink=href; }}, configurable:true}));
+ await page.locator('[data-sun-share]').click();
+ const url=new URL(await page.evaluate(()=>window.lastSunLink));
+ expect(url.searchParams.get('fold')).toBe('2');
+ expect(url.searchParams.get('time')).toBe('02:30');
+ await time.press('ArrowRight');
+ await page.reload();
+ await expect(time).toHaveValue('211');
+ await page.goto(root+'?date=2027-03-28&time=02:30');
+ await expect(page.locator('[data-sun-status]')).toContainText('ni veljavna');
+ await expect(page.locator('[data-sun-clock]')).not.toHaveText('02:30');
 });

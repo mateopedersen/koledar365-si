@@ -71,7 +71,7 @@ transform=lambda do |body,path,indexable:true|
  if path=='/druzinski-planer/'
   family_scripts=sources.select { |src|src.include?('/family_planner') }
   page_assets=assets.merge(scripts:(assets[:scripts]+family_scripts).uniq)
-elsif path=='/kalkulator-delovnih-dni/' || path.match?(%r{\A/delovni-dnevi/(?:20(?:2[6-9]|30)/)?\z})
+elsif path=='/kalkulator-delovnih-dni/' || path.start_with?('/delovni-dnevi/')
   workdays_scripts=sources.select { |src|src.match?(%r{(?:\A|/)workdays-[^/]+\.js(?:\?.*)?\z}) }
   page_assets=assets.merge(scripts:(assets[:scripts]+workdays_scripts).uniq)
 elsif path=='/solski-urnik/'

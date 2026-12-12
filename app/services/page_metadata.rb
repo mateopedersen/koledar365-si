@@ -1,20 +1,24 @@
 class PageMetadata
   # Describe the actual tool/data on a page; do not append lists of SEO keywords.
   def self.description(page, year:)
+    if (example = PlanningNotebook.annual_case(page.path))
+      return example.first
+    end
     collection_description = CalendarCollectionEditorial.description(page)
     return collection_description if collection_description
 
     return 'Tedenski koledar od ponedeljka do nedelje. Izberite datum ali teden ISO, preverite dela proste dni v Sloveniji, dodajte dnevne zapiske in prenesite PDF.' if page.path == '/tedenski-koledar/'
-    if page.path.start_with?('/tedenski-koledar/')
-      return "Tedenski planer #{page.year} za tisk. Odprite teden ISO, preverite slovenske dela proste dni, dodajte zapiske in izberite postavitev PDF."
-    end
     return 'Izberite mesec od 2026 do 2030, preverite slovenske dela proste dni in dodajte zapiske. Prenesite mesečni koledar v PDF ali urejajte datume v Excelu.' if page.path == '/mesecni-koledar/'
     return 'Izračunajte številko tedna ISO za izbrani datum. Preverite začetek tedna v ponedeljek, razliko med letom ISO in koledarskim letom ter primere ob novem letu.' if page.path=='/stevilka-tedna/'
     return 'Kateri dan v letu je izbrani datum? Izračunajte zaporedno številko dneva, preverite vpliv 29. februarja in število dni do konca navadnega ali prestopnega leta.' if page.path=='/dan-v-letu/'
     return 'Kako Koledar365 preverja vire, ločuje izračune od uradnih datumov in obravnava popravke. Pravila za avtomatizacijo, umetno inteligenco in jezikovni pregled.' if page.path=='/uredniska-politika/'
     return 'Družinski planer za dogodke, opravila, člane družine in nakupovalni seznam. Načrte shranite v tem brskalniku, natisnite ali izvozite v koledar ICS.' if page.path=='/druzinski-planer/'
-    if page.path.start_with?('/delovni-dnevi/') && page.month
-      return "Delovni dnevi in ure za #{CalendarEngine::MONTHS[page.month-1]} #{year} v Sloveniji. Mesečni fond pri osemurnem delovniku, izločeni prazniki in prilagodljiv kalkulator."
+    if page.path.match?(%r{\A/delovni-dnevi/20\d{2}/})
+      month = page.month
+      count = CalendarEngine.working_days(Date.new(year,month || 1,1), Date.new(year,month || 12,-1)).fetch(:working_days)
+      period = month ? "#{CalendarEngine::MONTHS[month-1].capitalize} #{year}" : "Leto #{year}"
+      action = month ? 'Prilagodite urnik in prenesite svoj mesečni razpored CSV.' : 'Preverite izračun po mesecih in izberite svoj urnik.'
+      return "#{period} v Sloveniji. Pri delu od ponedeljka do petka je fond #{count} dni oziroma #{count * 8} ur pri osemurnem delovniku. #{action}"
     end
     return ExpansionCatalog.page(page.path).fetch(:description) if ExpansionCatalog.page(page.path)
     return ClockChangeSchedule::DESCRIPTION if page.path=='/premik-ure/'

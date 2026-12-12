@@ -39,13 +39,14 @@
   data-solar-noon="<%= sun[:solar_noon].strftime('%H:%M') %>"
   data-selected-date="<%= date.iso8601 %>"
   data-selected-city="<%= city_id %>">
+  <noscript><p>Za spreminjanje kraja, datuma in ure vklopite JavaScript. Spodaj so izpisani časi za datum ob naslovu grafa. Do podatkov za posamezne kraje lahko dostopate tudi prek seznama mest.</p></noscript>
   <div class="sun-controls">
     <div class="sun-controls__heading">
       <span class="sun-step">01 <i aria-hidden="true"></i> KRAJ IN DATUM</span>
       <h2 id="sun-experience-title">Načrtujte dan po sončni svetlobi</h2>
       <p>Zora, sončni vzhod in zahod se izračunajo za izbrani kraj in datum. Vsi prikazani časi so krajevni.</p>
     </div>
-    <form class="sun-form" action="/soncni-vzhod-in-zahod/" method="get" data-sun-form>
+    <form class="sun-form" action="/soncni-vzhod-in-zahod/" method="get" data-sun-form inert>
       <label for="sun-city">Mesto</label>
       <div class="sun-city-control">
         <select id="sun-city" name="city" data-sun-city>
@@ -53,7 +54,7 @@
             <option value="<%= id %>" data-lat="<%= values[1] %>" data-lon="<%= values[2] %>" data-coordinate-source="<%= city_catalog.fetch(id).fetch('coordinates').first.fetch('source', city_catalog.fetch(id).fetch('article')) %>" <%= 'selected' if id == city_id %>><%= values[0] %></option>
           <% end %>
         </select>
-        <button class="sun-locate" type="button" data-sun-locate aria-label="Poišči najbližje mesto glede na mojo lokacijo" title="Poišči najbližje mesto">
+        <button class="sun-locate" type="button" data-sun-locate aria-label="Moja lokacija, poišči najbližje mesto" title="Poišči najbližje mesto">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z"/><circle cx="12" cy="9" r="2.4"/></svg>
           <span>Moja lokacija</span>
         </button>
@@ -73,7 +74,7 @@
   </div>
 
   <div class="sun-dashboard">
-    <div class="sun-visual-card">
+    <div class="sun-visual-card" id="pot-sonca">
       <div class="sun-visual-card__top">
         <div><span class="sun-step">02 <i aria-hidden="true"></i> SONČNA POT</span><h2 data-sun-heading><%= sun[:name] %> · <%= sl_date(date) %></h2></div>
         <span class="sun-zone"><span aria-hidden="true"></span> Europe/Ljubljana</span>
@@ -161,11 +162,16 @@
       <div class="sun-timeline">
         <div class="sun-timeline__meta"><span>Izbrana ura</span><output data-sun-clock aria-live="polite">—:—</output><span class="sun-time-note" data-sun-time-note>po slovenskem času</span></div>
         <label class="sr-only" for="sun-time">Izberite čas za prikaz položaja Sonca</label>
-        <input id="sun-time" type="range" min="0" max="1439" step="1" value="720" data-sun-time>
+        <input id="sun-time" type="range" min="0" max="1439" step="1" value="720" disabled data-sun-time>
         <div class="sun-timeline__ends"><span>00.00 · noč</span><span data-sun-midpoint>12.00 · poldne</span><span>23.59 · noč</span></div>
-        <div class="sun-play-row"><p data-sun-position role="status" aria-live="polite">Izračunani položaj Sonca</p><button type="button" data-sun-play aria-pressed="false"><span aria-hidden="true">▶</span> Predvajaj dnevno pot</button></div>
+        <div class="sun-play-row"><p data-sun-position role="status" aria-live="polite">Položaj Sonca se izračuna ob vklopljenem JavaScriptu.</p><button type="button" disabled data-sun-play aria-pressed="false"><span aria-hidden="true">▶</span> Predvajaj dnevno pot</button></div>
+        <div class="sun-measure" data-sun-measure hidden>
+          <label for="sun-height">Višina predmeta (cm)</label>
+          <input id="sun-height" type="number" inputmode="numeric" value="100" min="1" max="10000" step="1" data-sun-height>
+          <output for="sun-height sun-time" data-sun-shadow></output>
+        </div>
       </div>
-          <p class="sun-scene-note">Položaj in azimut Sonca izračunamo za izbrani trenutek. Na posnetku observatorija SDO, ki ga uporabimo za prikaz Sonca, so vidne sončne pege in zrnata struktura fotosfere. Svetli rob ponazarja sipanje svetlobe v ozračju. Alpska panorama in oblaki so ilustrativni, ne prikazujejo lokalnega reliefa ali dejanskega vremena. Površinska fotografija: NASA/SDO HMI Continuum, 21. 10. 2026.</p>
+      <p class="sun-scene-note">Položaj in azimut Sonca izračunamo za izbrani trenutek. Na posnetku observatorija SDO, ki ga uporabimo za prikaz Sonca, so vidne sončne pege in zrnata struktura fotosfere. Svetli rob ponazarja sipanje svetlobe v ozračju. Alpska panorama in oblaki so ilustrativni, ne prikazujejo lokalnega reliefa ali dejanskega vremena. Površinska fotografija: NASA/SDO HMI Continuum, 21. 10. 2026.</p>
     </div>
 
     <section class="sun-day-card" aria-label="Sončni časi in dnevna svetloba">
@@ -180,14 +186,35 @@
         <div class="sun-event sun-event--twilight"><span class="sun-event__icon" aria-hidden="true">◌</span><div><small>Večerni civilni mrak</small><strong data-sun-value="civil-dusk"><%= sun[:civil_dusk].strftime('%H:%M') %></strong></div><small>–6°</small></div>
       </div>
       <p class="sun-date-caption" data-sun-date-caption><%= sl_date(date) %> · <%= sun[:name] %></p>
-      <button class="sun-share" type="button" data-sun-share>Kopiraj povezavo do izračuna</button>
+      <button class="sun-share" type="button" disabled data-sun-share>Kopiraj povezavo do izračuna</button>
     </section>
   </div>
 
+  <% if @sun_city_id %>
+    <% example = SunLocalEditorial.observation(@sun_city_id) %>
+    <section class="sun-study" aria-labelledby="sun-study-title" data-sun-study>
+      <div>
+        <p class="sun-study-date">Primer · <time datetime="<%= example[:date].iso8601 %>"><%= sl_date(example[:date]) %></time></p>
+        <h2 id="sun-study-title"><%= example[:title] %></h2>
+        <p><%= example[:body] %></p>
+      </div>
+      <div class="sun-pair">
+        <% example[:points].each do |point| %>
+          <a href="<%= point[:path] %>" data-sun-inspect>
+            <strong>Ob <%= point[:time] %> <span>Prikaži na grafu</span></strong>
+            <span>Višina Sonca <b><%= format('%.1f', point[:altitude]).tr('.', ',') %>°</b></span>
+            <span>Azimut <b><%= point[:azimuth].round % 360 %>°</b></span>
+            <span>Senca palice (1 m) <b><%= format('%.2f', point.fetch(:shadow)).tr('.', ',') %> m</b></span>
+          </a>
+        <% end %>
+      </div>
+    </section>
+  <% end %>
   <details class="sun-method">
     <summary>Kako so izračunani sončni časi?</summary>
     <div><p>Izračun Sončevega navideznega položaja temelji na Meeusovih astronomskih enačbah, ki jih kot osnovo navaja tudi NOAA; dogodek se določi z izračunom prehoda čez izbrano višino obzorja. Vzhod in zahod uporabljata standardno višino −0,833° (približek atmosferskega loma in navideznega polmera Sonca); rezultati so zaokroženi na minuto. Zlata ura je prikazana med višinama Sonca −4° in +6°, civilni mrak pa do −6°.</p>
     <p>Časovni pas je <code>Europe/Ljubljana</code>, zato se poletni in zimski čas upoštevata za vsak datum posebej. Seznam mest temelji na <a href="https://www.gov.si/assets/ministrstva/MOP/Dokumenti/Urbani-razvoj/naselja_s_statusom_mesta.pdf" rel="noopener">uradnem seznamu slovenskih naselij s statusom mesta</a>. Za izračun uporabljamo približne referenčne koordinate iz Wikipedije oziroma podatkovne zbirke Wikidata: <a data-sun-coordinate-source href="<%= city_catalog.fetch(city_id).fetch('coordinates').first.fetch('source', city_catalog.fetch(city_id).fetch('article')) %>" rel="noopener">Koordinate: <%= city_catalog.fetch(city_id).fetch('name') %></a>. Sončeva površinska slika je opazovanje <a href="https://sdo.gsfc.nasa.gov/data/channels.php" rel="noopener">NASA/SDO HMI Continuum</a> z dne 21. oktobra 2026; prikazuje izmerjeno fotosfero, ne napovedi za izbrani datum. NOAA pojasnjuje uporabljeno astronomsko osnovo v <a href="https://gml.noaa.gov/grad/solcalc/calcdetails.html" rel="noopener">Solar Calculation Details</a>; časi so primerjani z <a href="https://aa.usno.navy.mil/data/api.html" rel="noopener">USNO-jevo astronomsko API-referenco</a>. Izračunano obzorje je geometrijsko; lokalni teren, nadmorska višina, vreme in dejanski lom svetlobe lahko opazovani trenutek nekoliko spremenijo.</p></div>
+    <p>Azimut merimo od geografskega severa v smeri urnega kazalca. Pri višini Sonca vsaj 5° dolžino sence ocenimo tako, da višino navpičnega predmeta delimo s tangensom kota Sonca nad obzorjem. Senca na vodoravnih tleh kaže v nasprotno smer. Izračun ne upošteva loma svetlobe, oblakov, dreves, hiš ali vzpetin. <a href="https://meteo.arso.gov.si/met/sl/climate/maps/description/solar_radiation/">ARSO pojasnjuje vpliv reliefa na trajanje sončnega obsevanja</a>.</p>
   </details>
 </section>
 

@@ -54,7 +54,7 @@ class ToolsController < ApplicationController
       @result="Datum po delovnih dneh: #{I18n.l(target)}. Odmik: #{shift[:calendar_days]} koledarskih dni."
       return render json:{result:@result,workday_shift:shift}
     when 'vacation'
-      year=Integer(params[:year]);budget=Integer(params[:budget]);raise ArgumentError,'Izberite leto 2027–2030 in od 0 do 20 dni dopusta.' unless CalendarEngine::YEARS.include?(year)&&(0..20).cover?(budget)
+      year=Integer(params[:year]);budget=Integer(params[:budget]);raise ArgumentError,'Izberite leto 2027–2030 in od 0 do 30 dni dopusta.' unless CalendarEngine::YEARS.include?(year)&&(0..30).cover?(budget)
       @result=CalendarEngine.vacations(year,budget).first(8).map { |o| "#{I18n.l(o[:from])}–#{I18n.l(o[:to])}: prosti dnevi skupaj: #{o[:total]}, poraba dopusta: #{I18n.t('day_count_acc',count:o[:leave])}." }.join("\n")
     when 'countdown'
       date=Date.iso8601(params[:date]);clock=params[:time].presence || '00:00';zone=params[:zone].presence || 'Europe/Ljubljana'

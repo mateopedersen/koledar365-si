@@ -13,6 +13,8 @@
 <%= render @section %>
 <% elsif page_path=='/kontakt/' %>
 <%= render 'contact' %>
+<% elsif page_path=='/prazniki/2026/' %>
+<%= render 'holiday_archive_2026' %>
 <% elsif page_path=='/koledar/' %>
 <%= render 'calendar_directory' %>
 <% elsif page_path=='/mesecni-koledar/' %>
@@ -111,7 +113,9 @@
     <%= page_hero_art('shifts') %>
   </div>
 </section>
-<% elsif @section=='workdays' && !@page.month %>
+<% elsif @section=='workdays' && @page.month %>
+<%= render 'work_month_answer', month: @page.month, year: @year %>
+<% elsif @section=='workdays' %>
 <section class="workdays-hero" aria-labelledby="workdays-title">
   <div class="workdays-hero__copy">
     <span class="workdays-kicker"><i aria-hidden="true"></i> KOLEDAR365 <span>·</span> SLOVENIJA</span>
