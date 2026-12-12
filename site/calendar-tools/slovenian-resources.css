@@ -373,8 +373,8 @@
   }
 }
 
-@media screen and (max-width: 760px) {
-  .sl-template-table table { min-width: 660px; }
+@media screen and (max-width: 920px) {
+  .sl-template-table table { min-width: 690px; }
   .sl-template-sheet[data-sl-template-sheet="school"] table { min-width: 540px; }
 
   .sl-template-table tr > th:first-child {
