@@ -109,7 +109,15 @@ async function prepare(){
  if($('#holiday-filters')){const form=$('#holiday-filters');for(const key of ['month','q','kind'])if(params.has(key))form.elements[key].value=params.get(key)}
  await prepareViews({year,month,view,selected,today});
  document.dispatchEvent(new CustomEvent('k365:calendar-content-ready'));
- for(const src of config.scripts)await loadScript(src);if($('#holiday-filters'))await loadScript(config.holidays);if($('[data-vacation-planner]'))await loadScript(config.vacation);if($('[data-countdown-root]'))await loadScript(config.countdown);if($('#shift-form'))await loadScript(config.shift);
+ // The static calculator is local. Never let native submission send its fields to a server.
+ const localForms=$$('form[data-local-calculation]');
+ for(const form of localForms){
+  form.addEventListener('submit',event=>event.preventDefault());
+  form.action='/izracun/';
+ }
+ for(const src of config.scripts)await loadScript(src);
+ for(const form of localForms)form.removeAttribute('inert');
+ if($('#holiday-filters'))await loadScript(config.holidays);if($('[data-vacation-planner]'))await loadScript(config.vacation);if($('[data-countdown-root]'))await loadScript(config.countdown);if($('#shift-form'))await loadScript(config.shift);
 }
 const popularSearches=[
  {title:'Prazniki v Sloveniji',detail:'Datumi in dela prosti dnevi',path:'/prazniki/',type:'Prazniki'},
