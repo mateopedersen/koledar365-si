@@ -7,7 +7,7 @@
 .clock-change-years a:hover{background:#edf4fa;border-color:#005da4}
 .clock-change-next{padding:28px 30px;border:1px solid #c7dced;border-top:4px solid #005da4;border-radius:10px;background:#f1f7fc;min-width:0}
 .clock-change-next-date{display:block;font-size:clamp(24px,2.5vw,32px);line-height:1.3;font-weight:800;margin:12px 0;color:#153650}
-.clock-change-next-hours{display:block;font-size:clamp(30px,3vw,40px);font-variant-numeric:tabular-nums;color:#005da4;line-height:1.2;white-space:nowrap}
+.clock-change-next-hours{display:block;font-size:clamp(30px,3vw,40px);font-variant-numeric:tabular-nums;color:#005da4;line-height:1.2;text-wrap:balance;white-space:normal}
 #vsebina .clock-change-next .clock-change-direction{color:#084f95;font-weight:800;font-size:18px;margin:9px 0}
 .clock-change-next a{display:inline-flex;gap:12px;align-items:center;min-height:44px;font-weight:750;text-decoration:underline}
 .clock-change-visual{margin:0 0 40px}
@@ -22,6 +22,6 @@
 .clock-change-questions h3{margin:26px 0 10px}.clock-change-questions h3:first-of-type{margin-top:0}
 .clock-change-page [hidden]{display:none!important}
 @media(max-width:900px){.clock-change-hero{gap:24px}.clock-change-next{padding:24px}.clock-change-year-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:760px){.clock-change-hero{grid-template-columns:1fr;margin:20px 0 32px}.clock-change-intro h1{max-width:600px}.clock-change-next{max-width:none}.clock-change-visual .observance-heading{align-items:flex-start}.clock-change-years a{gap:14px}.clock-change-visual{margin-bottom:30px}}
-@media(max-width:480px){.clock-change-year-grid{grid-template-columns:1fr}.clock-change-next{padding:22px 19px}.clock-change-intro h1{letter-spacing:-.8px}.clock-change-year-grid .observance-year-card{padding:24px}.clock-change-year-grid .observance-open-date{font-size:14px}.clock-change-years a{padding:9px 12px;gap:12px}.clock-change-questions .observance-story-actions>*{width:100%}}
+@media(max-width:760px){.clock-change-hero{grid-template-columns:minmax(0,1fr);margin:20px 0 32px}.clock-change-intro h1{max-width:600px}.clock-change-next{max-width:none}.clock-change-visual .observance-heading{align-items:flex-start}.clock-change-years a{gap:14px}.clock-change-visual{margin-bottom:30px}}
+@media(max-width:480px){.clock-change-next-hours{font-size:clamp(24px,8vw,30px)}.clock-change-year-grid{grid-template-columns:minmax(0,1fr)}.clock-change-next{padding:22px 19px}.clock-change-intro h1{letter-spacing:-.8px}.clock-change-year-grid .observance-year-card{padding:24px}.clock-change-year-grid .observance-open-date{font-size:14px}.clock-change-years a{padding:9px 12px;gap:12px}.clock-change-questions .observance-story-actions>*{width:100%}}
 @media print{.clock-change-hero{display:block;margin:0 0 20px}.clock-change-intro h1{font-size:25px}.clock-change-next,.clock-change-years,.clock-change-visual,.clock-change-note{display:none!important}.clock-change-year-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.clock-change-year-grid .observance-year-card{padding:12px}.clock-change-period{font-size:11px!important}.clock-change-hours strong{font-size:16px}.clock-change-hours span{font-size:11px}.clock-change-questions h3{font-size:13px;margin:15px 0 6px}}

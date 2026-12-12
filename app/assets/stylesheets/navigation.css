@@ -505,7 +505,12 @@
   }
   /* Match each shortcut to the year above it, including on small phones. */
   @media(max-width:420px) {
-    .site-navigation :is(.nav-shortcut,.nav-explorer > summary) > span { overflow-wrap: normal; }
+    .site-navigation :is(.nav-shortcut,.nav-explorer > summary) > span {
+      max-width: 100%;
+      overflow-wrap: anywhere;
+      letter-spacing: -.025em;
+      font-size: clamp(11px, 3.35vw, 12px);
+    }
     .site-navigation .shortcut-prefix, .topbar .country-label { display: none; }
     .site-navigation .nav-shortcut > span::first-letter { text-transform: uppercase; }
     .site-navigation a.nav-shortcut,

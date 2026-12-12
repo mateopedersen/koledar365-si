@@ -1,7 +1,6 @@
 .planning-notebook {
   --notebook-ink: #132f50;
   --notebook-blue: #0757a7;
-  container: notebook / inline-size;
   color: var(--notebook-ink);
   display: flex;
   flex-wrap: wrap;
@@ -56,7 +55,9 @@
 .planning-notebook button:is([data-visit-save], [data-meetings-save]) { background: #084780; color: #fff; border: 1px solid #084780; padding: .65rem .85rem; min-height: 46px; height: auto; margin-top: .4rem; font: inherit; font-weight: 700; line-height: 1.32; white-space: normal; border-radius: .6rem; cursor: pointer }
 .planning-notebook button:is([data-visit-save], [data-meetings-save]):hover { background: #052f5f; color: white }
 .planning-notebook :is(a, input, select, button):focus-visible { outline: 3px solid #0758a9; outline-offset: 3px }
-@container notebook (max-width: 34rem) {
+/* The notebook spans the page. Keeping this a viewport rule avoids stale
+   media queries after rotation in WebKit 26.0 with inline-size containment. */
+@media (max-width: 38rem) {
   .planning-notebook .planning-calculation { padding: .8rem }
   .planning-notebook .planning-results > div { display: grid; grid-template-columns: minmax(0,1fr) }
 }
