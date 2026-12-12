@@ -1,0 +1,88 @@
+/* Compare like-sized choices across rows. Long articles, form columns and
+   expandable panels keep their natural height, especially in the mobile flow. */
+@media screen {
+  #vsebina :is(.design-grid, .calendar-gallery-grid, .link-grid, .editorial-note__links,
+    .year-grid, .holiday-year-grid, .lunar-year-grid, .lunar-grid, .calendar-sheet__week,
+    .tool-index-cards, .tool-picks, .tool-season-grid, .quick-links, .tool-category,
+    .garden-jump, .garden-sources > ul, .family-stats, .countdown-categories,
+    .festival-grid, .festival-footer nav, .z-sign-facts-list, .z-card-grid,
+    .moon-phase-gallery__grid, .contact-help-grid, .about-guide-grid, .about-offer-grid,
+    .studio-presets, .studio-color-grid, .cd-guide-years, .sg-store-grid, .sg-offer-grid,
+    .monthly-calendar-guide__comparison, .seasons-guide__grid, .weekly-guide__topics,
+    .sun-city-grid, .date-result__stats, .calendar-collection-numbers, .shift-preset-list,
+    .tool-age-grid, .study-guide-grid, .studio-guide__files dl, .seasons-spotlight__grid,
+    .festival-agenda__grid, .contact-topic-grid, .period-links > div, .about-source-panel > ul,
+    .about-rules-grid, .about-facts, .article-index-start > ul, .observance-related-grid,
+    .observance-year-grid, .sp-holiday-grid, .print-calendar-guide__uses) {
+    grid-auto-rows: 1fr;
+    align-items: stretch;
+  }
+  #vsebina :is(.payment-supplements, .print-calendar-guide__files dl,
+    .print-calendar-guide__setup, .sky-reading__grid, .sl-resource-catalog,
+    .sp-uni-grid, .sun-city-grid, .studio-guide__topics, .about-rules-grid,
+    .observance-year-grid, .family-feature-grid, .family-week-layout, .tool-split,
+    .methodology-source-grid, .privacy-retention-list, .photo-license-grid, .about-facts) {
+    align-items: stretch;
+  }
+  #vsebina .editorial-note__links > li > a { height: 100%; box-sizing: border-box; }
+  #vsebina .design-card:not([hidden]),
+  #vsebina .design-card > div:has(> .actions) {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  #vsebina .design-card > div:has(> .actions) { flex: 1; }
+  #vsebina .design-card .actions { margin-top: auto; }
+  #vsebina .tool-index-cards > a > span { min-width: 0; overflow-wrap: anywhere; }
+  #vsebina .tool-index-cards > a { min-width: 0; }
+  #vsebina .observance-year-card > .observance-ics { margin-block-start: auto; }
+  #vsebina .observance-year-card > .observance-date-entry:last-of-type { padding-block-end: .85rem; }
+  #vsebina .festival-footer nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); }
+  #vsebina .festival-footer nav a { min-width: 0; padding-block: .35rem; }
+  #vsebina .quick-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)); }
+  #vsebina .sl-resource-form > label { display: flex; flex-direction: column; }
+  #vsebina .sl-resource-form > label > :is(input,select) { margin-top: auto; }
+  #vsebina .studio-color-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 5.75rem), 1fr)); }
+  #vsebina .studio-color-grid label { min-width: 0; overflow-wrap: anywhere; }
+  #vsebina .sp-calendar-dates { margin-block: .75rem; border-block: 1px solid #d9e4f3; }
+  #vsebina .sp-calendar-dates summary { padding: .75rem 0; color: #124d89; font-weight: 700; cursor: pointer; }
+  #vsebina .sp-calendar-dates[open] summary { border-bottom: 1px solid #d9e4f3; }
+  #vsebina .sp-calendar-dates .sp-uni-periods strong { font-size: .875rem; white-space: normal; }
+}
+@media screen and (min-width: 680px) {
+  #vsebina :is(.editorial-index__cards, .about-facts, .photo-license-grid,
+    .methodology-source-grid, .privacy-retention-list, .break-grid, .observance-year-grid,
+    .print-calendar-guide__uses, .print-calendar-guide__files dl, .sky-reading__grid,
+    .studio-guide__topics, .payment-supplements, .about-rules-grid) {
+    grid-auto-rows: 1fr;
+  }
+}
+@media screen and (min-width: 701px) {
+  #vsebina .sp-uni-grid:not(:has(.sp-calendar-dates[open])) { grid-auto-rows: 1fr; }
+  #vsebina .sp-uni-card:not([hidden]), #vsebina .sp-uni-body {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  #vsebina .sp-uni-body { flex: 1; align-items: flex-start; }
+  #vsebina .sp-uni-body :is(.sp-calendar-dates,.sp-uni-bottom,.sp-faculty-select,.sp-uni-city) { width: 100%; }
+  #vsebina .sp-uni-bottom { margin-top: auto; padding-top: 12px; }
+}
+@media screen and (max-width: 560px) {
+  #vsebina .tool-index-cards { grid-template-columns: 1fr; }
+  #vsebina .observance-years {
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    min-width: 0;
+  }
+  #vsebina .observance-years > a { gap: 3px; padding-inline: 3px; justify-content: center; min-width: 0; }
+  #vsebina .observance-years > a > svg { flex: 0 1 12px; min-width: 0; }
+  #vsebina .tool-index-cards > a:not([hidden]) {
+    display: grid;
+    grid-template-columns: 42px minmax(0, 1fr);
+    gap: 12px;
+    align-items: center;
+    align-content: center;
+    padding: 10px 12px;
+  }
+}

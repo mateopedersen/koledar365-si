@@ -99,7 +99,7 @@ async function prepare(){
  if(location.pathname==='/'&&!(initialHome?.dataset.homeYear===String(year)&&initialHome.dataset.homeMonth===String(month)&&initialHome.dataset.homeView===view)){
   const html=await nativeFetch(`/free/views/home/${year}-${String(month).padStart(2,'0')}-${view}.html`).then(r=>{if(!r.ok)throw Error('Prikaza ni mogoče naložiti.');return r.text()});const template=new DOMParser().parseFromString(html,'text/html');const liveCard=$('#city-card'),incoming=template.querySelector('#city-card');if(liveCard&&incoming)incoming.replaceWith(liveCard);$('#vsebina').replaceChildren(...template.querySelector('#vsebina').childNodes);
  }
- const fixedYear=location.pathname.match(/\/(?:koledar|prazniki|pomembni-dnevi)\/(202[7-9]|2030)\//);if(fixedYear)year=Number(fixedYear[1]);else if($('.important-controls'))year=Number(params.get('year')||2027);
+ const fixedYear=location.pathname.match(/\/(?:koledar|prazniki|pomembni-dnevi)\/(202[7-9]|2030)\//);if(fixedYear)year=Number(fixedYear[1]);else if($('.important-controls'))year=[2027,2028,2029,2030].includes(targetYear)?targetYear:2027;
 
  const personal=$('#personal-planner');if(personal){personal.dataset.selectedDate=selected;$('#personal-form').elements.date.value=selected;$('#personal-title').parentElement.querySelector('p strong').textContent=new Intl.DateTimeFormat('sl-SI',{timeZone:'UTC',day:'numeric',month:'long',year:'numeric'}).format(new Date(selected+'T12:00Z'));const day=new Date(selected+'T12:00Z'),iso=new Date(day);iso.setUTCDate(iso.getUTCDate()+4-(iso.getUTCDay()||7));const week=Math.ceil((((iso-new Date(Date.UTC(iso.getUTCFullYear(),0,1)))/86400000)+1)/7);const stats=$$('.stats dd');if(stats.length){stats[0].textContent=week;stats[1].textContent=Math.round((day-new Date(Date.UTC(day.getUTCFullYear(),0,1,12)))/86400000)+1;stats[2].textContent=new Date(Date.UTC(year,month,0)).getUTCDate()}}
  const exportYear=Number(params.get('year'));if(!location.pathname.match(/^\/koledar\/\d{4}\//)&&!$('[data-calendar-experience]')&&exportYear>=2026&&exportYear<=2030){for(const section of $$('[data-export-options]')){const value=JSON.parse(section.dataset.exportOptions),requestedMonth=Number(params.get('month'));value.year=exportYear;if(requestedMonth>=1&&requestedMonth<=12)value.month=requestedMonth;value.date=validSelected&&Number(selected.slice(0,4))===exportYear?selected:`${exportYear}-${String(value.month||1).padStart(2,'0')}-01`;if(validSelected&&value.date===selected)value.month=Number(selected.slice(5,7));section.dataset.exportOptions=JSON.stringify(value)}}
@@ -276,7 +276,21 @@ async function prepareViews({year,month,view,selected,today}){
   for(let index=0;index<(view==='day'?1:7);index++){const current=new Date(first);current.setUTCDate(first.getUTCDate()+index);const day=current.toISOString().slice(0,10);if(day<'2026-01-01'||day>'2030-12-31')continue;const section=element('section'),heading=element('h3'),link=element('a',new Intl.DateTimeFormat('sl-SI',{weekday:'long',day:'numeric',timeZone:'UTC'}).format(current));link.href=`/?year=${current.getUTCFullYear()}&month=${current.getUTCMonth()+1}&date=${day}&view=day`;heading.append(link);section.append(heading);for(const row of holidays.filter(row=>row.on===day)){const a=element('a',row.title);a.href=row.path;section.append(a)}week.append(section)}
  }
  const important=$('.important-controls');if(important){
-  const form=important.querySelector('form');for(const key of ['month','category','q','display'])if(params.has(key)&&form.elements[key])form.elements[key].value=params.get(key);
+  const form=important.querySelector('form');
+  form.elements.year.value=String(year);
+  const pathMonth=Number(important.dataset.topicMonth);
+  const monthLinks=[...document.querySelectorAll('[data-topic-index]')];
+  for(const link of monthLinks) {
+   const url=new URL(link.href);
+   if(year!==2027)url.searchParams.set('year',year);
+   link.href=url.href;
+  }
+  for(const option of important.querySelectorAll('.year-links a')){
+   const current=option.textContent.trim()===String(year);
+   option.classList.toggle('active',current);
+   if(current)option.setAttribute('aria-current','page');else option.removeAttribute('aria-current');
+  }
+  for(const key of ['month','category','q','display'])if(params.has(key)&&form.elements[key])form.elements[key].value=params.get(key);
   const normalized=value=>value.normalize('NFD').replace(/\p{M}/gu,'').toLocaleLowerCase('sl').trim();
   const update=async()=>{const all=(await events()).filter(row=>eventInPeriod(row,year+'-01-01',year+'-12-31'));const category=row=>['legal','festival'].includes(row.category)?row.category:row.category.startsWith('slovenian_')?'local':/environment|astronomical|civil_time/.test(row.category)?'nature':/international|european/.test(row.category)?'international':/religious|folk|traditional/.test(row.category)?'tradition':'culture';const data=new FormData(form),month=Number(data.get('month')),kind=data.get('category'),query=normalized(data.get('q')||''),first=month?calendarIsoDate(year,month,1):year+'-01-01',last=month?calendarIsoDate(year,month+1,0):year+'-12-31',rows=all.filter(row=>eventInPeriod(row,first,last)&&(kind==='all'||category(row)===kind)&&normalized([row.title,row.metadata?.place].filter(Boolean).join(' ')).includes(query));const output=$('#important-free-results')||element('div',undefined);output.id='important-free-results';let section=important.nextElementSibling;while(section&&!section.matches('.related-topics,.period-links')){const following=section.nextElementSibling;section.remove();section=following}important.after(output);output.replaceChildren();
    if(!rows.length)output.append(element('p','V izboru ni dogodkov. Poskusite drug mesec, vrsto ali krajši iskalni izraz.','panel empty'));
@@ -296,7 +310,21 @@ async function prepareViews({year,month,view,selected,today}){
    }
    const count=important.querySelector('form + p');if(count)count.textContent=`Prikazani datumi: ${rows.length}. Prazniki, obeležitve in potrjeni datumi prireditev so označeni po vrsti.`;const ics=important.querySelector('a[href$="ics"],a[href*=".ics?"]');if(ics)ics.href=`/prazniki/${year}.ics?all=1&month=${month}&category=${encodeURIComponent(kind)}&q=${encodeURIComponent(data.get('q')||'')}`;
   };
-  form.addEventListener('submit',event=>{event.preventDefault();const data=new URLSearchParams(new FormData(form));history.replaceState(null,'',location.pathname+'?'+data);update()});await update();
+  form.addEventListener('submit',event=>{
+   event.preventDefault();
+   const data=new URLSearchParams(new FormData(form));
+   const picked=Number(data.get('month'));
+   if(pathMonth&&picked!==pathMonth){
+    const link=monthLinks.find(item=>Number(item.dataset.topicIndex)===picked);
+    const destination=link?new URL(link.href).pathname:'/pomembni-dnevi/'+year+'/';
+    data.delete('month');
+    location.assign(destination+'?'+data);
+    return;
+   }
+   history.replaceState(null,'',location.pathname+'?'+data);
+   update();
+  });
+  await update();
  }
 }
 

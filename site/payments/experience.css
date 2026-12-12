@@ -68,6 +68,8 @@
 
 .payment-month-grid {
   display: grid;
+  grid-auto-rows: 1fr;
+  align-items: stretch;
   grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 8px;
 }
@@ -81,7 +83,23 @@
   background: #fff;
 }
 
-.payment-month-grid h3,
+.payment-month-grid > li {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  overflow-wrap: anywhere;
+}
+
+.payment-month-grid > li:has(.is-confirmed) {
+  border-color: #8bb7ad;
+  background: #f2fbf7;
+}
+
+#vsebina .topic-experience .payment-month-grid h3 {
+  font-size: clamp(1.0625rem, 1.48vw, 1.25rem);
+  line-height: 1.3;
+}
+
 .payment-supplements h3,
 .payment-applications h3 {
   color: #23486d;
@@ -106,13 +124,26 @@
   font-weight: 740;
 }
 
-#vsebina .payment-month-events p {
-  font-size: .86rem;
+.payment-month-events {
+  margin-block: 10px;
+  scroll-margin-top: 8rem;
+  padding: 10px 12px;
+  border-inline-start: 3px solid #29725e;
+  background: #f2fbf7;
+  border-radius: 4px 10px 10px 4px;
+}
+.payment-month-events > li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
   line-height: 1.4;
 }
+.payment-month-events > li + li { margin-top: .6rem; }
+.payment-month-events strong { color: #165543; }
+.payment-month-events span { flex: 1 1 20rem; min-width: 0; overflow-wrap: anywhere; }
 .payment-supplements {
   display: grid;
-  align-items: start;
+  align-items: stretch;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 9px;
   margin-top: 10px;
@@ -157,6 +188,10 @@
 
 @media (max-width: 480px) {
   .payment-month-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #vsebina .payment-month-grid > li { padding: 9px 8px; }
+  #vsebina .topic-experience .payment-month-grid h3 { font-size: clamp(1rem, 5vw, 1.2rem); line-height: 1.3; }
+  #vsebina .topic-experience .payment-month-grid .payment-month-state { font-size: .875rem; line-height: 1.4; }
+  #vsebina .topic-experience .payment-month-grid time { font-size: .9375rem; }
 }
 
 @media screen and (max-width:530px){
