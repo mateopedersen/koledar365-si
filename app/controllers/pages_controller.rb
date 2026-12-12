@@ -9,6 +9,13 @@ class PagesController < ApplicationController
     @year=2027 if request.path=='/prazniki/' && !CalendarEngine::YEARS.include?(@year)
     @month=params[:month].to_i.clamp(1,12)
   end
+  def worksheet
+    slug = params[:slug]
+    return head :not_found unless EditorialCatalog.articles.key?(slug)
+
+    send_data EditorialCatalog.worksheet_csv(slug), type: 'text/csv; charset=utf-8', filename: "#{slug}.csv"
+  end
+
   def show
     path=request.original_fullpath.split('?').first;path='/' if path.blank?
     raise ActiveRecord::RecordNotFound if path.match?(REMOVED_NAME_PATHS)

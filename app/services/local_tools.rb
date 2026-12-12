@@ -15,14 +15,14 @@ class LocalTools
     'fakulteta' => 'https://www.gov.si/teme/vpis-v-visoko-solstvo/'
   }.freeze
   PAGES = {
-    FLAGS_PATH => ['dnevi', 'Dnevi za izobešanje slovenske zastave 2027–2030', 'Kdaj se izobesi zastava Republike Slovenije? Preverite šest obveznih datumov za državne in občinske organe, osem drugih praznikov ter pomen dneva slovenske zastave.', 'flag', 'Prazniki in simboli'],
-    '/koledar-svetnikov/' => ['godovi', 'Koledar svetnikov in godovi po imenih', 'Poiščite izbrane slovenske godove po imenu ali mesecu, preverite svetnika in datum ter shranite osebni zapis za voščilo ali ga prenesite kot ICS.', 'gift', 'Slovensko izročilo'],
+    FLAGS_PATH => ['dnevi', 'Dnevi za izobešanje slovenske zastave 2027–2030', 'Kdaj izobesimo slovensko zastavo doma, kdaj pa je to obvezno na uradnih poslopjih? Za izbrano leto poiščite šest datumov ob petih praznikih, osem dodatnih prazničnih priložnosti in dan slovenske zastave.', 'flag', 'Prazniki in simboli'],
+    '/koledar-svetnikov/' => ['godovi', 'Koledar svetnikov in godovi po imenih', 'Kdaj goduje Janez in kako med več zadetki izbrati pravega svetnika? Iščite po imenu ali mesecu. Ko potrdite družinski datum, si pripravite osebni opomnik za god ali prenesite dogodek v datoteki ICS.', 'gift', 'Slovensko izročilo'],
     '/studijski-nacrtovalnik/' => ['studij', 'Študijski načrtovalnik: načrt učenja za izpit', 'Razporedite ure do izpita, kolokvija ali oddaje. Izberite dneve, preverite dnevno obremenitev in prenesite urnik učenja v koledar ICS.', 'school', 'Šola in študij'],
     '/vpisni-koledar/' => ['vpis', 'Vpisni koledar 2027/2028: srednje šole in študij', 'Preverite uradne informativne dneve, prijavne roke in rezultate za vpis v srednje in višje strokovne šole. Spremljajte tudi objave eVŠ.', 'school', 'Izobraževanje'],
-    '/davcni-koledar/' => ['davki', 'Davčni koledar 2027–2030: izbrani roki FURS', 'Preverite izbrane roke za dohodnino, najemnine, kapital in obračun dejavnosti. Uporabite koledar za lastne roke in opomnike.', 'note', 'Davčni roki'],
-    '/sezonski-opomniki/' => ['sezone', 'Sezonski opomniki za dom in vrt', 'Izberite pomladanska, poletna, jesenska ali zimska opravila, določite datum in prenesite osebne opomnike v koledar.', 'sprout', 'Načrtovanje po letnih časih'],
-    '/lunin-vzhod-in-zahod/' => ['luna', 'Lunin vzhod in zahod v Sloveniji', 'Izberite datum in slovensko mesto ter preverite, kdaj Luna vzide in zaide, kolikšen delež je osvetljen in kako se časi spreminjajo ta teden.', 'moon', 'Opazovanje neba'],
-    '/kalkulator-upokojitve/' => ['pokojnina', 'Kalkulator upokojitve: datum in okvirna pokojnina', 'Izračunajte okvirni datum izpolnitve pogojev za starostno pokojnino v Sloveniji in odmerni odstotek po pokojninski reformi ZPIZ-2O.', 'briefcase', 'Starostna pokojnina']
+    '/davcni-koledar/' => ['davki', 'Davčni koledar 2027–2030: izbrani roki FURS', 'Davčni koledar za leto 2027 loči rok za uveljavljanje olajšave od rokov za napoved dohodkov iz najema, kapitala in dejavnosti. K vsakemu opravilu dodajte še čas za pripravo prilog.', 'note', 'Davčni roki'],
+    '/sezonski-opomniki/' => ['sezone', 'Sezonski opomniki za dom in vrt', 'Kaj je treba opraviti pred prvo slano ali pred odhodom na dopust? Iz sezonskega seznama si sestavite svoje opomnike. Pred izvozom v koledar določite, kaj želite preveriti, kje in kateri dan.', 'sprout', 'Načrtovanje po letnih časih'],
+    '/lunin-vzhod-in-zahod/' => ['luna', 'Lunin vzhod in zahod v Sloveniji', 'Ura Luninega zahoda je včasih zapisana pred uro vzhoda. V sedemdnevnem pregledu za svoj kraj poiščite najprej večerni vzhod, nato pa prvi zahod po njem. Pogosto je v naslednji vrstici.', 'moon', 'Opazovanje neba'],
+    '/kalkulator-upokojitve/' => ['pokojnina', 'Kalkulator upokojitve: datum in okvirna pokojnina', 'Pri računanju datuma upokojitve se starostni pogoj lahko spremeni prav med vašim rojstnim dnevom in dopolnitvijo potrebne dobe. Primerjajte obe poti in preverite, kateri pogoj izpolnite pozneje.', 'briefcase', 'Starostna pokojnina']
   }.freeze
 
   def self.pages

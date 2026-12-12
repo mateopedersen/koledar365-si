@@ -12,6 +12,13 @@ class ObservancesTest < ActionDispatch::IntegrationTest
       title=css_select('title').sole.text
       assert_match(/\A[^|]+ \| Koledar365\z/,title,page.path)
       assert_includes title,'datumi 2027–2030',page.path
+      entry = TopicContent.opening(page.path.split('/').last)
+      assert entry, page.path
+      assert_select '.observance-lead', text: entry.fetch('lead')
+      assert_select '#observance-story-title', text: entry.fetch('question')
+      assert_select '#observance-story-title + p a[href^="/"]', minimum: 1
+      assert_select '.observance-hero + .observance-dates', count: 1
+      assert_select '.observance-body-grid .occasion-planner', count: 1
       assert_select 'section[data-occasion-planner]', count: 1
       assert_select 'select[data-occasion-select] option', minimum: 4
       assert_select 'a[data-occasion-ics][download]', count: 2
@@ -34,6 +41,10 @@ class ObservancesTest < ActionDispatch::IntegrationTest
     assert_select '#datum-2029 .observance-date-status',text:'Ni dela prost dan'
     assert_select '#datum-2029 .observance-coincidence',text:/binkoštna nedelja/
     assert_select '.observance-photo img[src*="svetovni-dan-cebel"]',count:1
+    assert_select '#datum-2029 .observance-coincidence a[href="/prazniki/binkosti/#datum-2029-05-20"]'
+    rows = JSON.parse(css_select('[data-occasion-dates]').sole.text)
+    assert_match(/binkoštna nedelja/, rows.find { |row| row.fetch('start') == '2029-05-20' }.fetch('detail'))
+    assert_no_match(/binkoštna nedelja/, rows.first.fetch('detail'))
   end
 
   test 'topic export includes both clock changes and rejects an unknown topic' do

@@ -76,9 +76,24 @@ function initSchoolPage(root) {
     const query=$('[data-university-search]').value.trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
     return data.universities.filter(uni=>(university==='all'||uni.id===university)&&(!query||(uni.name+' '+uni.short+' '+uni.city).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().includes(query))&&(!$('[data-verified-only]').checked||uni.status!=='unverified'));
   }
+  const printDates = new Set();
+  window.addEventListener('beforeprint', () => {
+    for (const panel of $$('.sp-calendar-dates:not([open])')) {
+      printDates.add(panel);
+      panel.open = true;
+    }
+  });
+  window.addEventListener('afterprint', () => {
+    for (const panel of printDates) panel.open = false;
+    printDates.clear();
+  });
   function renderUniversities() {
     const matches=matchingUniversities();
-    $$('[data-university]').forEach(card=>card.hidden=!matches.some(uni=>uni.id===card.dataset.university));
+    $$('[data-university]').forEach(card => {
+      card.hidden = !matches.some(uni => uni.id === card.dataset.university);
+      const detail = card.querySelector('.sp-calendar-dates');
+      if (detail && !card.hidden && matches.length === 1) detail.open = true;
+    });
     $('[data-university-count]').textContent='Prikazano: '+matches.length+' / '+data.universities.length;
     $('[data-university-empty]').hidden=matches.length>0;
     for(const uni of data.universities.filter(uni=>uni.calendars)) {

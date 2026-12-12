@@ -84,6 +84,20 @@ test('annual school view is exactly September–August and correct leap-date mat
   const html=yearHTML(payload('school'),[],false);assert.equal((html.match(/class="ed-mini-month"/g)||[]).length,12);assert.match(html,/september 2026/);assert.match(html,/avgust 2027/);
   assert.equal(monthCells(2028,2).filter(Boolean).length,29);assert.equal(monthCells(2027,2).filter(Boolean).length,28);
 });
+test('fortnightly lessons use the first date across school breaks, cropped periods and clock changes', () => {
+  const entry = lesson({repeat: 'fortnightly', date: '2027-03-04'});
+  const plan = {...defaultPlan(), from: '2027-03-01', to: '2027-04-02', lessons: [entry]};
+  assert.equal(validateLesson(entry).day, 4);
+  assert.throws(() => validateLesson({...entry, date: ''}), /veljaven datum/);
+  assert.deepEqual(lessonOccurrences(plan, schoolData).map(x => x.date), ['2027-03-04', '2027-03-18', '2027-04-01']);
+  const ics = buildTimetableICS({...plan, from: '2027-03-10'}, schoolData);
+  assert.match(ics, /DTSTART:20270318T070000Z/);
+  assert.match(ics, /DTSTART:20270401T060000Z/);
+  assert.doesNotMatch(ics, /DTSTART:20270304/);
+  const winter = {...plan, from: '2027-02-01', to: '2027-03-01', region: 'east', lessons: [{...entry, date:'2027-02-01'}]};
+  assert.deepEqual(lessonOccurrences(winter, schoolData).map(x => x.date), ['2027-02-01', '2027-03-01']);
+  assert.deepEqual(lessonOccurrences({...plan, from:'2027-03-18'}, schoolData).map(x => x.date), ['2027-03-18','2027-04-01']);
+});
 test('weekly lessons skip the correct regional school break and keep one-off dates exact', () => {
   const base={...defaultPlan(),from:'2027-02-15',to:'2027-02-26',lessons:[lesson({})]};
   assert.deepEqual(lessonOccurrences({...base,region:'west'},schoolData).map(l=>l.date),['2027-02-15']);

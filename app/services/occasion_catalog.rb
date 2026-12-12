@@ -24,6 +24,17 @@ class OccasionCatalog
   def self.observance(slug) = observances.find { |row| row.fetch('slug') == slug }
   def self.festival_path(slug) = "#{PATH}##{slug}"
   def self.festival_detail_path(slug) = "#{PATH}#{ERB::Util.url_encode(slug)}/"
+  def self.event_path(event, paths)
+    if event.category == 'festival'
+      guide = festival_detail_path(event.slug)
+      return paths.include?(guide) ? guide : festival_path(event.slug)
+    end
+    return '/premik-ure/' if event.slug == 'premik-ure' || event.category == 'civil_time'
+
+    %w[prazniki pomembni-dnevi letni-casi].map { |group| "/#{group}/#{event.slug}/" }
+      .find { |path| paths.include?(path) } || "/pomembni-dnevi/#{event.on.year}/"
+  end
+
   def self.ics_path(slug, start) = "#{PATH}#{slug}/#{start}.ics"
   def self.festival_places(festival) = festival.fetch('places') { [festival.fetch('place')] }
   def self.place_key(name) = ActiveSupport::Inflector.transliterate(name).parameterize

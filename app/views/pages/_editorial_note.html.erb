@@ -7,10 +7,39 @@
   <section class="editorial-note editorial-note--recommendations" aria-labelledby="editorial-note-heading">
     <div class="editorial-note__intro">
       <h2 id="editorial-note-heading"><%= note.fetch('title') %></h2>
-      <% note.fetch('paragraphs').each do |paragraph| %>
+      <% note.fetch('paragraphs').each_with_index do |paragraph, index| %>
+        <% if index == 1 && note['subheading'] %><h3><%= note.fetch('subheading') %></h3><% end %>
         <p><%= editorial_paragraph(paragraph) %></p>
       <% end %>
     </div>
+    <% if note['samples'] %>
+      <nav class="moon-pair" aria-label="Izberite datum za podrobnosti o Luni ob 12.00">
+        <% note.fetch('samples').each do |iso| %>
+          <% day = LunarCalendar.days.find { |item| item.fetch('date') == iso } %>
+          <a href="#dan-<%= iso %>">
+            <%= lunar_moon(iso, small: true) %>
+            <span><time datetime="<%= iso %>"><%= LunarCalendar.date_label(iso) %></time>
+              <strong><%= LunarCalendar.percent(day) %> ob 12.00</strong>
+              <span><%= day.fetch('phaseNameSl') %></span>
+            </span>
+          </a>
+        <% end %>
+      </nav>
+    <% end %>
+    <% if (shift = note['shift']) %>
+      <div class="work-example">
+        <p><strong>Dnevi dela v tem primeru</strong> · <%= shift.fetch(:schedule) %></p>
+        <ol aria-label="Razpored po datumih">
+          <% shift.fetch(:dates).each do |day, state| %>
+            <li>
+              <time datetime="<%= day %>"><%= CalendarEngine::SHORT_DAYS.fetch(day.cwday - 1) %> <%= PlanningNotebook.short(day) %></time>
+              <% if state.end_with?(' h') %><strong><%= state %></strong><% else %><span><%= state %></span><% end %>
+            </li>
+          <% end %>
+        </ol>
+        <%= link_to 'Spremenite ta primer v kalkulatorju', "/kalkulator-delovnih-dni/?#{shift.fetch(:params).to_query}", class: 'button' %>
+      </div>
+    <% end %>
     <% if recommendations.any? || sources.any? %>
       <ul class="editorial-note__links" role="list">
         <% (recommendations + sources).uniq(&:first).each do |url, label, description, icon| %>

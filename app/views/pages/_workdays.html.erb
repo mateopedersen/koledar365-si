@@ -12,7 +12,7 @@ end %>
 <% peak_days = [months.map { |month| month[:days] }.max.to_i, 1].max %>
 <section class="workdays-dashboard" id="workdays-overview" data-workdays-dashboard data-year="<%= @year %>">
   <header class="workdays-section-heading">
-    <div><span class="eyebrow">LETNI PREGLED</span><h2>Delovni dnevi in ure po mesecih v letu <%= @year %></h2><p>Izberite leto ter preverite mesečno in letno število delovnih dni po svojem urniku.</p></div>
+    <div><span class="eyebrow">LETNI PREGLED</span><h2>Delovni dnevi in ure po mesecih v letu <%= @year %></h2><p>Izberite leto in dneve, ko delate. Na mesečnih karticah se preračunajo ure in prazniki za vaš urnik.</p></div>
     <a class="workdays-method-link" href="<%= page_path == '/delovni-dnevi/' ? '#editorial-note-heading' : '/viri-in-metodologija/' %>">Kako štejemo dneve <span aria-hidden="true"><%= ui_icon('chevron-right') %></span></a>
   </header>
 
@@ -53,7 +53,7 @@ end %>
       </a>
     <% end %>
   </div>
-  <p class="workdays-footnote">Osnovni pregled upošteva delovni teden od ponedeljka do petka, 8 ur na dan in z zakonom določene dela proste dneve, ki padejo na izbrane delovne dni. Prazniki ob koncu tedna se ne odštevajo znova in se ne prenesejo samodejno. Izračun je informativen; ne določa pogodbenih pravic ali individualnega razporeda.</p>
+  <p class="workdays-footnote">Osnovni pregled upošteva delovni teden od ponedeljka do petka, 8 ur na dan in z zakonom določene dela proste dneve, ki padejo na izbrane delovne dni. Prazniki ob koncu tedna se ne odštevajo znova in se ne prenesejo samodejno. Pri obračunu upoštevajte pogodbo in svoj dejanski razpored.</p>
 </section>
 
 <%= render 'editorial_note' if page_path == '/delovni-dnevi/' %>
@@ -85,7 +85,11 @@ end %>
 <% if @page.month %>
   <% summary = CalendarEngine.working_days(first_date, last_date) %>
   <section class="panel prose" id="delovni-tedni">
-    <h2>Kako preverite mesečni fond pri osemurnem delovniku?</h2>
+    <% example = EditorialNote.work_case(@year, @page.month) %>
+    <h2>Delovne ure po tednih za <%= CalendarEngine::MONTHS.fetch(@page.month-1) %> <%= @year %></h2>
+    <% if example %>
+      <p><%= example.fetch('lead') %> <%= link_to example.fetch('title'), '#editorial-note-heading' %></p>
+    <% end %>
     <p>Število dni od ponedeljka do petka pred odštevanjem praznikov je <%= summary[:working_days] + summary[:excluded_holidays].length %>.
       <% if summary[:excluded_holidays].any? %>
         Pri seštevku smo že upoštevali dela proste dneve.

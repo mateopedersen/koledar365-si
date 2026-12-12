@@ -4,14 +4,21 @@ class PageMetadata
     if (example = PlanningNotebook.annual_case(page.path))
       return example.first
     end
+    if page.path.match?(%r{\A/(?:pomembni-dnevi|prazniki|letni-casi)/[a-z0-9-]+/\z})
+      entry = TopicContent.opening(page.path.split('/').last)
+      return entry.fetch('lead') if entry
+    end
     collection_description = CalendarCollectionEditorial.description(page)
     return collection_description if collection_description
 
+    if (lead = EditorialCatalog.notes.dig(page.path, 'lead'))
+      return lead
+    end
     return 'Tedenski koledar od ponedeljka do nedelje. Izberite datum ali teden ISO, preverite dela proste dni v Sloveniji, dodajte dnevne zapiske in prenesite PDF.' if page.path == '/tedenski-koledar/'
     return 'Izberite mesec od 2026 do 2030, preverite slovenske dela proste dni in dodajte zapiske. Prenesite mesečni koledar v PDF ali urejajte datume v Excelu.' if page.path == '/mesecni-koledar/'
-    return 'Izračunajte številko tedna ISO za izbrani datum. Preverite začetek tedna v ponedeljek, razliko med letom ISO in koledarskim letom ter primere ob novem letu.' if page.path=='/stevilka-tedna/'
-    return 'Kateri dan v letu je izbrani datum? Izračunajte zaporedno številko dneva, preverite vpliv 29. februarja in število dni do konca navadnega ali prestopnega leta.' if page.path=='/dan-v-letu/'
-    return 'Kako Koledar365 preverja vire, ločuje izračune od uradnih datumov in obravnava popravke. Pravila za avtomatizacijo, umetno inteligenco in jezikovni pregled.' if page.path=='/uredniska-politika/'
+    return 'V kateri teden ISO spada datum ob novem letu? Izračunajte številko in leto tedna ter preberite datum ponedeljka in nedelje, ki mu pripadata.' if page.path=='/stevilka-tedna/'
+    return 'Kateri dan v letu je 1. julij? Leta 2027 je to 182. dan, leta 2028 pa 183. Vnesite datum in dobili boste tudi število dni, ki ostanejo do silvestrovega.' if page.path=='/dan-v-letu/'
+    return 'Od kod je datum v koledarju in kdaj ga spremenimo? Pojasnjujemo, kako izbiramo primarne vire, označimo nepotrjene termine ter ločimo izračun od uradne objave. Opisani so tudi uporaba avtomatizacije, jezikovni pregled in popravki.' if page.path=='/uredniska-politika/'
     return 'Družinski planer za dogodke, opravila, člane družine in nakupovalni seznam. Načrte shranite v tem brskalniku, natisnite ali izvozite v koledar ICS.' if page.path=='/druzinski-planer/'
     if page.path.match?(%r{\A/delovni-dnevi/20\d{2}/})
       month = page.month

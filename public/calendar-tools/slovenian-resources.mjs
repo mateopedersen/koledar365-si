@@ -118,11 +118,17 @@ function applicationDates(values, days, lastDayLabel) {
   const due = values.get('due');
   const birth = values.get('birth');
   if (due) result.push(['Prvi možni dan pred porodom', dateFormat.format(shiftDate(due, -days))]);
-  if (birth) result.push([lastDayLabel, dateFormat.format(shiftDate(birth, days))]);
+  if (birth) {
+    const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Ljubljana' }).format(new Date());
+    const label = birth > today ? 'Primer za prihodnji datum rojstva (' + lastDayLabel + ')' : lastDayLabel;
+    result.push([label, dateFormat.format(shiftDate(birth, days))]);
+  }
   return result;
 }
 
-function showResults(container, rows) {
+// Preserve the label with the amount. A tax refund and an amount due are
+// different concepts, even though they occupy the same position in the list.
+function showResults(container, rows, reference) {
   if (typeof rows === 'string') {
     container.textContent = rows;
     return;
@@ -138,6 +144,12 @@ function showResults(container, rows) {
     const value = document.createElement('dd');
     term.textContent = label;
     value.textContent = result;
+    const previous = reference?.rows.find(([field]) => field === label);
+    if (previous && previous[1] !== result) {
+      const note = document.createElement('small');
+      note.textContent = 'Prej ' + previous[1];
+      value.append(note);
+    }
     tile.append(term, value);
     list.append(tile);
   }
@@ -171,14 +183,52 @@ if (calculator) {
   if (transfer) transfer.addEventListener('change', () => {
     form.elements.namedItem('days').disabled = transfer.value === '0';
   });
-  const birth = form.elements.namedItem('birth');
-  if (birth) {
-    const currentDate = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Ljubljana' }).format(new Date());
-    birth.max = currentDate;
-  }
   const title = calculator.querySelector('[data-sl-result-title]');
-  const calculateResult = () => showResults(results, calculate(new FormData(form), rules));
+  const scenario = calculator.querySelector('[data-sl-scenario]');
+  const compare = scenario.querySelector('[data-sl-compare]');
+  const baseline = scenario.querySelector('#sl-reference');
+  const inputs = baseline.querySelector('[data-sl-reference-inputs]');
+  const values = baseline.querySelector('[data-sl-reference-values]');
+  let current = null;
+  let reference = null;
+  function describeInputs() {
+    return [...form.querySelectorAll('input:not(:disabled),select:not(:disabled)')]
+      .filter(field => field.value)
+      .map(field => {
+        const label = field.labels[0].firstChild.textContent.trim();
+        const value = field.selectedOptions ? field.selectedOptions[0].textContent :
+          (field.type === 'date' ? dateFormat.format(shiftDate(field.value, 0)) : field.value);
+        return label + ': ' + value;
+      }).join(' · ');
+  }
+  function calculateResult() {
+    const rows = calculate(new FormData(form), rules);
+    current = Array.isArray(rows) && rows.length ? { rows, inputs: describeInputs() } : null;
+    showResults(results, rows, reference);
+    scenario.hidden = !current && !reference;
+  }
+  function setReference(snapshot) {
+    reference = snapshot;
+    inputs.textContent = reference?.inputs || '';
+    values.replaceChildren();
+    for (const [label, result] of reference?.rows || []) {
+      const term = document.createElement('dt');
+      term.textContent = label;
+      const value = document.createElement('dd');
+      value.textContent = result;
+      values.append(term, value);
+    }
+    baseline.hidden = !reference;
+    compare.setAttribute('aria-pressed', String(Boolean(reference)));
+    compare.textContent = reference ? 'Odstrani primerjavo' : 'Primerjaj dva izračuna';
+    scenario.hidden = !reference && !current;
+    if (current) showResults(results, current.rows, reference);
+  }
+  compare.addEventListener('click', () => setReference(reference ? null : current));
+  window.addEventListener('pagehide', () => setReference(null));
   form.addEventListener('input', () => {
+    current = null;
+    scenario.hidden = !reference;
     title.textContent = 'Informativni rezultat';
     results.textContent = 'Ko vnesete podatke, izberite Izračunaj.';
   });

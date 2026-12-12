@@ -1020,3 +1020,12 @@
     display: none;
   }
 }
+
+.z-sign-years {margin-block-start:1.1rem;border-top:1px solid var(--sign-line);padding-block-start:1rem;overflow-wrap:anywhere;}
+.z-sign-years h3 {margin:0 0 .65rem;line-height:1.35;}
+.z-sign-years dl {font-variant-numeric:tabular-nums;}
+.z-sign-years dl>div {display:grid;grid-template-columns:3rem repeat(2,minmax(0,1fr));gap:.35rem .6rem;padding:.68rem .4rem;border-bottom:1px solid var(--sign-line);align-items:baseline;}
+.z-sign-years dt {font-weight:750;}
+#vsebina .z-sign-years dd {font-size:.92rem;line-height:1.4;margin:0;}
+#vsebina .z-sign-years p:last-child {font-size:.9rem;}
+@media(max-width:52rem){.z-sign-years dl>div {grid-template-columns:3rem minmax(0,1fr);}.z-sign-years dt{grid-row:1/3;}}

@@ -1,11 +1,11 @@
 require 'test_helper'
 
 class PageMetadataTest < ActiveSupport::TestCase
-  test 'ordinal dates do not end the first sentences of topic descriptions' do
+  test 'topic descriptions include complete sentences and never break at ordinal dates' do
     {
-      '/prazniki/novo-leto/' => 'V Sloveniji sta 1. in 2. januar',
-      '/prazniki/praznik-dela/' => 'Praznik dela v Sloveniji obsega 1. in 2. maj.',
-      '/prazniki/advent/' => 'Prva adventna nedelja je zato med 27. novembrom in 3. decembrom.'
+      '/prazniki/novo-leto/' => 'Ponedeljek, 4. januarja, bo delovni dan.',
+      '/prazniki/praznik-dela/' => 'Prvi in drugi maj 2027 bosta v Sloveniji v soboto in nedeljo.',
+      '/prazniki/advent/' => 'še 5., 12. in 19. decembra.'
     }.each do |path, expected|
       page = Page.find_by!(path: path)
       description = PageMetadata.description(page, year: 2027)

@@ -99,3 +99,10 @@
   .work-month-schedule,.work-month-top nav,.work-month-actions,.work-month-destinations {display:none}
   .work-month-strip {background:none;padding:0}
 }
+
+.work-example {margin-block:1.2rem;min-width:0;grid-column:1/-1}
+.work-example ol {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(6.5rem,100%),1fr));list-style:none;gap:.5rem;margin:.75rem 0 1rem;padding:0}
+.work-example li {display:grid;gap:.4rem;padding:.7rem .3rem;text-align:center;background:#fff;border:1px solid #c6d8ea;border-radius:.45rem;font-size:.94rem;color:#304961}
+.work-example li strong {color:#075a47}
+.work-example li span {color:#705023}
+.work-example .button {height:auto;white-space:normal;max-width:100%;line-height:1.4}

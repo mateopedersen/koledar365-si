@@ -5,7 +5,17 @@ class PlanningNotebookTest < ActiveSupport::TestCase
     (2027..2030).each do |year|
       EditorialNote::MONTH_NAMES.each_with_index do |month, index|
         path = "/delovni-dnevi/#{year}/#{month}/"
-        paragraphs = EditorialNote.for(path).fetch('paragraphs')
+        note = EditorialNote.for(path)
+        paragraphs = note.fetch('paragraphs')
+        sample = note.fetch('shift')
+        params = sample.fetch(:params)
+        from, to = params.values_at(:from, :to).map { |s| Date.iso8601(s) }
+        assert_equal (from..to).to_a, sample[:dates].map(&:first)
+        assert_equal [year, index + 1], [from.year, from.month]
+        assert_equal [year, index + 1], [to.year, to.month]
+        assert_equal 1, params.fetch(:holidays)
+        dates = CalendarEngine.working_days(from, to, weekdays: params[:weekdays].split(',').map(&:to_i)).fetch(:dates)
+        assert_equal dates, sample[:dates].filter_map { |day, state| day if state.end_with?(' h') }
         first = Date.new(year, index + 1, 1)
         days = CalendarEngine.working_days(first, first.end_of_month).fetch(:working_days)
         assert_includes paragraphs.first, I18n.t('work_days', count: days), path
@@ -89,6 +99,26 @@ class PlanningNotebookTest < ActiveSupport::TestCase
         reference = SunEngine.calculate(date, city)
         assert_includes comparison, reference.fetch(:rise).strftime('%H.%M')
         assert_includes comparison, reference.fetch(:set).strftime('%H.%M')
+      end
+    end
+  end
+
+  test 'the two dates in each local light study agree with its own solar chart' do
+    cities = SunEngine::CITIES.keys
+    assert_equal cities.size, cities.map { |id| SunLocalEditorial.description(id) }.compact.uniq.size
+    studies = cities.index_with { |id| SunLocalEditorial.season(id) }
+    %i[title body].each { |key| assert_equal cities.size, studies.values.pluck(key).uniq.size }
+    studies.each do |id, study|
+      first, last = study.fetch(:dates)
+      assert_equal first[:day] + 28, last[:day]
+      study[:dates].each do |example|
+        day = example.fetch(:day)
+        engine = SunEngine.calculate(day, id)
+        assert_equal "/soncni-vzhod-in-zahod/#{id}/?date=#{day.iso8601}#izracun", example[:path]
+        assert_equal engine.fetch(:minutes), example[:minutes]
+        example[:clocks].each do |key, time|
+          assert_equal engine.fetch(key).strftime('%H.%M'), time
+        end
       end
     end
   end

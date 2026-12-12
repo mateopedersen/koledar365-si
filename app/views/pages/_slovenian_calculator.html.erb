@@ -21,7 +21,8 @@
         <label>Prenos starševskega dopusta<select name="transfer"><option value="0">Brez prenosa</option><option value="1">Z očeta na mater</option><option value="-1">Z matere na očeta</option></select></label>
         <label>Število prenesenih dni<input type="number" name="days" min="0" max="100" step="1" value="100" inputmode="numeric" required disabled></label>
       <% else %>
-        <label>Dejanski datum rojstva, če je otrok že rojen<input type="date" name="birth" min="1900-01-01" max="<%= @today.iso8601 %>"></label>
+        <label>Datum rojstva za izračun<input type="date" name="birth" min="1900-01-01" max="2100-12-31" aria-describedby="sl-birth-note"></label>
+        <p id="sl-birth-note">Za primerjavo lahko vpišete tudi prihodnji datum. Po porodu rok preverite z dejanskim datumom rojstva.</p>
       <% end %>
     <% when :unemployment %>
       <label>Povprečna mesečna bruto osnova (€)<input type="text" name="base" data-minimum="0.01" data-maximum="100000" pattern="[0-9]+([.,][0-9]{1,2})?" maxlength="11" value="2200" inputmode="decimal" required></label>
@@ -52,6 +53,15 @@
   <div class="sl-calculator-output">
     <h3 data-sl-result-title>Informativni rezultat</h3>
     <div class="sl-result" data-sl-result role="status" aria-live="polite"></div>
+    <div class="sl-scenario" data-sl-scenario hidden>
+      <button type="button" class="button" data-sl-compare aria-pressed="false" aria-controls="sl-reference">Primerjaj dva izračuna</button>
+      <div id="sl-reference" hidden>
+        <h4>Prvi izračun</h4>
+        <p data-sl-reference-inputs></p>
+        <dl data-sl-reference-values></dl>
+        <p>Spremenite podatke v obrazcu in izberite »Izračunaj«. Prvi izračun ostane za primerjavo le do odhoda s strani.</p>
+      </div>
+    </div>
   </div>
   </div>
   <noscript><p>Za izračun v brskalniku vključite JavaScript. Razlaga in uradni viri so na voljo spodaj.</p></noscript>

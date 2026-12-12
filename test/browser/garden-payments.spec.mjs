@@ -103,6 +103,32 @@ test('2027 pension limits and transfer publication status stay distinct from con
   await expect(page.locator('#kako-do-izplacila').getByRole('link', {name: 'Uradna vloga za varstveni dodatek'})).toBeVisible();
 });
 
+test('the 12 payment cards stay uniform even when only January has a published date', async ({page}) => {
+  for (const path of ['/izplacila-socialnih-transferjev/', '/izplacila-pokojnin/']) {
+    await page.goto(path);
+    await dismiss(page);
+    await page.evaluate(() => document.fonts.ready);
+    const cards = page.locator('[data-payment-2027-month]');
+    await expect(cards).toHaveCount(12);
+    for (const width of [320, 390, 768, 1024, 1440]) {
+      await page.setViewportSize({ width, height: 920 });
+      const bounds = await cards.evaluateAll(items => items.map(item => {
+        const { width, height } = item.getBoundingClientRect();
+        return { width, height, overflow: item.scrollWidth > item.clientWidth + 1 || item.scrollHeight > item.clientHeight + 1 };
+      }));
+      for (const axis of ['width', 'height']) {
+        const values = bounds.map(b => b[axis]);
+        expect(Math.max(...values) - Math.min(...values), path + ' ' + width + ' ' + axis).toBeLessThanOrEqual(1);
+      }
+      expect(bounds.some(b => b.overflow)).toBe(false);
+      const wrappedMonths = await cards.locator('h3').evaluateAll(items =>
+        items.filter(h => h.getBoundingClientRect().height > parseFloat(getComputedStyle(h).lineHeight) + 1)
+          .map(h => h.textContent));
+      expect(wrappedMonths, path + ' month labels at ' + width).toEqual([]);
+    }
+  }
+});
+
 test('annual net and income tax use year-specific thresholds and reconcile withheld tax once', async ({page}) => {
   await page.goto('/kalkulator-dohodnine/');
   await dismiss(page);
@@ -134,4 +160,60 @@ test('new source-led tools and methodology fit a 320px phone with one main headi
     await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href','https://koledar365.si'+route);
   }
   expect(errors).toEqual([]);
+});
+
+test('a comparison survives editing, clears explicitly and never confuses tax due with a refund', async ({page}) => {
+  await page.goto('/kalkulator-dohodnine/');
+  await dismiss(page);
+  const panel = page.locator('[data-sl-calculator="annual_tax"]');
+  const pin = panel.locator('[data-sl-compare]');
+  const ref = panel.locator('#sl-reference');
+  const results = panel.locator('[data-sl-result]');
+  await pin.click();
+  await expect(ref).toContainText('2027');
+  await expect(ref).toContainText('19291,55');
+  await panel.locator('[name="year"]').selectOption('2026');
+  await expect(results).not.toContainText('19291,55');
+  await panel.locator('form [type="submit"]').click();
+  await expect(results.locator('dd').first()).toContainText('Prej 19291,55');
+  await expect(results.locator('dd').nth(1)).not.toContainText('Prej');
+  await expect(ref).toContainText('Predvideno vračilo');
+  await expect(results).toContainText('Predvideno doplačilo');
+  await pin.click();
+  await expect(ref).toBeHidden();
+  await expect(results).not.toContainText('Prej');
+  await pin.click();
+  await page.reload();
+  await expect(ref).toBeHidden();
+});
+
+test('worked examples match the calculator, including one cent either side of the benefit threshold', async ({page}) => {
+  await page.clock.setFixedTime(new Date('2026-12-12T12:00Z'));
+  const examples = [
+    ['kalkulator-ddv', {amount: '244', direction: 'remove', rate: '22'}, ['200,00', '44,00']],
+    ['kalkulator-ddv', {amount: '54.75', direction: 'remove', rate: '9.5'}, ['50,00', '4,75']],
+    ['kalkulator-dohodnine', {year: '2026', gross: '30000', contributions: '7400', advance: '3500', relief: '0'}, ['17048,07', '3460,36', '39,64']],
+    ['kalkulator-place', {gross: '2000'}, ['1310,30', '188,34', '462,00']],
+    ['nadomestilo-za-brezposelnost', {base: '3000'}, ['1926,44', '1630,07']],
+    ['otroski-dodatek', {income: '711.13', order: '0', school: 'primary'}, ['39,32']],
+    ['otroski-dodatek', {income: '711.13', order: '1', school: 'primary'}, ['49,21']],
+    ['pomoc-ob-rojstvu-otroka', {due: '2027-06-15', birth: '2027-06-09'}, ['16. april 2027', '8. avgust 2027', 'Primer za prihodnji datum rojstva']],
+    ['starsevski-dodatek', {due: '2027-04-15', birth: '2027-03-31'}, ['16. marec 2027', '30. april 2027', 'Primer za prihodnji datum rojstva']],
+    ['starsevski-dopust', {due: '2027-04-15', transfer: '1', days: '60'}, ['18. marec 2027', '220 dni', '100 dni']],
+    ['znizano-placilo-vrtca', {income: '711.12', price: '640', exemption: 'none'}, ['224,00', '35 %']],
+    ['znizano-placilo-vrtca', {income: '711.13', price: '640', exemption: 'none'}, ['275,20', '43 %']],
+  ];
+  for (const [slug, fields, expected] of examples) {
+    await page.goto('/' + slug + '/');
+    await dismiss(page);
+    const form = page.locator('[data-sl-calculator] form');
+    for (const [name, value] of Object.entries(fields)) {
+      const control = form.locator('[name="' + name + '"]');
+      if (await control.evaluate(el => el.tagName === 'SELECT')) await control.selectOption(value);
+      else await control.fill(value);
+    }
+    await form.locator('[type="submit"]').click();
+    const results = page.locator('[data-sl-result]');
+    for (const value of expected) await expect(results, slug + ' ' + JSON.stringify(fields)).toContainText(value);
+  }
 });

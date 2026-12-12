@@ -10,10 +10,10 @@
   <div class="z-hero-copy">
     <% if guide.calculator? %>
       <h1>Izračun <em>ascendenta</em></h1>
-      <p>Spoznajte svoje sončno in vzhajajoče znamenje. Za izračun vnesite datum, uro in kraj rojstva.</p>
+      <p><%= @description %></p>
     <% else %>
       <h1>Dnevni horoskop <em>za danes</em></h1>
-      <p>Preberite današnji horoskop za vseh 12 znamenj zodiaka. Izberite svoje znamenje za dnevni pogled na ljubezen in odnose, delo ter počutje.</p>
+      <p><%= @description %></p>
     <% end %>
     <div class="z-hero-actions">
       <a class="z-hero-button z-hero-button--primary" href="<%= hub ? '#znamenja' : '#ascendent' %>">

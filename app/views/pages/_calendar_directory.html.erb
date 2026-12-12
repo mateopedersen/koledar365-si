@@ -1,7 +1,7 @@
 <% years=CalendarEngine::YEARS.to_a; months=CalendarEngine::MONTHS; archives=@children.where(year:2026).reorder(:month).to_a %>
 <article class="calendar-directory" data-calendar-directory>
   <header class="cd-heading">
-    <div><h1>Koledarji <%= years.first %>–<%= years.last %></h1><p>V letnem pregledu so vsi meseci na enem listu. Za šolske obveznosti, izmene ali dopust odprite mesečno stran, kjer imate več prostora za zapiske. Datumi, tedni ISO in slovenski prazniki so vidni že v spletnem koledarju, predloge pa lahko prenesete kot PDF, sliko ali Excel.</p></div>
+    <div><h1>Koledarji <%= years.first %>–<%= years.last %></h1><p>V zbirki za Slovenijo so štirje letni in 48 mesečnih koledarjev za leta od 2027 do 2030. Izberite leto za pregled praznikov ali odprite mesec za večja polja. Na strani obdobja so predloge za tisk in prenos.</p></div>
     <%= render 'hero_features', label: 'Obseg pregleda', items: [['calendar', years.size, 'Letni pregledi'], ['week', years.size * 12, 'Mesečni koledarji']] %>
   </header>
 

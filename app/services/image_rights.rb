@@ -71,7 +71,7 @@ class ImageRights
       lunar_photos = (LunarPhaseGuide.photos.values + LunarPhaseGuide.new_moon_photos.values)
         .map { |photo| photo.merge('author' => photo.fetch('credit')) }
       (HolidayPhotoCatalog.all + CityCatalog.all.map { |city| city['photo'] } + GardenCalendar.photos +
-        editorial_photos + lunar_photos).compact.each_with_object({}) do |photo, index|
+        editorial_photos + lunar_photos + [SlovenianSkyCalendar::COVER]).compact.each_with_object({}) do |photo, index|
         [photo['local_path'], photo['path'], photo['small_path']].compact.each { |path| index[path] = photo }
       end
     end

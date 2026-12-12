@@ -28,11 +28,19 @@ class HoroscopeGuide
   def current? = edition['local_date'] == today.iso8601
   def edition_date = edition['local_date'] && Date.iso8601(edition['local_date'])
   def reading(key = slug) = edition.fetch('signs')[key] || {}
-  def season
-    return unless profile
-    @season ||= JSON.parse(Rails.root.join('public/horoscope/seasons-v1.json').read).dig('years', today.year.to_s, slug)
-  rescue Errno::ENOENT, JSON::ParserError
-    nil
+  def seasons
+    @seasons ||= JSON.parse(Rails.root.join('public/horoscope/seasons-v1.json').read).fetch('years')
+  rescue Errno::ENOENT, JSON::ParserError, KeyError
+    {}
+  end
+  def season = profile && seasons.dig(today.year.to_s, slug)
+  def transitions
+    return [] unless profile
+    CalendarEngine::YEARS.filter_map do |year|
+      period = seasons.dig(year.to_s, slug)
+      next unless period
+      period.values_at('starts_at', 'ends_at').map { |stamp| Time.iso8601(stamp).in_time_zone('Europe/Ljubljana') }
+    end
   end
   def profile_data = PROFILES.map { |row| row.slice('slug', 'name', 'rising') }
 end

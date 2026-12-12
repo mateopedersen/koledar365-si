@@ -13,7 +13,7 @@
     <div class="sun-masthead__copy">
       <span class="sun-kicker"><span aria-hidden="true"></span> SONCE NAD SLOVENIJO</span>
       <h1 id="sun-title">Sončni vzhod in zahod</h1>
-      <p>Izberite mesto in datum ter raziščite pot Sonca od jutranjega svita do večernega mraka.</p>
+      <p><%= @description %></p>
       <%= render 'hero_features', label: 'Značilnosti izračuna', dark: true, items: [['pin', "#{city_names.size} slovenskih mest"], ['clock', 'Krajevni čas v Sloveniji'], ['sun', 'Simulacija poti Sonca']] %>
     </div>
     <a class="sun-masthead__scroll" href="#izracun"><span aria-hidden="true"><%= ui_icon('arrow-down') %></span> Izberite mesto in datum</a>
@@ -191,6 +191,25 @@
   </div>
 
   <% if @sun_city_id %>
+    <% season = SunLocalEditorial.season(@sun_city_id) %>
+    <section class="sun-study" aria-labelledby="sun-season-title" data-sun-season>
+      <div>
+        <p class="sun-study-date"><%= city_names.fetch(@sun_city_id).first %> · Štiri tedne razlike</p>
+        <h2 id="sun-season-title"><%= season[:title] %></h2>
+        <p><%= season[:body] %></p>
+      </div>
+      <div class="sun-pair">
+        <% season[:dates].each do |entry| %>
+          <a href="<%= entry[:path] %>">
+            <strong><time datetime="<%= entry[:day].iso8601 %>"><%= entry[:day].strftime('%-d. %-m. %Y') %></time> <span>Odpri izračun</span></strong>
+            <% { civil_dawn: 'Začetek svita', rise: 'Vzhod', solar_noon: 'Sončno poldne', set: 'Zahod', civil_dusk: 'Konec mraka' }.each do |key, label| %>
+              <span><%= label %> <b><%= entry[:clocks].fetch(key) %></b></span>
+            <% end %>
+            <span>Dolžina dneva <b><%= entry[:minutes] / 60 %> h <%= entry[:minutes] % 60 %> min</b></span>
+          </a>
+        <% end %>
+      </div>
+    </section>
     <% example = SunLocalEditorial.observation(@sun_city_id) %>
     <section class="sun-study" aria-labelledby="sun-study-title" data-sun-study>
       <div>

@@ -4,55 +4,55 @@ class EducationCalendar
       kind: 'school', title: 'Šolski koledar 2026/2027: pouk, počitnice in izpiti',
       heading: 'Šolski koledar 2026/2027', eyebrow: 'OSNOVNE IN SREDNJE ŠOLE',
       description: 'Šolski koledar 2026/2027 za osnovne in srednje šole v Sloveniji. Pouk, počitnice, NPZ in izpitni roki z izbiro razreda, tiskom in izvozom ICS.',
-      intro: 'Preverite zadnji dan pouka, zimske počitnice, NPZ in izpitne roke za svojo šolo. Izberite razred ali letnik ter pripravite koledar za tisk ali uvoz.'
+      intro: 'Kdaj se konča pouk v šolskem letu 2026/2027? Devetošolci prejmejo spričevala 15. junija, učenci od 1. do 8. razreda pa 24. junija. Za srednje šole izberite še letnik.'
     },
     '/matura/2027/' => {
       kind: 'matura', title: 'Matura 2027: datumi izpitov, prijav in rezultatov',
       heading: 'Matura 2027', eyebrow: 'OD PRIJAVE DO REZULTATOV',
       description: 'Koledar mature 2027 z uradnimi datumi RIC za splošno in poklicno maturo. Preverite prijave, izpite in rezultate po rokih ter prenesite izbrane datume.',
-      intro: 'Preverite datume prijav, pisnih in ustnih izpitov ter rezultatov mature 2027. Izberite splošno ali poklicno maturo, izpitni rok in svoje predmete.'
+      intro: 'Za spomladanski rok mature 2027 se je treba prijaviti do 30. marca. Kaj sledi, je odvisno od vrste mature. Primerjajte predmete, pisne izpite in julijska datuma objave rezultatov.'
     },
     '/matura/2027/splosna/' => {
       kind: 'matura', exam_type: 'general', title: 'Splošna matura 2027: koledar izpitov po predmetih',
       heading: 'Splošna matura 2027', eyebrow: 'URADNI ROKI RIC',
       description: 'Datumi splošne mature 2027: esej, pisni izpiti po predmetih, ustni roki, prijave in rezultati. Sestavite svoj pregled ter ga natisnite ali izvozite v ICS.',
-      intro: 'Od eseja do objave rezultatov. Izberite svoje predmete za spomladanski ali jesenski rok in dodajte pomembne datume v svoj koledar.'
+      intro: 'Slovenščina na spomladanskem roku splošne mature 2027 ima dva pisna termina. Esej pišete 4. maja, drugo polo 31. maja. Med njima so že prvi pisni izpiti iz drugih predmetov.'
     },
     '/matura/2027/poklicna/' => {
       kind: 'matura', exam_type: 'vocational', title: 'Poklicna matura 2027: datumi izpitov in rezultatov',
       heading: 'Poklicna matura 2027', eyebrow: 'URADNI ROKI RIC',
       description: 'Koledar poklicne mature 2027: pisni izpiti, drugi in četrti predmet, ustno obdobje, prijave ter rezultati. Izbor predmetov, tisk in prenos ICS.',
-      intro: 'Pregled datumov za vaš izobraževalni program. Izberite predmete in izpitni rok; osebni termin ustnih izpitov in četrtega predmeta preverite na šoli.'
+      intro: 'Pri poklicni maturi 2027 je pisni izpit iz drugega predmeta 7. junija. Za četrti predmet je v spomladanskem roku objavljeno obdobje, točen dan pa določi šola.'
     },
     '/npz/' => {
       kind: 'npz', title: 'NPZ 2027: datumi, predmeti in rezultati po razredih',
       heading: 'NPZ 2027', eyebrow: 'NACIONALNO PREVERJANJE ZNANJA',
       description: 'Koledar NPZ 2027 za 3., 6. in 9. razred. Preverite datume pisanja, rezultate, roke za vpogled in tretji predmet. Izbrane datume shranite kot PDF ali ICS.',
-      intro: 'Poiščite datume nacionalnega preverjanja znanja za 3., 6. in 9. razred v šolskem letu 2026/2027. Izberite razred za pregled preizkusov, rezultatov in rokov za vpogled.'
+      intro: 'Kateri razred piše NPZ 24. marca 2027? Šesti ima tuji jezik, deveti tretji predmet, tretji pa ta dan nima preizkusa. Tu so še skupni termini in roki za vpogled po razredih.'
     },
     '/npz/3-razred/' => {
       kind: 'npz', grade: '3', title: 'NPZ 2027 za 3. razred: datumi in rezultati',
       heading: 'NPZ 2027 · 3. razred', eyebrow: 'JEZIK IN MATEMATIKA',
       description: 'NPZ v 3. razredu 2027: jezik 22. marca, matematika 1. aprila in dosežki 6. maja. Uradni roki, vpogledi, tisk in prenos datumov v koledar.',
-      intro: 'Jezikovni preizkus in matematika, nato vpogled v dosežke. Vsi datumi za tretješolce so zbrani v enem pregledu.'
+      intro: 'Tretješolci pišejo NPZ iz učnega jezika 22. marca in iz matematike 1. aprila 2027. Za starše je pomemben tudi maj, ko si lahko z otrokom ogledajo ovrednotena preizkusa.'
     },
     '/npz/6-razred/' => {
       kind: 'npz', grade: '6', title: 'NPZ 2027 za 6. razred: predmeti, datumi in dosežki',
       heading: 'NPZ 2027 · 6. razred', eyebrow: 'JEZIK, TUJI JEZIK IN MATEMATIKA',
       description: 'NPZ za 6. razred 2027: jezik 22. marca, tuji jezik 24. marca, matematika 1. aprila in dosežki 3. maja. Tisk in izvoz uradnih datumov ICS.',
-      intro: 'Preizkusi iz jezika, tujega jezika in matematike ter ločeni roki za dosežke in poizvedbe. Izberite datume, ki jih želite shraniti.'
+      intro: 'Učenci 6. razreda pišejo NPZ 22. in 24. marca ter 1. aprila 2027. Prvima preizkusoma sledi daljši presledek do matematike. Rezultate pričakujte v ponedeljek, 3. maja.'
     },
     '/npz/9-razred/' => {
       kind: 'npz', grade: '9', title: 'NPZ 2027 za 9. razred: tretji predmet in datumi',
       heading: 'NPZ 2027 · 9. razred', eyebrow: 'PREGLED ZA DEVETOŠOLCE',
       description: 'Datumi NPZ za 9. razred 2027: jezik, matematika, tretji predmet, dosežki in vpogledi. Preverite koledar in ga shranite kot PDF ali ICS.',
-      intro: 'Jezik, matematika in tretji predmet po razporedu vaše šole. Preverite tudi zgodnejše termine objave dosežkov za devetošolce.'
+      intro: 'Deveti razred ima tretji predmet v sredo, 24. marca 2027. Katerega bo učenec pisal, je odvisno od šole. Prve dosežke vseh treh preizkusov bo izvedel 20. aprila.'
     },
     '/studijski-koledar/' => {
       kind: 'study', title: 'Študijski koledar 2026/2027: semestri in izpitna obdobja',
       heading: 'Študijski koledar 2026/2027', eyebrow: 'OD OKTOBRA DO SEPTEMBRA',
       description: 'Študijski koledar 2026/2027 za slovenske univerze in izbrane članice. Primerjajte semestre ter izpitna obdobja in prenesite svoj koledar ICS.',
-      intro: 'Izberite univerzo ali članico in razporedite študijsko leto. Semestri, izpitna obdobja in izrecno objavljeni prosti dnevi so prikazani ločeno.'
+      intro: 'Zimsko izpitno obdobje 2027 se v Ljubljani začne 18. januarja, v Mariboru teden pozneje. Izberite univerzo in preverite, kateri del semestra je namenjen predavanjem in kateri izpitom.'
     }
   }.freeze
   TIMETABLE = {

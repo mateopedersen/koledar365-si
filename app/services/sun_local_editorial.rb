@@ -30,6 +30,7 @@ class SunLocalEditorial
 
     {
       'title' => guide.fetch('title'),
+      'subheading' => "#{here.fetch(:name)} in #{peer.fetch(:name)} ob istem času",
       'paragraphs' => [
         guide.fetch('body'),
         "Izračun za #{day} (#{here_link}) pokaže civilni svit ob #{dawn}, sončni vzhod ob #{rise}, zahod ob #{sunset} in konec civilnega mraka ob #{dusk}. Na drugi lokaciji (#{peer_link}) Sonce vzide ob #{clock(peer.fetch(:rise))} in zaide ob #{clock(peer.fetch(:set))}.",
@@ -60,12 +61,19 @@ class SunLocalEditorial
   private_class_method :observations
 
   def self.description(city_id)
-    guide = guides[city_id]
-    return unless guide
+    guides.dig(city_id, 'lead')
+  end
 
-    city = SunEngine::CITIES.fetch(city_id).first
-    title = guide.fetch('title')
-    "#{city}: sončni vzhod, zahod in civilni mrak po datumu. #{title}#{'.' unless title.end_with?('?', '!')}"
+  def self.season(city_id)
+    guide = guides.fetch(city_id)
+    date = Date.iso8601(guide.fetch('date'))
+    dates = [date, date + 28].map do |day|
+      times = SunEngine.calculate(day, city_id)
+      { day:, path: "#{BASE_PATH}#{city_id}/?date=#{day.iso8601}#izracun",
+        clocks: times.slice(:civil_dawn, :rise, :solar_noon, :set, :civil_dusk).transform_values { |t| clock(t) },
+        minutes: times.fetch(:minutes) }
+    end
+    { title: guide.fetch('season_heading'), body: guide.fetch('season_text'), dates: }
   end
 
   def self.guides

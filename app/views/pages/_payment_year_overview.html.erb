@@ -6,7 +6,7 @@
       <% if guide.pension? %>
         <p>»Najpozneje« označuje zadnji delovni dan po 111. členu ZPIZ-2. ZPIZ lahko izbere zgodnejši dan. Objavljeni termini so posebej označeni.</p>
       <% else %>
-        <p>V januarju je prikazan potrjeni prenos iz decembrskega plana 2026. Preostale termine dodamo po objavi terminskega plana za 2027.</p>
+        <p>Pri denarni socialni pomoči iz druge decembrske obdelave je datum nakazila že v januarju. Drugih datumov ne preračunavamo iz lanskega razporeda.</p>
       <% end %>
     </div>
     <a class="button" href="<%= guide.pension? ? guide.source.fetch('url') : PaymentCalendar::SOCIAL_PLANS %>"><%= guide.pension? ? 'Preveri ZPIZ' : 'Preveri plan CSD' %></a>
@@ -16,16 +16,13 @@
       <li data-payment-2027-month="<%= row.fetch(:month).strftime('%Y-%m') %>">
         <h3><%= CalendarEngine::MONTHS.fetch(row.fetch(:month).month - 1).capitalize %></h3>
         <% if row.fetch(:confirmed).any? %>
+          <% first, *others = row.fetch(:confirmed) %>
           <small class="payment-month-state is-confirmed">Objavljeno</small>
-          <ul class="payment-month-events">
-            <% row.fetch(:confirmed).each do |event|; date = Date.iso8601(event.fetch('date')) %>
-              <li><time datetime="<%= date.iso8601 %>"><%= l(date, format: '%-d. %B') %></time>
-                <% unless guide.pension? %>
-                  <p><%= guide.label(event) %><%= ' · plan 2026' if event.fetch('plan_month').start_with?('2026') %></p>
-                <% end %>
-              </li>
-            <% end %>
-          </ul>
+          <% if others.empty? %>
+            <time datetime="<%= first.fetch('date') %>"><%= l(Date.iso8601(first.fetch('date')), format: '%-d. %B') %></time>
+          <% else %>
+            <%= link_to 'Vsi termini', "#nakazila-#{row.fetch(:month).month}" %>
+          <% end %>
         <% elsif row[:latest] %>
           <small class="payment-month-state">Najpozneje</small>
           <time datetime="<%= row[:latest].iso8601 %>"><%= l(row[:latest], format: '%-d. %B') %></time>
@@ -35,6 +32,18 @@
       </li>
     <% end %>
   </ul>
+  <% months.each do |row| %>
+    <% items = row.fetch(:confirmed) %>
+    <% next if items.empty? || (guide.pension? && items.one?) %>
+    <ul class="payment-month-events" id="nakazila-<%= row.fetch(:month).month %>">
+      <% items.each do |event| %>
+        <li>
+          <strong><%= l(Date.iso8601(event.fetch('date')), format: '%-d. %B %Y') %></strong>
+          <span><%= guide.label(event) %> (načrt za <%= l(Date.iso8601(event.fetch('plan_month') + '-01'), format: '%B %Y') %>)</span>
+        </li>
+      <% end %>
+    </ul>
+  <% end %>
   <% if guide.pension? %>
     <div class="payment-supplements">
       <section>

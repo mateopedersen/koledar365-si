@@ -2,7 +2,8 @@
   <header class="calendar-period-intro" aria-labelledby="calendar-collection-title">
     <div>
       <h1 id="calendar-collection-title"><%= @title %></h1>
-      <p><strong><%= @calendar_collection_designs.size %> brezplačnih predlog A3</strong> v obliki PDF ali slike</p>
+      <p><strong><%= @calendar_collection_designs.size %> brezplačnih predlog A3</strong> za tisk v PDF ali prenos slike WebP.</p>
+      <p class="calendar-brief"><a href="#calendar-facts"><%= copy.fetch('snippet') %></a></p>
     </div>
     <nav aria-label="Podatki in preglednica">
       <a href="#koledarski-pregled"><%= ui_icon('calendar') %> Datumi</a>

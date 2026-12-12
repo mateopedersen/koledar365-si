@@ -115,6 +115,10 @@ class EditorialNote
       [holidays, month ? work : '/kalkulator-delovnih-dni/', '/blog/delovne-ure-zmogljivost-ekipe/'], %w[holidays labour])
   end
 
+  def self.work_case(year, month)
+    workday_examples[format('%04d-%02d', year, month)]
+  end
+
   def self.workday_examples
     @workday_examples ||= JSON.parse(Rails.root.join('data/calendar-collection/workday_examples_sl.json').read).freeze
   end
@@ -129,12 +133,22 @@ class EditorialNote
     total = format('%g', hours * result.fetch(:working_days)).tr('.', ',')
     excluded = result.fetch(:excluded_holidays)
     outcome = "Od #{date_label(from)} do #{date_label(to)} štejemo tudi prvi in zadnji dan. Izračun za ta urnik je #{I18n.t('work_days', count: result.fetch(:working_days))} × #{daily} h na dan = #{total} h."
-    holiday_note = excluded.empty? ?
-      'V tem vzorcu na izbrane dneve ne pade noben zakonsko dela prost dan.' :
-      "Dela prosti datumi, izločeni iz izbranega urnika: #{excluded.map { |day| date_label(day) }.join(', ')}."
-    directions = "V [kalkulatorju delovnih dni](/kalkulator-delovnih-dni/) označite naslednje dneve: #{schedule}. #{holiday_note}"
-    note(example.fetch('title'), [intro, example.fetch('body'), outcome, directions],
-         [holidays, work], %w[holidays labour])
+    params = {
+      mode: 'range', from: from.iso8601, to: to.iso8601, weekdays: weekdays.join(','),
+      hours: format('%g', hours), start: 1, end: 1, holidays: 1
+    }
+    dates = (from..to).map do |day|
+      state = if excluded.include?(day)
+        'Praznik'
+      elsif result.fetch(:dates).include?(day)
+        "#{daily} h"
+      else
+        'Prosto'
+      end
+      [day, state]
+    end
+    note(example.fetch('title'), [intro, example.fetch('body'), outcome], [holidays, work], %w[holidays labour])
+      .merge('shift' => { dates:, schedule:, params: })
   end
 
   def self.lunar_summary(label, from, to, month)

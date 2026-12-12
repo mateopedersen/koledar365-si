@@ -64,9 +64,11 @@
 
   <div class="sl-resource-reading">
     <section class="sl-resource-panel sl-resource-copy">
-      <% resource.fetch(:sections).each do |heading, text| %>
+      <% resource.fetch(:sections).each do |heading, *paragraphs| %>
         <h2><%= heading %></h2>
-        <p><%= timetable ? editorial_paragraph(text) : text %></p>
+        <% paragraphs.each do |text| %>
+          <p><%= editorial_paragraph(text) %></p>
+        <% end %>
       <% end %>
     </section>
     <aside class="sl-resource-panel sl-resource-sources" aria-labelledby="sl-sources">

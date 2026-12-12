@@ -8,6 +8,7 @@ Rails.application.routes.draw do
   post '/kontakt/' => 'tools#contact'
   post '/ics/uvoz/' => 'tools#import_ics'
   post '/ics/izvoz/' => 'tools#export_ics'
+  get '/delovni-listi/:slug.csv' => 'pages#worksheet', constraints: { slug: /[a-z0-9-]+/ }
   get '/prazniki/:year.ics' => 'tools#holidays_ics'
   get '/festivali/:slug/:date.ics' => 'tools#festival_ics', constraints: { date: /\d{4}-\d{2}-\d{2}/ }
   post '/fotografija/' => 'photos#create'

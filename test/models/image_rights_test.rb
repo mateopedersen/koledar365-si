@@ -1,6 +1,17 @@
 require 'test_helper'
 
 class ImageRightsTest < ActiveSupport::TestCase
+  test 'the astronomy calendar credits NASA separately from the mission label' do
+    photo = SlovenianSkyCalendar::COVER
+    image = {'@type' => 'ImageObject', 'contentUrl' => 'https://koledar365.si' + photo.fetch('path'), 'creditText' => photo.fetch('credit')}
+    ImageRights.apply!(image, origin: 'https://koledar365.si')
+    assert_equal({'@type' => 'Organization', 'name' => 'NASA'}, image['creator'])
+    assert_equal photo.fetch('credit'), image['creditText']
+    assert_equal photo.fetch('source'), image['acquireLicensePage']
+    assert_equal photo.fetch('license_url'), image['license']
+    assert_includes image['copyrightNotice'], 'Artemis II'
+  end
+
   test 'photograph references use web addresses and render credit as text' do
     helpers = ApplicationController.helpers
     label = 'Foto <Studio> & partner'

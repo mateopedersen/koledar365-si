@@ -63,6 +63,13 @@ class LocalToolsTest < ActionDispatch::IntegrationTest
     assert_select '[data-tool-row][data-category="fakulteta"]', count: 0
     get '/davcni-koledar/'
     assert_response :success
+    CalendarEngine::YEARS.each do |year|
+      assert_select "[data-tool-row][data-category='dohodnina'][data-date='#{year}-02-15']", count: 1 do
+        assert_select 'a[href=?]', LocalToolDeadlines::DEPENDANTS
+        assert_select 'p', text: /elektronsko prek eDavkov/
+      end
+    end
+    assert_select '[data-tool-row][data-category="dohodnina"][data-date="2027-02-05"]', count: 0
     assert_select '[data-tool-row][data-category="najem"][data-date="2027-03-01"]', text: /premik na delovnik/
     get '/godovi/'
     assert_response :not_found
@@ -84,7 +91,7 @@ class LocalToolsTest < ActionDispatch::IntegrationTest
     get '/dnevi-za-zastavo/'
     assert_response :success
     assert_select 'a[data-tool-row]', count: 56
-    assert_select 'a[href="/pomembni-dnevi/dan-slovenske-zastave/"]', count: 1
+    assert_select 'a.flag-date-link[href="/pomembni-dnevi/dan-slovenske-zastave/"]', count: 1
 
     destinations = Hash.new { |hash, path| hash[path] = [] }
     { 'required' => required, 'optional' => optional }.each do |rule, observances|

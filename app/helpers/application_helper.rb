@@ -17,15 +17,15 @@ module ApplicationHelper
       (@section == 'calendar' && @page&.year && CalendarEngine::INTERACTIVE_YEARS.include?(@year))
   end
   def gallery_description
-    return 'Preverite datume luninih men in čas v Sloveniji. Med predlogami izberite koledar za tisk v obliki PDF ali sliko pri 600 ppi.' if legacy_lunar_gallery?
-    return 'Načrtujte družinski teden, delite pregled z domačimi v tem brskalniku in prenesite koledar PDF ali sliko, pripravljen pri 600 ppi.' if page_path == '/druzinski-planer/'
+    return @description if legacy_lunar_gallery?
+    return 'Kdo odpelje otroka na trening in kdo ga pride iskat? Družinski planer poveže dogodke z osebami, obroki in nakupi. Dogovor lahko natisnete za vse domače.' if page_path == '/druzinski-planer/'
     case page_path
     when '/dnevni-planer/'
-      return 'Sestavite dnevni urnik po urah, dodajte termine in opombe ter izberite PDF ali sliko za tisk.'
+      return 'Dnevni planer za tisk pokaže ure med prvim in zadnjim opravkom. Vpišite še čas za pot in opombe, nato izberite predlogo za PDF ali sliko.'
     when '/prazen-koledar/'
-      return 'Izberite prazno mesečno mrežo ali tedensko postavitev. Prilagodite polja za ročne zapiske in prenesite predlogo za tisk.'
+      return 'Prazen koledar za ročno izpolnjevanje lahko natisnete kot mesečno mrežo ali tedenski list. Izberite prostor za datume, daljše opombe ali več vnosov na isti dan.'
     when '/rojstnodnevni-koledar/'
-      return 'Zberite rojstne dneve na letnem listu, nastavite prikaz 29. februarja in izvozite datume v datoteki ICS.'
+      return 'Rojstnodnevni koledar za vse leto zbere datume na enem listu. Za 29. februar izberite način prikaza v navadnih letih, nato preverite še prenos v ICS.'
     end
     'V galeriji izberite eno od 15 predlog: PDF za tisk in ujemajočo se sliko pri 600 ppi, s podpisom Koledar365 na vsaki strani. Pri večstranskem koledarju so slike v datoteki ZIP. PDF tiskajte v merilu 100 %.'
   end
@@ -191,9 +191,7 @@ module ApplicationHelper
     site_origin+page_path
   end
   def event_path(event)
-    return OccasionCatalog.festival_path(event.slug) if event.category=='festival'
-    candidates=["/prazniki/#{event.slug}/","/pomembni-dnevi/#{event.slug}/","/letni-casi/#{event.slug}/"]
-    candidates.find { |s| @all_page_paths.include?(s) } || "/pomembni-dnevi/#{event.on.year}/"
+    OccasionCatalog.event_path(event, @all_page_paths)
   end
   def occasion_date_label(first, last = first)
     return I18n.l(first) if first == last

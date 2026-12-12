@@ -159,3 +159,12 @@
 @media print {
   .calendar-period-intro nav, .calendar-period-intro p { display: none; }
 }
+@media screen {
+  #vsebina .calendar-period-intro .calendar-brief { margin-block-start: .16rem; }
+  .calendar-period-intro .calendar-brief a { text-underline-offset: .2em; }
+  .calendar-gallery--period .calendar-design-card:target { outline: 3px solid #0756ad; outline-offset: 2px; }
+  .calendar-gallery--period .calendar-design-card { scroll-margin-block-start: 9rem; }
+  @media (max-width: 590px) {
+    .calendar-period-intro .calendar-brief { grid-column: 1 / -1; grid-row: 3; }
+  }
+}

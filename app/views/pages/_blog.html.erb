@@ -6,6 +6,7 @@
       <p class="editorial-kicker"><%= article.fetch('category') %></p>
       <h1><%= @title %></h1>
       <p class="editorial-lead"><%= article.fetch('lead') %></p>
+      <a class="article-jump" href="#delovni-list">Odprite primer s preglednico za prenos</a>
       <div class="editorial-byline">
         <%= link_to site_operator_name, EditorialCatalog::AUTHOR_PATH, rel: 'author' %>
         <span>Datum prispevka: <%= editorial_date(article) %></span>
@@ -17,9 +18,32 @@
     </figure>
     <div class="editorial-article__body">
       <% article.fetch('sections').each do |section| %>
-        <section>
-          <h2><%= section.fetch('heading') %></h2>
-          <% section.fetch('paragraphs').each do |paragraph| %><p><%= editorial_paragraph(paragraph) %></p><% end %>
+        <% worksheet = section['worksheet'] %>
+        <section<% if worksheet %> class="article-worksheet" id="delovni-list" aria-labelledby="worksheet-title"<% end %>>
+          <h2<% if worksheet %> id="worksheet-title"<% end %>><%= section.fetch('heading') %></h2>
+          <% section.fetch('paragraphs').each_with_index do |paragraph, index| %>
+            <p><%= editorial_paragraph(paragraph) %></p>
+            <% if worksheet && index.zero? %>
+              <% headings = worksheet.fetch('columns') %>
+              <h3 id="worksheet-example"><%= worksheet.fetch('title') %></h3>
+              <dl class="worksheet-rows" aria-labelledby="worksheet-example">
+                <% worksheet.fetch('rows').each do |label, *fields| %>
+                  <div>
+                    <dt><%= label %></dt>
+                    <% fields.each_with_index do |value, n| %>
+                      <dd><span><%= headings[n + 1] %></span><%= value %></dd>
+                    <% end %>
+                  </div>
+                <% end %>
+              </dl>
+            <% end %>
+          <% end %>
+          <% if worksheet %>
+            <p class="worksheet-file">
+              <a class="button" href="<%= EditorialCatalog.worksheet_path(slug) %>" download>Prenesite preglednico CSV</a>
+              <span>V stolpec »<%= worksheet.fetch('columns').last %>« vpišite svoje podatke.</span>
+            </p>
+          <% end %>
         </section>
       <% end %>
 <%= render 'planning_notebook' %>
@@ -52,6 +76,16 @@
     <h1><%= @title %></h1>
     <p class="editorial-lead"><%= @description %></p>
   </div>
+  <section class="article-index-start" aria-labelledby="guide-choice">
+    <h2 id="guide-choice">Katero težavo želite rešiti?</h2>
+    <p>V vsakem vodniku je izpolnjen primer s praznim stolpcem za vaš načrt. Preglednico odprite v programu za delo s tabelami. Če so vsi podatki v enem stolpcu, pri uvozu datoteke izberite podpičje kot ločilo in kodiranje UTF-8. V programu Calc so možnosti prikazane v <a href="https://help.libreoffice.org/latest/sl/text/scalc/guide/csv_files.html">navodilih za uvoz preglednic CSV</a>.</p>
+    <ul>
+      <li><a href="/blog/solski-koledar-nacrt-za-dve-regiji/#delovni-list">Otroka imata zimske počitnice v različnih tednih.</a> Poglejte, katera dva dneva sta skupna šolama v Mariboru in Ljubljani.</li>
+      <li><a href="/blog/delovne-ure-zmogljivost-ekipe/#delovni-list">Ekipa z različnimi urniki načrtuje projekt.</a> Od fonda ur odštejte odsotnosti in čas sestankov.</li>
+      <li><a href="/blog/osebni-koledar-ics-med-napravami/#delovni-list">Dogodek po uvozu traja dan predolgo.</a> Preverite prvi prosti datum v datoteki ICS.</li>
+      <li><a href="/blog/stenski-koledar-izbira-in-tisk/#delovni-list">Na stenskem koledarju zmanjka prostora za pisanje.</a> Primerjajte višino polj na dveh mesečnih listih.</li>
+    </ul>
+  </section>
   <% EditorialCatalog.articles.group_by { |_, article| article.fetch('category') }.each do |category, entries| %>
     <section class="editorial-index">
       <h2><%= category %></h2>

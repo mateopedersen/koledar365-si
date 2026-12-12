@@ -11,7 +11,7 @@
     <div class="astro-intro">
       <span class="eyebrow">LUNA · SLOVENSKI LOKALNI ČAS</span>
       <h1><%= schedule.title %></h1>
-      <p>Kdaj bo naslednja polna luna? Poglejte točen trenutek ščipa, odštevanje in vse polne lune v izbranem letu.</p>
+      <p>Kdaj bo ščip in kateri večer se splača počakati na polno luno? Ob datumu poiščite še krajevni vzhod. Če ščip nastopi kmalu po polnoči, se opazovanje lahko začne že večer prej.</p>
       <nav class="astro-sibling-nav" aria-label="Lunine mene"><a href="/polna-luna/" <%= 'aria-current=page' if kind == 'full_moon' %>>Polna luna</a><a href="/mlaj/" <%= 'aria-current=page' if kind == 'new_moon' %>>Mlaj</a><a href="/lunine-mene/">Vse mene</a></nav>
     </div>
     <%= render 'moon_phase_next', schedule: schedule, upcoming: upcoming %>

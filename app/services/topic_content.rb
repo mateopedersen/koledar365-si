@@ -26,6 +26,8 @@ class TopicContent
     @chapters.fetch(slug, [])
   end
 
+  def self.opening(slug) = chapters(slug).first&.[]('opening')
+
   def self.references(slug)
     @references ||= JSON.parse(Rails.root.join('data/topic_references_sl.json').read)
     @references.fetch(slug, [])

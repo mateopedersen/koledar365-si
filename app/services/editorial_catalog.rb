@@ -1,7 +1,9 @@
+require 'csv'
+
 class EditorialCatalog
   HUB = '/blog/'
   TITLE = 'Vodniki za koledar in načrtovanje'
-  DESCRIPTION = 'Praktični vodniki za letni, mesečni in tedenski koledar, razporejanje dela, šolske roke in načrtovanje prostega časa.'
+  DESCRIPTION = 'Vodniki s preglednicami za vaš načrt. Primerjajte dopust, razporedite delovne ure ali preverite datume pred tiskanjem.'
   AUTHOR_PATH = '/o-nas/#o-urednistvu'
 
   def self.read(name)
@@ -19,6 +21,24 @@ class EditorialCatalog
   end
 
   def self.image(slug) = "/images/blog/#{slug}.webp"
+
+  def self.worksheet_path(slug)
+    articles.fetch(slug)
+    "/delovni-listi/#{slug}.csv"
+  end
+
+  def self.worksheet_csv(slug)
+    sheet = articles.fetch(slug).fetch('sections').find { |section| section.key?('worksheet') }.fetch('worksheet')
+    headings = sheet.fetch('columns')
+    body = CSV.generate(col_sep: ';', row_sep: "\r\n", force_quotes: true) do |csv|
+      csv << headings
+      sheet.fetch('rows').each do |row|
+        raise ArgumentError, "Invalid worksheet width for #{slug}" unless row.size == headings.size - 1
+        csv << [*row, '']
+      end
+    end
+    "\uFEFF" + body
+  end
 
   def self.apply!
     rows = { HUB => { 'title' => TITLE, 'description' => DESCRIPTION } }

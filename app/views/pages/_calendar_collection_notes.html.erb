@@ -12,9 +12,9 @@
       <div><dt>Prazniki na delovnik</dt><dd><%= totals.fetch(:excluded_holidays).size %></dd></div>
       <div><dt>Delovni dnevi</dt><dd><%= workdays %></dd></div>
     </dl>
-    <p>Pri urniku od ponedeljka do petka in osmih urah na dan je to <%= link_to "#{workdays * 8} delovnih ur", work_path %>. Praznik, ki pade na soboto ali nedeljo, pri takem urniku ne zmanjša števila delovnikov.</p>
+    <p>Od ponedeljka do petka po osem ur na dan je to <%= link_to "#{workdays * 8} delovnih ur", work_path %>.<% if holidays.any? { |event| event.fetch(:on).on_weekend? } %> Praznik ob koncu tedna je v tem izračunu že zajet med prostimi sobotami in nedeljami.<% end %></p>
     <% if month %>
-      <p>Prvi dan je <strong><%= CalendarEngine::DAYS.fetch(first.cwday - 1) %></strong>, zadnji pa <strong><%= CalendarEngine::DAYS.fetch(last.cwday - 1) %></strong>. Mesec zajema <%= link_to 'tedne ISO', '/stevilka-tedna/' %> od <%= first.cweek %>. (<%= first.cwyear %>) do <%= last.cweek %>. (<%= last.cwyear %>).</p>
+      <p>Prvi dan je <strong><%= CalendarEngine::DAYS.fetch(first.cwday - 1) %></strong>, zadnji pa <strong><%= CalendarEngine::DAYS.fetch(last.cwday - 1) %></strong>. <%= link_to 'Tedni ISO', '/stevilka-tedna/' %> v tem mesecu segajo od <%= first.cweek %>. tedna<%= " leta #{first.cwyear}" if first.cwyear != year %> do <%= last.cweek %>. tedna<%= " leta #{last.cwyear}" if last.cwyear != year %>.</p>
     <% end %>
     <% if holidays.any? %>
       <% if month %><h3>Dela prosti dnevi v mesecu</h3><% else %><details class="calendar-collection-holidays"><summary>Vseh <%= holidays.size %> dela prostih prazničnih datumov</summary><% end %>
@@ -30,7 +30,7 @@
     <% if catalogue_year %>
       <p>Za večerne načrte preverite še <%= link_to "lunine mene #{month ? 'v tem mesecu' : "leta #{year}"}", month ? month_url(year, month, 'lunin-koledar') : "/lunin-koledar/#{year}/" %>.</p>
     <% end %>
-    <p class="calendar-collection-source"><%= editorial_paragraph('Priprava predlog in izračun: Koledar365. Pravni status datumov preverite v [uradnem pregledu praznikov GOV.SI](@holidays). Izračun je opisan v [virih in metodologiji](/viri-in-metodologija/), postopek popravkov pa v [uredniški politiki](/uredniska-politika/).') %></p>
+    <p class="calendar-collection-source"><%= editorial_paragraph('Predloge je pripravil Koledar365 na podlagi [slovenskega seznama praznikov](@holidays). Preberite, [kako štejemo delovne dni](/viri-in-metodologija/) in [kako nam sporočite napako](/uredniska-politika/).') %></p>
   </section>
 
   <% record, from, to, result = CalendarCollectionEditorial.example(copy) %>
@@ -46,7 +46,20 @@
       <div><dt>Koledarski dnevi</dt><dd><%= result.fetch(:calendar_days) %></dd></div>
       <div><dt>Delovni dnevi</dt><dd><%= result.fetch(:working_days) %></dd></div>
     </dl>
-    <p class="calendar-collection-source">Všteta sta oba mejna datuma. Delovniki so od ponedeljka do petka brez zakonsko dela prostih dni.</p>
+    <% if (to - from) < 14 %>
+      <% included = result.fetch(:dates); free = CalendarEngine.work_free_dates(from, to) %>
+      <ol class="calendar-example-days" aria-label="Delovni in prosti dnevi v tem primeru">
+        <% (from..to).each do |date| %>
+          <% working = included.include?(date) %>
+          <li class="<%= working ? 'on-duty' : 'off-duty' %>">
+            <span><%= CalendarEngine::SHORT_DAYS.fetch(date.cwday - 1) %></span>
+            <strong><%= date.day %>. <%= date.month %>.</strong>
+            <small><%= working ? 'delovnik' : (free.include?(date) ? 'praznik' : 'prosto') %></small>
+          </li>
+        <% end %>
+      </ol>
+    <% end %>
+    <p class="calendar-collection-source">Upoštevana sta prvi in zadnji dan. Delovni teden traja od ponedeljka do petka, dela proste praznike smo izločili.</p>
     <%= link_to 'Odpri ta primer v kalkulatorju delovnih dni', "/kalkulator-delovnih-dni/?#{ {from: from.iso8601, to: to.iso8601, holidays: 1}.to_query }" %>
   </section>
 

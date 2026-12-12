@@ -1,6 +1,6 @@
 class PaymentCalendar
   OVERVIEW_YEAR = 2027
-  REVIEWED_ON = '2026-11-22'.freeze
+  REVIEWED_ON = '2026-12-12'.freeze
   ZPIZ_RULE = 'https://pisrs.si/pregledPredpisa?sop=2012-01-3693'.freeze
   PENSION_APPLICATION = 'https://ezpiz.zpiz.si/cms/content2019/starostna-pokojnina'.freeze
   WINTER_SUPPLEMENT = 'https://www.zpiz.si/cms/content2019/zimski-dodat'.freeze

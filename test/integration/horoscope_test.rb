@@ -39,6 +39,13 @@ class HoroscopeTest < ActionDispatch::IntegrationTest
       assert_select '[data-reading-field=overview]' do |nodes| assert_operator nodes.first.text.length,:>,180 end
       assert_select ".z-hero-art img[src='/horoscope/art/#{slug}-v1.svg']",count:1
       assert_select '.z-season time[datetime]',count:2
+      assert_select '.z-sign-years dt', count: 4
+      assert_select '.z-sign-years h3', text: editorial.fetch('boundary_title')
+      assert_select '.z-sign-years time[datetime]', count: 8 do |times|
+        times.each_slice(2) do |first, last|
+          assert_operator Time.iso8601(first['datetime']), :<, Time.iso8601(last['datetime'])
+        end
+      end
       assert_select ".z-sign-nav a[aria-current=page][href='/horoskop/#{slug}/']",count:1
     end
   end

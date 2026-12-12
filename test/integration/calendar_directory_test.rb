@@ -43,7 +43,12 @@ class CalendarDirectoryTest < ActionDispatch::IntegrationTest
         assert_select '#calendar-designs a[data-calendar-download="pdf"][download]', count: 15
         assert_select '#calendar-designs a[data-calendar-download="webp"][download]', count: 15
         assert_select 'meta[name="description"][content*="15 brezplačnih predlog A3 za tiskanje"]', count: 1
-        collection_tips << document.at_css('.calendar-collection-advice').text
+        advice = document.at_css('.calendar-collection-advice')
+        collection_tips << advice.text
+        preview = advice.at_css('a[href*="#predloga-"]')
+        assert_equal period.path, URI(preview['href']).path
+        assert_equal preview.text, document.at_css("##{URI(preview['href']).fragment} h3").text
+        assert_select '.calendar-brief a[href="#calendar-facts"]', count: 1
       end
       example = document.at_css('.calendar-collection-example')
       refute_nil example, period.path
@@ -51,6 +56,11 @@ class CalendarDirectoryTest < ActionDispatch::IntegrationTest
       from, to = example.css('time').map { |node| node['datetime'] }
       first = Date.new(period.year, period.month || 1, 1)
       last = Date.new(period.year, period.month || 12, -1)
+      span = Date.iso8601(from)..Date.iso8601(to)
+      if span.count <= 14
+        assert_equal span.count, example.css('.calendar-example-days li').size
+        assert_equal CalendarEngine.working_days(span.first, span.last)[:working_days], example.css('.on-duty').size
+      end
       assert_operator Date.iso8601(from), :<=, last
       assert_operator Date.iso8601(to), :>=, first
       assert_equal [from, to], URI.decode_www_form(URI.parse(example.at_css('a[href*="holidays=1"]')['href']).query).to_h.values_at('from', 'to')

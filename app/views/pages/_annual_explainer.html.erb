@@ -1,0 +1,12 @@
+<% if PlanningNotebook.annual_case(page_path) %>
+  <% reading = EditorialCatalog.notes.fetch(page_path) %>
+  <section class="annual-explainer" aria-labelledby="annual-explainer-title">
+    <h2 id="annual-explainer-title"><%= reading.fetch('title') %></h2>
+    <% reading.fetch('paragraphs').each_with_index do |paragraph, index| %>
+      <div>
+        <% if index == 1 && reading['subheading'] %><h3><%= reading.fetch('subheading') %></h3><% end %>
+        <p><%= editorial_paragraph(paragraph) %></p>
+      </div>
+    <% end %>
+  </section>
+<% end %>

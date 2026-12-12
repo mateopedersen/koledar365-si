@@ -5,7 +5,7 @@
     <div class="festival-masthead__copy">
       <p class="festival-kicker"><%= slovenia_flag %> Po Sloveniji</p>
       <h1><%= @title %></h1>
-      <p>Načrtujete obisk pustne povorke, koncerta ali krajevnega praznika? Poiščite prireditev po kraju. Na vsaki strani so zgodba dogodka, opis programa, prizorišče in objavljeni termini.</p>
+      <p>Kaj se dogaja na Ptuju, v Ljubljani ali ob morju? Izberite kraj in leto. Odprite prireditev za seznam prizorišč, ozadje praznovanja in povezavo do programa. Pri obisku za en dan preverite še uro posameznega nastopa.</p>
       <a class="festival-primary" href="#festivalski-katalog">Poišči prireditev <%= ui_icon('arrow') %></a>
     </div>
     <%= link_to OccasionCatalog.festival_detail_path(featured.fetch('slug')), class: 'festival-masthead__photo' do %>

@@ -1,6 +1,35 @@
 require 'test_helper'
 
 class SlovenianOccasionsTest < ActionDispatch::IntegrationTest
+  test 'month guides answer the question for that month and the calendar opens specific subjects' do
+    CalendarEngine::MONTHS.each do |month|
+      path = "/pomembni-dnevi/#{month}/"
+      get path
+      assert_response :success
+      article = EditorialCatalog.notes.fetch(path)
+      assert_select '.page-heading p', text: article.fetch('lead')
+      assert_select '#editorial-note-heading', count: 1, text: article.fetch('title')
+      assert_select '.editorial-note__intro a', minimum: 2
+      assert_select '.period-links a', count: 12
+      assert_select '.related-topics .link-grid', count: 0
+      assert_select 'tbody a[href="/premik-ure/"]', count: 1 if %w[marec oktober].include?(month)
+    end
+  end
+
+  test 'annual features are present next to their tools and have distinct headings' do
+    headings = PlanningNotebook.annual_cases.keys.map do |period|
+      path = "/#{period}/"
+      get path
+      assert_response :success
+      heading = EditorialCatalog.notes.fetch(path).fetch('title')
+      assert_select '#annual-explainer-title', count: 1, text: heading
+      assert_select '.annual-explainer p', count: 2
+      assert_select '.annual-explainer a', minimum: 1
+      heading
+    end
+    assert_equal 18, headings.uniq.size
+  end
+
   test 'the four-year observance pages distinguish civil and liturgical dates from legal holidays' do
     get '/pomembni-dnevi/pepelnica/'
     assert_response :success
@@ -25,7 +54,7 @@ class SlovenianOccasionsTest < ActionDispatch::IntegrationTest
     get '/pomembni-dnevi/2027/', params: { category: 'local', q: 'Ptuj' }
     assert_response :success
     assert_select 'tbody a[href="/pomembni-dnevi/praznik-ptuja/"]', count: 1
-    assert_select 'tbody a[href="/festivali/#kurentovanje"]', count: 0
+    assert_select 'tbody a[href="/festivali/kurentovanje/"]', count: 0
 
     get '/prazniki/dan-drzavnosti/'
     assert_response :success
@@ -67,7 +96,7 @@ class SlovenianOccasionsTest < ActionDispatch::IntegrationTest
   test 'an edition finishing in January remains discoverable and importable across calendar years' do
     get '/pomembni-dnevi/2027/', params: { category: 'festival', month: 1, q: 'Koper' }
     assert_response :success
-    assert_select 'tbody a[href="/festivali/#fantazima-koper"]', count: 1
+    assert_select 'tbody a[href="/festivali/fantazima-koper/"]', count: 1
 
     get '/prazniki/2027.ics', params: { all: '1', category: 'festival', month: 1, q: 'Koper' }
     assert_response :success
@@ -84,7 +113,7 @@ class SlovenianOccasionsTest < ActionDispatch::IntegrationTest
     %w[week day list].each do |view|
       get '/', params: { date: '2027-01-02', view: view }
       assert_response :success
-      assert_select '.calendar-panel a[href="/festivali/#fantazima-koper"]', count: 0
+      assert_select '.calendar-panel a[href="/festivali/fantazima-koper/"]', count: 0
       assert_select '.calendar-panel a[href="/prazniki/novo-leto/"]', minimum: 1
     end
   end
@@ -92,7 +121,7 @@ class SlovenianOccasionsTest < ActionDispatch::IntegrationTest
   test 'a festival is discoverable by location and downloads the entire verified date range' do
     get '/pomembni-dnevi/2027/', params: { category: 'festival', q: 'Ptuj' }
     assert_response :success
-    assert_select 'tbody a[href="/festivali/#kurentovanje"]', count: 1
+    assert_select 'tbody a[href="/festivali/kurentovanje/"]', count: 1
     assert_select 'tbody a[href="/prazniki/pust/"]', count: 0
 
     get '/festivali/kurentovanje/2027-02-03.ics'

@@ -4,7 +4,8 @@ class SlovenianSkyCalendar
   COVER = {
     'path' => '/lunar/photos/artemis-curve.jpg', 'width' => 1920, 'height' => 1280,
     'alt' => 'Kratersko obrobje Lune na posnetku misije Artemis II',
-    'credit' => 'NASA · Artemis II',
+    'credit' => 'NASA · Artemis II', 'author' => 'NASA',
+    'copyright_notice' => 'Posnetek misije Artemis II. Vir je NASA. Za uporabo veljajo smernice NASA za slike in medije.',
     'source' => 'https://images.nasa.gov/details/art002e020904',
     'license_url' => 'https://www.nasa.gov/nasa-brand-center/images-and-media/'
   }.freeze

@@ -5,9 +5,11 @@ class LocalToolDeadlines
   TAX_LAW = 'https://pisrs.si/pregledPredpisa?id=ZAKO4703'.freeze
   E_DAVKI = 'https://edavki.durs.si/'.freeze
 
+  DEPENDANTS = 'https://www.gov.si/novice/2026-12-08-po-novem-vloge-za-olajsavo-za-vzdrzevane-druzinske-clane-le-elektronsko-nic-vec-na-papirju/'.freeze
+
   def self.tax
     rules = [
-      [2, 5, 'dohodnina', 'Vzdrževani družinski člani', 'Redni rok za vlogo za posebno olajšavo pri letni odmeri dohodnine. Morebitni ločeni rok za eDavke preverite pri FURS.', 'https://edavki.durs.si/OpenPortal/Dokumenti/doh_dejstr.i.sl.pdf'],
+      [2, 15, 'dohodnina', 'Vzdrževani družinski člani', 'Vlogo za posebno olajšavo pri informativnem izračunu dohodnine za preteklo leto oddajte elektronsko prek eDavkov.', DEPENDANTS],
       [2, 28, 'najem', 'Napoved dohodka iz najema', 'Za fizične osebe, ki premoženje oddajajo drugi fizični osebi ali tuji pravni osebi, kadar napoved oddajo same.', RENT],
       [2, 28, 'kapital', 'Napoved dohodkov iz kapitala', 'Izbrane napovedi za preteklo leto: obresti, dividende in odsvojitve vrednostnih papirjev. Obveznost je odvisna od vrste dohodka in vašega statusa.', CAPITAL],
       [3, 31, 'dejavnost', 'Letni davčni obračun dejavnosti', 'Za fizične osebe, ki opravljajo dejavnost, za preteklo koledarsko leto. Preverite izjeme za prenehanje dejavnosti.', BUSINESS]

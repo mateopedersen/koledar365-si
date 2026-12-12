@@ -1,15 +1,15 @@
 <section class="editorial-index editorial-home" aria-labelledby="home-guides">
   <div class="section-heading">
     <div><h2 id="home-guides">Od datuma do načrta</h2>
-      <p>Primeri iz slovenskega koledarja, ki jih lahko takoj preizkusite z ustreznim orodjem.</p>
+      <p>Za sestanek poiščite prost termin, za izlet primerjajte svetle ure, za družinski načrt pa preverite, ali se šolske počitnice prekrivajo. Izberite enega od štirih primerov in preizkusite postopek v svojem koledarju.</p>
     </div>
-    <a href="/blog/">Vseh 20 vodnikov <span aria-hidden="true"><%= ui_icon('arrow') %></span></a>
+    <a href="/blog/">Vseh <%= EditorialCatalog.articles.size %> vodnikov <span aria-hidden="true"><%= ui_icon('arrow') %></span></a>
   </div>
   <% examples = {
-    'letni-koledar-nacrt-za-12-mesecev' => ['Pripravljam letni načrt', 'Vnesite glavne roke in razporedite pripravo po mesecih.'],
+    'velika-noc-premik-ure-2027' => ['Velikonočna nedelja 2027', 'Kako načrtovati odhod, ko ponoči prestavimo uro in je časa za spanje manj?'],
     'solski-koledar-nacrt-za-dve-regiji' => ['Usklajujem urnika dveh šol', 'Preverite počitnice po občinah in označite dneve, ko potrebujete varstvo.'],
     'nacrt-izleta-po-svetlobi' => ['Načrtujem izlet po svetlobi', 'Od ure sončnega zahoda odštejte čas hoje in varnostno rezervo.'],
-    'stenski-koledar-izbira-in-tisk' => ['Tiskam stenski koledar', 'Na poskusnem listu preverite merilo, robove in prostor za zapiske.']
+    'kurentovanje-ptuj-povorka-2027' => ['Z otroki na Ptuj', 'Kateri dan izbrati za otroški program, korzo ali veliko pustno povorko?']
   } %>
   <div class="editorial-index__cards">
     <% examples.each do |slug, (heading, detail)|; article = EditorialCatalog.articles.fetch(slug) %>

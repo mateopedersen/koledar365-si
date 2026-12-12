@@ -79,6 +79,22 @@
           <p>To sta izračunana trenutka v slovenskem času. Če ste rojeni na mejni dan, v kalkulator vnesite tudi uro in kraj rojstva.</p>
         </div>
       <% end %>
+      <% unless guide.transitions.empty? %>
+        <div class="z-sign-years">
+          <h3><%= editorial.fetch('boundary_title') %></h3>
+          <p><%= editorial_paragraph(editorial.fetch('boundary_text')) %></p>
+          <dl>
+            <% guide.transitions.each do |start, finish| %>
+              <div>
+                <dt><%= start.year %></dt>
+                <dd>Od <time datetime="<%= start.iso8601 %>"><%= start.strftime('%-d. %-m. %Y ob %H.%M') %></time></dd>
+                <dd>Do <time datetime="<%= finish.iso8601 %>"><%= finish.strftime('%-d. %-m. %Y ob %H.%M') %></time></dd>
+              </div>
+            <% end %>
+          </dl>
+          <p>Prikazana je minuta prehoda po slovenskem času. Letnica na začetku vrstice označuje vstop Sonca v znamenje po tropskem zodiaku.</p>
+        </div>
+      <% end %>
     </section>
   </div>
 

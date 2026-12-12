@@ -7,7 +7,13 @@
     <div class="festival-masthead__copy">
       <p class="festival-kicker"><%= ui_icon('pin') %> <%= festival.fetch('place') %> · <%= OccasionCatalog::KINDS.fetch(festival.fetch('kind')) %></p>
       <h1><%= @title %></h1>
-      <p><%= OccasionCatalog.festival_description(festival) %></p>
+      <% upcoming = editions.map { |entry| OccasionCatalog.date_range(entry) }.select { |range| range.end >= @today }.min_by(&:begin) %>
+      <% if upcoming %>
+        <p><strong><%= occasion_date_label(upcoming.begin, upcoming.end) %></strong><%= ' · začetek festivala' if slug == 'ljubljana-festival' %></p>
+      <% elsif festival['planning_year'] %>
+        <p><strong><%= festival['planning_note'] || "Termin za leto #{festival['planning_year']} še ni objavljen." %></strong></p>
+      <% end %>
+      <p><%= guide.fetch('lead') %></p>
       <div class="festival-masthead__actions">
         <%= link_to 'Termini in obisk', '#termini', class: 'festival-primary' %>
         <%= link_to 'Zgodba in program', '#zgodba', class: 'observance-plan-jump' %>
@@ -24,8 +30,8 @@
     <section class="festival-detail__panel" aria-labelledby="festival-dates-title">
       <h2 id="festival-dates-title">Kdaj poteka?</h2>
       <% if festival['period'] %><p class="festival-period"><strong>Običajni čas:</strong> <%= festival.fetch('period') %></p><% end %>
-      <% if editions.none? { |edition| OccasionCatalog.date_range(edition).end >= @today } %>
-        <p class="festival-pending"><%= edition_year ? 'Prizorišče je potrjeno. Datum še ni objavljen.' : 'Za načrtovanje preverite objave organizatorja. Spodaj so zbrani datumi preteklih izvedb.' %></p>
+      <% unless upcoming %>
+        <p class="festival-pending"><%= edition_year ? 'Prizorišče je potrjeno. Datum še ni objavljen.' : 'Spodaj je arhiv preteklih izvedb. Naslednji termin preverite pri organizatorju.' %></p>
       <% end %>
       <% editions.sort_by { |edition| edition.fetch('start') }.reverse_each do |edition| %>
         <% dates = OccasionCatalog.date_range(edition) %>
@@ -55,6 +61,7 @@
       <p class="festival-place"><%= ui_icon('pin') %><%= festival.fetch('venue') %></p>
       <p><%= festival.fetch('visit') %></p>
       <% if festival['highlight'] %><h3>Kaj si ogledati</h3><p><%= festival.fetch('highlight') %></p><% end %>
+      <h3>Program in druge prireditve v okolici</h3>
       <%= source_link(festival.fetch('source_url'), festival.fetch('source_title')) %>
       <div class="festival-place-links">
         <% OccasionCatalog.festival_places(festival).each do |place| %>
@@ -65,18 +72,18 @@
   </div>
   <section class="festival-detail__panel festival-guide" id="zgodba" aria-labelledby="festival-story-title">
     <div class="festival-guide__story">
-      <h2 id="festival-story-title">Zgodovina in namen</h2>
+      <h2 id="festival-story-title"><%= guide.fetch('story_title') %></h2>
       <% guide.fetch('history').each do |paragraph| %><p><%= editorial_paragraph(paragraph) %></p><% end %>
       <% source = guide.fetch('source') %>
       <p class="festival-guide__source"><strong>Vir:</strong> <%= source_link(source.fetch(1), source.fetch(0)) %></p>
     </div>
     <div class="festival-guide__experience">
-      <h2>Kaj se dogaja in kako načrtovati obisk</h2>
+      <h2><%= guide.fetch('programme_title') %></h2>
       <% guide.fetch('experience').each do |paragraph| %><p><%= editorial_paragraph(paragraph) %></p><% end %>
     </div>
   </section>
 
-<%= render 'planning_notebook' %>
+  <%= render 'planning_notebook' %>
   <%= render 'occasion_planner', entries: OccasionPlanner.festival(festival, today: @today), pending: true %>
 
   <section class="festival-footer">

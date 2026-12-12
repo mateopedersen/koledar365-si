@@ -195,3 +195,73 @@ main.editorial-reading {
   #vsebina .editorial-home .editorial-index__cards h3 { font-size: 1rem; }
   #vsebina .editorial-home .editorial-index__cards p { margin-top: 4px; font-size: .9rem; line-height: 1.5; }
 }
+
+.lunar-experience .editorial-note {display:grid;gap:1rem;align-items:center}
+.lunar-experience .editorial-note__links {grid-column:1/-1;margin:0}
+.moon-pair {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13.5rem),1fr));gap:.7rem}
+#vsebina .moon-pair a {display:flex;align-items:center;gap:.8rem;padding:1rem;background:#132942;color:#f6fbff;border:1px solid #284d70;border-radius:12px;text-decoration:none}
+#vsebina .moon-pair a:is(:hover,:focus-visible) {background:#22496d;color:white}
+.moon-pair a:is(:hover,:focus-visible) time {text-decoration:underline}
+#vsebina .moon-pair svg {width:clamp(52px,5vw,84px);height:auto;aspect-ratio:1;flex:none}
+.moon-pair a>span {display:grid;gap:3px;font-size:.9rem;line-height:1.42;overflow-wrap:anywhere}
+#vsebina .moon-pair strong {color:#fff;font-size:1.05rem}
+#vsebina .moon-pair time {color:#d0e7ff}
+@media(min-width:68rem) {
+  .lunar-experience .editorial-note:has(.moon-pair) {grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:1.3rem}
+}
+@media print { .lunar-experience .editorial-note {display:none!important} }
+
+.annual-explainer {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:start;
+  gap:.65rem clamp(1.2rem,3vw,2.8rem);
+  margin-block:1.2rem;
+  padding:clamp(1rem,2.4vw,1.7rem);
+  border:1px solid #d6e1eb;
+  border-radius:.9rem;
+  background:white;
+  color:#304967;
+  line-height:1.65;
+  overflow-wrap:anywhere;
+}
+.annual-explainer > h2 {grid-column:1/-1;font-size:clamp(1.2rem,2vw,1.55rem);color:#132f52;line-height:1.32;margin:0;}
+.annual-explainer p {margin:0;font-size:1rem;}
+.annual-explainer h3, .editorial-note__intro h3, .article-worksheet h3 {
+  color: #1a426e;
+  font-size: clamp(1.05rem, 2vw, 1.22rem);
+  line-height: 1.35;
+  margin: .9rem 0 .4rem;
+  overflow-wrap: anywhere;
+}
+.annual-explainer h3 {margin-top:0;}
+.annual-explainer a {color:#075297;text-decoration:underline;text-underline-offset:.16em;}
+.annual-explainer a:hover {color:#143755;}
+@media (max-width:52rem) { .annual-explainer {grid-template-columns:minmax(0,1fr);} }
+@media print { .annual-explainer {display:none;} }
+
+.article-jump { display:inline-block; margin-block:0 .9rem; color:#054d90; text-decoration:underline; text-underline-offset:.2em; }
+.article-worksheet, .article-index-start {
+  background:#f5f9ff; border:1px solid #c8daed;
+  border-radius:1rem; padding:clamp(.9rem,2.8vw,1.55rem);
+  min-width:0; scroll-margin-block-start:8rem;
+  overflow-wrap:anywhere;
+}
+.article-index-start h2 {margin:0 0 .4rem;font-size:1.45rem;}
+.article-index-start p {max-width:85ch;line-height:1.6;}
+.article-index-start ul {display:grid;gap:.8rem 2rem;grid-template-columns:repeat(auto-fit,minmax(min(23rem,100%),1fr));line-height:1.55;margin-bottom:0;padding-left:1.2rem;}
+.article-index-start a {font-weight:700;color:#0c4d81;text-decoration:underline;text-underline-offset:.16em;}
+.worksheet-rows {margin-block:1rem;line-height:1.42;}
+.worksheet-rows > div {display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:.8rem;padding:.9rem 0;border-top:1px solid #c8daed;}
+.worksheet-rows > div:last-child {border-bottom:1px solid #c8daed;}
+.worksheet-rows dt {font-weight:700;color:#103b61;}
+.worksheet-rows dd {margin:0;}
+.worksheet-rows dd span {display:block;font-weight:700;font-size:.875rem;color:#385775;}
+.worksheet-file {display:flex;flex-wrap:wrap;align-items:center;gap:.55rem 1rem;padding-top:.4rem;}
+.worksheet-file .button {height:auto;max-width:100%;white-space:normal;line-height:1.4;text-align:center;}
+.worksheet-file span {flex:1 1 16rem;font-size:.92rem;line-height:1.48;}
+@media(max-width:41rem){
+  .worksheet-rows > div {grid-auto-flow:row;gap:.35rem;}
+  .worksheet-rows dd {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.33fr);column-gap:.7rem;}
+}
+@media print { .worksheet-file, .article-jump {display:none;} .worksheet-rows > div {break-inside:avoid;} }

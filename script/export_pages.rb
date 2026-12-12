@@ -24,6 +24,11 @@ unless partial
 end
 SvgAssetReferences.materialize_fingerprinted_assets!(Rails.root.join('public'),out)
 FileUtils.mkdir_p(out.join('free/views/home'))
+FileUtils.mkdir_p(out.join('delovni-listi'))
+EditorialCatalog.articles.each_key do |slug|
+  csv_path = EditorialCatalog.worksheet_path(slug).delete_prefix('/')
+  out.join(csv_path).binwrite(EditorialCatalog.worksheet_csv(slug))
+end
 FileUtils.cp_r(Rails.root.join('cloudflare/free/.'),out.join('free'))
 FileUtils.rm_f(out.join('free/README.md'))
 # Keep only the current browser adapter; old fingerprints can retain retired page logic.
@@ -139,6 +144,18 @@ elsif path=='/solski-urnik/'
  if path.start_with?('/koledar/','/tedenski-koledar/')
   doc.css('.calendar-toolbar .tabs a').each { |node|node['href']='/'+node['href'] if node['href'].start_with?('?') }
  end
+ # Keep the already public operator and empty-recipient share actions as real
+ # mailto links. CDN-generated email redirects all point at one non-page URL.
+ doc.css('a[href^="mailto:"]').each do |anchor|
+  recipient = anchor['href'].delete_prefix('mailto:').split('?', 2).first
+  next unless recipient.blank? || recipient == 'koledar365@gmail.com'
+  anchor.add_previous_sibling(Nokogiri::XML::Comment.new(doc, 'email_off'))
+  anchor.add_next_sibling(Nokogiri::XML::Comment.new(doc, '/email_off'))
+ end
+ doc.xpath('//text()[contains(., "koledar365@gmail.com") and not(ancestor::a or ancestor::script or ancestor::style)]').each do |text|
+  text.add_previous_sibling(Nokogiri::XML::Comment.new(doc, 'email_off'))
+  text.add_next_sibling(Nokogiri::XML::Comment.new(doc, '/email_off'))
+ end
  # Version every referenced local SVG and add old-WebKit symbol fallbacks.
  SvgAssetReferences.rewrite_document!(doc, Rails.root.join('public'))
  script=Nokogiri::XML::Node.new('script',doc);script['type']='module';script['src']="/free/#{client_asset}";doc.at_css('head').add_child(script)
@@ -246,10 +263,7 @@ end
 search+=SunEngine::CITIES.map { |id,values|{title:"Sončni vzhod in zahod (#{values[0]})",path:"/soncni-vzhod-in-zahod/#{id}/",type:'Sončni časi',folded:PersonName.fold("#{values[0]} sončni vzhod sončni zahod zlata ura dolžina dneva mesto"),priority:1} }
 # Retired name URLs stay out of public search, just as they stay out of the sitemap.
 page_paths=Page.pluck(:path).to_set
-event_path=lambda do |event|
- next OccasionCatalog.festival_path(event.slug) if event.category=='festival'
- ["/prazniki/#{event.slug}/","/pomembni-dnevi/#{event.slug}/","/letni-casi/#{event.slug}/"].find { |path|page_paths.include?(path) }||"/pomembni-dnevi/#{event.on.year}/"
-end
+event_path = ->(event) { OccasionCatalog.event_path(event, page_paths) }
 events=CalendarEvent.ordered.to_a
 search+=events.reject { |event| event.category == 'festival' }.map do |event|
  path=event_path.call(event)

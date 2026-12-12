@@ -12,7 +12,7 @@ class ObservancePage
   end
 
   def by_year = events.group_by { |event|event.on.year }
-  def lead = TopicContent.body(slug).split(/(?<!\bsv\.)(?<!\bdr\.)(?<!\bprof\.)(?<=[.!?])\s+(?=[[:upper:]])/,2).first
+  def lead = TopicContent.opening(slug)&.fetch('lead') || TopicContent.body(slug).split(/(?<!\bsv\.)(?<!\bdr\.)(?<!\bprof\.)(?<=[.!?])\s+(?=[[:upper:]])/,2).first
   def fixed? = by_year.values.map { |rows|rows.map { |event|event.on.strftime('%m-%d') } }.uniq.size==1
   def legal? = events.first.category=='legal'
   def free? = events.all?(&:work_free)
@@ -37,7 +37,13 @@ class ObservancePage
     'Slovensko izročilo in pomembni dnevi'
   end
   def religious? = RELIGIOUS.include?(slug) || events.first.category.start_with?('religious')
-  def status = free? ? 'Zakonsko dela prost dan' : 'Sam po sebi ni dela prost dan'
+  def status
+    return 'Zakonsko dela prost dan' if free?
+    names = coincidences.values.flatten.map(&:title).uniq
+    return "Dela prost dan zaradi drugega praznika (#{names.first})" if names.one? && events.all? { |event| coincidences.key?(event.on) }
+
+    'Sam po sebi ni dela prost dan'
+  end
   def related
     rows=CalendarEvent.where(on:Date.new(2027,1,1)..Date.new(2027,12,31),category:events.first.category).where.not(slug:slug).ordered.to_a
     rows.sort_by { |event| [(event.on-events.first.on).to_i.abs,event.on] }.uniq(&:slug).first(4)

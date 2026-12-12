@@ -12,6 +12,22 @@ class LunarCalendarTest < ActionDispatch::IntegrationTest
   assert_equal 5,LunarCalendar.phases(2027,8).size
   last=LunarCalendar.days.last;assert_operator LunarCalendar.next_event(last)['utc'],:>,last['utc']
  end
+ test 'each monthly lunar story opens both local samples in the matching month' do
+  articles = EditorialCatalog.notes.select { |path, item| path.start_with?(LunarCalendar.path) && item['samples'] }
+  assert_equal 48, articles.size
+  assert_equal 48, articles.values.map { |item| item.fetch('lead') }.uniq.size
+  articles.each do |path, item|
+   get path
+   assert_response :success
+   assert_select '.page-heading p', text: item.fetch('lead')
+   assert_select '#editorial-note-heading', text: item.fetch('title'), count: 1
+   assert_select '.moon-pair a', count: 2
+   item.fetch('samples').each do |iso|
+    assert_select ".moon-pair a[href='#dan-#{iso}'] time[datetime='#{iso}']"
+    assert_select "#dan-#{iso}.lunar-day"
+   end
+  end
+ end
  test 'lunar experience replaces only the dedicated lunar calendar and keeps all dates accessible' do
   get '/lunin-koledar/2028/februar/'
   assert_response :success

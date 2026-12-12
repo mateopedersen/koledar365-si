@@ -16,9 +16,9 @@ export function validateLesson(input) {
   const id = String(input.id || uid()); if (!/^[a-zA-Z0-9_-]{1,100}$/.test(id)) throw new Error('Neveljavna oznaka učne ure.');
   if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(input.startTime) || !/^([01]\d|2[0-3]):[0-5]\d$/.test(input.endTime)) throw new Error('Vnesite veljaven začetni in končni čas.');
   if (input.endTime <= input.startTime) throw new Error('Konec učne ure mora biti pozneje kot začetek.');
-  if (!['weekly', 'once'].includes(input.repeat)) throw new Error('Izberite tedensko ponavljanje ali en datum.');
+  if (!['weekly', 'fortnightly', 'once'].includes(input.repeat)) throw new Error('Izberite pogostost ponavljanja ali en datum.');
   let day = Number(input.day); let date = '';
-  if (input.repeat === 'once') { if (!validDate(input.date)) throw new Error('Izberite veljaven datum.'); date = input.date; day = dateWeekday(date); }
+  if (input.repeat !== 'weekly') { if (!validDate(input.date)) throw new Error('Izberite veljaven datum.'); date = input.date; day = dateWeekday(date); }
   if (!Number.isInteger(day) || day < 1 || day > 7) throw new Error('Izberite dan v tednu.');
   return { id, subject: cleanText(input.subject, 80, true), day, startTime: input.startTime, endTime: input.endTime, room: cleanText(input.room || '', 40), teacher: cleanText(input.teacher || '', 80), repeat: input.repeat, date, ...(input.legacyPerson ? {legacyPerson: cleanText(input.legacyPerson,80)} : {}) };
 }
@@ -36,7 +36,16 @@ export function lessonOccurrences(input, data) {
   for (const lesson of plan.lessons) {
     const dates = [];
     if (lesson.repeat === 'once') { if (lesson.date >= plan.from && lesson.date <= plan.to) dates.push(lesson.date); }
-    else { let date = addDays(plan.from, (lesson.day - dateWeekday(plan.from) + 7) % 7); for (; date <= plan.to; date = addDays(date, 7)) dates.push(date); }
+    else {
+      // A break suppresses one class, it never changes the fortnightly cycle.
+      const step = lesson.repeat === 'fortnightly' ? 14 : 7;
+      const first = lesson.date || addDays(plan.from, (lesson.day - dateWeekday(plan.from) + 7) % 7);
+      const elapsed = (Date.parse(plan.from) - Date.parse(first)) / 86400000;
+      const offset = Math.max(0, Math.ceil(elapsed / step)) * step;
+      for (let date = addDays(first, offset); validDate(date) && date <= plan.to; date = addDays(date, step)) {
+        dates.push(date);
+      }
+    }
     for (const date of dates) if (!breaks.some(e => e.start <= date && e.end >= date)) results.push({ ...lesson, date });
   }
   return results.sort((a, b) => a.date.localeCompare(b.date) || a.startTime.localeCompare(b.startTime) || a.id.localeCompare(b.id));
@@ -109,23 +118,28 @@ function initTimetable(root) {
     $('[data-tt-week-count]').parentElement.lastChild.textContent = ` ${plural(inWeek.length,{one:'ura',two:'uri',few:'ure',other:'ur'})} v prikazanem tednu`;
     const conflicts = findConflicts(inWeek); const conflictBox = $('[data-tt-conflicts]'); conflictBox.hidden = conflicts.length === 0;
     conflictBox.innerHTML = conflicts.length ? `<strong>Prekrivanja v prikazanem tednu: ${conflicts.length}</strong><ul>${conflicts.slice(0, 10).map(c => `<li>${formatDate(c.date)} · ${escapeHTML(c.first.subject)} (${c.first.startTime}–${c.first.endTime}) / ${escapeHTML(c.second.subject)} (${c.second.startTime}–${c.second.endTime})</li>`).join('')}</ul>${conflicts.length > 10 ? '<p>Prikazanih je prvih 10 prekrivanj.</p>' : ''}` : '';
-    $('[data-tt-lessons]').innerHTML = plan.lessons.length ? `<table class="tt-lessons-table"><thead><tr><th>Dan in ura</th><th>Predmet</th><th>Ponavljanje</th><th><span class="sr-only">Urejanje</span></th></tr></thead><tbody>${[...plan.lessons].sort((a, b) => a.day - b.day || a.startTime.localeCompare(b.startTime)).map(l => `<tr><td>${DAYS[l.day - 1]}<br>${l.startTime}–${l.endTime}</td><td><strong>${escapeHTML(l.subject)}</strong><small>${escapeHTML([l.room && 'Učilnica ' + l.room, l.teacher].filter(Boolean).join(' · '))}</small></td><td>${l.repeat === 'weekly' ? 'Vsak teden' : formatDate(l.date)}</td><td><button type="button" data-tt-edit="${l.id}">Uredi</button> <button type="button" data-tt-remove="${l.id}" aria-label="Odstrani: ${escapeHTML(l.subject)}">Odstrani</button></td></tr>`).join('')}</tbody></table>` : '<p class="tt-storage-note">Še ni učnih ur. Najprej dodajte predmet v obrazcu.</p>';
+    $('[data-tt-lessons]').innerHTML = plan.lessons.length ? `<table class="tt-lessons-table"><thead><tr><th>Dan in ura</th><th>Predmet</th><th>Ponavljanje</th><th><span class="sr-only">Urejanje</span></th></tr></thead><tbody>${[...plan.lessons].sort((a, b) => a.day - b.day || a.startTime.localeCompare(b.startTime)).map(l => `<tr><td>${DAYS[l.day - 1]}<br>${l.startTime}–${l.endTime}</td><td><strong>${escapeHTML(l.subject)}</strong><small>${escapeHTML([l.room && 'Učilnica ' + l.room, l.teacher].filter(Boolean).join(' · '))}</small></td><td>${l.repeat === 'weekly' ? 'Vsak teden' : l.repeat === 'fortnightly' ? 'Vsak drugi teden od ' + formatDate(l.date) : formatDate(l.date)}</td><td><button type="button" data-tt-edit="${l.id}">Uredi</button> <button type="button" data-tt-remove="${l.id}" aria-label="Odstrani: ${escapeHTML(l.subject)}">Odstrani</button></td></tr>`).join('')}</tbody></table>` : '<p class="tt-storage-note">Še ni učnih ur. Najprej dodajte predmet v obrazcu.</p>';
     $('[data-tt-ics]').disabled = occurrences.length === 0; $('[data-tt-print]').disabled = inWeek.length === 0;
     $('[data-tt-prev]').disabled = addDays(week, -1) < plan.from; $('[data-tt-next]').disabled = addDays(week, 7) > plan.to;
   }
   function syncRepeatFields() {
-    const once = form.elements.repeat.value === 'once';
-    $('[data-tt-once]').hidden = !once;
-    form.elements.day.disabled = once;
-    form.elements.date.disabled = !once;
-    form.elements.date.required = once;
-    if (once && !validDate(form.elements.date.value)) form.elements.date.value = week < plan.from ? plan.from : week;
+    const dated = form.elements.repeat.value !== 'weekly';
+    $('[data-tt-once]').hidden = !dated;
+    $('[data-tt-date-title]').textContent = form.elements.repeat.value === 'fortnightly' ? 'Prva izvedba' : 'Datum';
+    form.elements.day.disabled = dated;
+    form.elements.date.disabled = !dated;
+    form.elements.date.required = dated;
+    if (dated && !validDate(form.elements.date.value)) form.elements.date.value = week < plan.from ? plan.from : week;
+    if (dated && validDate(form.elements.date.value)) form.elements.day.value = dateWeekday(form.elements.date.value);
   }
   function resetLesson() { form.reset(); form.elements.id.value = ''; form.elements.date.value = week < plan.from ? plan.from : week; syncRepeatFields(); $('[data-tt-submit]').textContent = 'Dodaj učno uro'; $('[data-tt-cancel]').hidden = true; $('[data-tt-error]').textContent = ''; }
-  form.addEventListener('change', event => { if (event.target.name === 'repeat') syncRepeatFields(); });
+  form.addEventListener('change', event => { if (['repeat', 'date'].includes(event.target.name)) syncRepeatFields(); });
   form.addEventListener('submit', event => {
     event.preventDefault(); try { const values = Object.fromEntries(new FormData(form)); const previous = plan.lessons.find(l => l.id === values.id); const lesson = validateLesson({ ...previous, ...values }); const existing = Boolean(previous); const lessons = existing ? plan.lessons.map(l => l.id === lesson.id ? lesson : l) : [...plan.lessons, lesson];
-      plan = validatePlan({ ...plan, lessons }); save(); resetLesson(); if (lesson.repeat === 'once') week = mondayOf(lesson.date); render();
+      plan = validatePlan({ ...plan, lessons }); save(); resetLesson(); if (lesson.date) {
+        const first = lessonOccurrences({ ...plan, lessons: [lesson] }, data)[0];
+        if (first) week = mondayOf(first.date);
+      } render();
       toast(occurrences.some(row => row.id === lesson.id) ? (existing ? 'Učna ura je posodobljena.' : 'Učna ura je dodana.') : 'Vnos je shranjen, vendar nima izvedbe v izbranem obdobju. Preverite datum in izpuščanje počitnic.');
     } catch (error) { $('[data-tt-error]').textContent = error.message; }
   });

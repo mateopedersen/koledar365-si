@@ -321,8 +321,9 @@ html:has(.download-workspace){scroll-behavior:auto}
   height: 19px;
 }
 .calendar-collection-numbers {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  container-type: inline-size;
   gap: 7px;
   margin: 0;
 }
@@ -374,7 +375,6 @@ html:has(.download-workspace){scroll-behavior:auto}
   margin: 15px 0 5px;
 }
 .calendar-collection-numbers div {
-  flex: 1 1 105px;
   display: flex;
   flex-direction: column-reverse;
   justify-content: flex-end;
@@ -396,6 +396,16 @@ html:has(.download-workspace){scroll-behavior:auto}
   font-size: 1.4rem;
   font-weight: 780;
   font-variant-numeric: tabular-nums;
+}
+@container (max-width: 335px) {
+  .calendar-collection-numbers div {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    justify-content: space-between;
+    gap: .625rem;
+    align-items: center;
+    padding-block: 5px;
+  }
 }
 .calendar-collection-file-guide {
   margin: 0;
@@ -542,7 +552,7 @@ html:has(.download-workspace){scroll-behavior:auto}
 }
 
 .print-calendar-guide__setup {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .print-calendar-guide__setup,
@@ -778,4 +788,28 @@ html:has(.download-workspace){scroll-behavior:auto}
     #vsebina .download-workspace--period .calendar-title > .primary { width: 100%; }
     .download-workspace--period .context-actions > :is(button, .button) { flex: 1 1 7.25rem; }
   }
+}
+.calendar-example-days {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 5.8rem), 1fr));
+  list-style: none;
+  padding: 0;
+  gap: .38rem;
+  margin: .9rem 0;
+  font-variant-numeric: tabular-nums;
+}
+.calendar-example-days > li {
+  display: grid;
+  padding: .45rem .12rem;
+  gap: .1rem;
+  text-align: center;
+  border-block-start: 3px solid #216e84;
+  color: #133b54;
+  background: #eff6fa;
+  line-height: 1.4;
+}
+.calendar-example-days > .off-duty { border-color: #ae4e5b; color: #813449; background: #fff4f2; }
+.calendar-example-days :is(span, small) { font-size: .8rem; }
+@media (max-width: 400px) {
+  .calendar-example-days { grid-template-columns: repeat(auto-fit, minmax(min(100%, 4.5rem), 1fr)); }
 }

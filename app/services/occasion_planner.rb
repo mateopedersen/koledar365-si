@@ -1,8 +1,14 @@
 class OccasionPlanner
-  def self.observance(events)
+  def self.observance(events, coincidences: {})
     events.map do |event|
-      entry(event.key, event.title, event.on, event.ends_on,
-        detail: event.work_free ? 'Zakonsko dela prost dan' : 'Sam po sebi ni dela prost dan')
+      detail = if event.work_free
+        'Zakonsko dela prost dan'
+      elsif (others = coincidences[event.on]).present?
+        "Dela prost dan zaradi drugega praznika (#{others.map(&:title).join(', ')})"
+      else
+        'Sam po sebi ni dela prost dan'
+      end
+      entry(event.key, event.title, event.on, event.ends_on, detail: detail)
     end
   end
 

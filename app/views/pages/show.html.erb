@@ -58,7 +58,7 @@
   <div class="leap-hero__copy">
     <span class="leap-kicker"><i aria-hidden="true"></i> KOLEDAR365 · GREGORIJANSKI KOLEDAR</span>
     <h1 id="leap-title">Prestopno leto: preverite leto in 29. februar</h1>
-    <p>Prestopno leto ima 366 dni. Izračunajte izbrano leto in v jasnem pregledu preverite, zakaj nekatera stoletna leta preskočijo dodatni dan.</p>
+    <p>Leto 2028 je prestopno. Februar se bo končal v torek, 29. februarja 2028. Vnesite še leto 2100 ali 2400 in preverite, kdaj ima februar kljub deljivosti leta s štiri le 28 dni.</p>
     <%= render 'hero_features', label: 'Običajno in prestopno leto', items: [['calendar', '365 dni', 'Običajno leto'], ['week', '366 dni', 'Prestopno leto'], ['plus', '29. februar', 'Dodatni dan']] %>
   </div>
   <div class="leap-hero__art">
@@ -106,7 +106,7 @@
   <div class="shift-hero__copy page-heading">
     <span class="eyebrow">KOLEDAR365 · ORODJE ZA DELO</span>
     <h1 id="shift-hero-title">Razpored izmen, pripravljen za vaš ritem</h1>
-    <p>Vnesite zaporedje izmen in obdobje. Takoj preverite mesečni pregled, nato razpored shranite, izvozite ali natisnite kot PDF ali sliko pri 600 ppi.</p>
+    <p>Začnite na prvi znani izmeni, vpišite zaporedje delovnih in prostih dni ter ga ponovite čez mejo meseca. Mesečni razpored lahko natisnete ali izvozite v koledar.</p>
     <%= render 'hero_features', label: 'Možnosti razporeda izmen', items: [['week', 'Ponavljajoče se izmene'], ['shield', 'Brez računa'], ['download', 'PDF, slika in ICS']] %>
   </div>
   <div class="shift-hero__art" aria-hidden="true">
@@ -153,4 +153,5 @@
 <% if @page&.body.present? && page_path!='/koledar/' && !%w[observance school horoscope calendar_studio methodology garden_calendar payment_calendar education_calendar school_timetable moon_phases astronomy_events].include?(@section) %><section class="panel prose"><%= simple_format(@page.body) %></section><% end %>
 
 <%= render 'planning_notebook' unless %w[home festival_detail observance].include?(@section) || @blog_article %>
-<%= render 'editorial_note' unless %w[blog seasons].include?(@section) || @calendar_collection || ['/delovni-dnevi/', SlovenianSkyCalendar::PATH].include?(page_path) %>
+<% lunar_print_period = page_path.start_with?('/lunin-koledar/') && page_path != LunarCalendar.path && !legacy_lunar_gallery? %>
+<%= render 'editorial_note' unless lunar_print_period || %w[blog seasons important_days].include?(@section) || @calendar_collection || ['/delovni-dnevi/', SlovenianSkyCalendar::PATH].include?(page_path) %>

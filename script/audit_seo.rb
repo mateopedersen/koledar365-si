@@ -37,6 +37,19 @@ links.grep(%r{\A/festivali/[a-z0-9-]+/\d{4}-\d{2}-\d{2}\.ics\z}).each do |path|
   known.add(path)
  end
 end
+EditorialCatalog.articles.each_key do |slug|
+ path = EditorialCatalog.worksheet_path(slug)
+ if links.include?(path)
+  session.get(path)
+  response = session.response
+  if response.status == 200 && response.media_type == 'text/csv' &&
+    response.body.b == EditorialCatalog.worksheet_csv(slug).b
+   known.add(path)
+  end
+ else
+  issues << {path: path, problem: 'worksheet_not_linked'}
+ end
+end
 unknown=links.reject do |path|
  known.include?(path) || path.match?(%r{\A/prazniki/20(?:27|28|29|30)\.ics\z}) ||
   (path.match?(%r{\A/(?:premik-ure|astronomy|payments|garden|education|shopping)/[^.].*\.(?:ics|webp|svg|json)\z}) && Rails.root.join('public',path.delete_prefix('/')).file?) ||

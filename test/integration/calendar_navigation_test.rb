@@ -65,7 +65,7 @@ class CalendarNavigationTest < ActionDispatch::IntegrationTest
  end
  test 'all gallery families put controls beside an open complete gallery' do
   {
-   '/prazen-koledar/' => /prazno mesečno mrežo ali tedensko postavitev/,
+   '/prazen-koledar/' => /ročno izpolnjevanje lahko natisnete kot mesečno mrežo ali tedenski list/,
    '/prazniki/2028/' => /eno od 15 predlog: PDF za tisk/
   }.each do |path, introduction|
    get path
