@@ -121,6 +121,12 @@ class InputLanguageTest < ActionDispatch::IntegrationTest
     post '/izracun/',params:{tool:'date',from:'2027-01-03',to:'2027-01-01'},as: :json
     assert_response :success
     assert_includes response.parsed_body['result'],'-2 dneva'
+    [['2027-01-03', '2027-01-01', '-3 dni'], ['2027-01-01', '2027-01-01', '1 dan'],
+     ['2028-02-01', '2028-02-29', '29 dni']].each do |from, to, text|
+      post '/izracun/', params: {tool: 'date', from: from, to: to, inclusive: '1'}, as: :json
+      assert_response :success
+      assert_includes response.parsed_body['result'], "Razlika: #{text}."
+    end
     post '/izracun/',params:{tool:'date',from:'wrong',to:'2027-01-01'},as: :json
     assert_response :unprocessable_entity
     assert_equal 'Vnesite veljaven datum.',response.parsed_body['error']

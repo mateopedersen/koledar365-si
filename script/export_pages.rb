@@ -83,6 +83,16 @@ elsif path=='/solski-urnik/'
   next if src==assets[:holidays]&&!doc.at_css('#holiday-filters')
   preload=Nokogiri::XML::Node.new('link',doc);preload['rel']='preload';preload['as']='script';preload['href']=src;doc.at_css('head').add_child(preload)
  end
+ # Static pages have no POST route. Only enable local calculations once the client is ready.
+ local_forms = doc.css('form[action="/izracun/"]')
+ local_forms.each do |form|
+  form.remove_attribute('action')
+  form['data-local-calculation']=''
+  form['inert']=''
+ end
+ if local_forms.any?
+  local_forms.first.add_previous_sibling('<noscript><p>Za izračun v brskalniku omogočite JavaScript. Datumi in drugi podatki, ki jih vnesete v obrazec, ostanejo v tej napravi.</p></noscript>')
+ end
  # Internal navigation goes directly to the consolidated destination.
  doc.css('a[href]').each do |node|
   href=node['href']; clean=href.split(/[?#]/,2).first

@@ -85,7 +85,7 @@ class EditorialNote
     data = CalendarEngine.working_days(from, to)
     legal_days = CalendarEngine.work_free_dates(from, to)
     hours = 8 * data.fetch(:working_days)
-    intro = "Med #{date_label(from)} in #{date_label(to)} je pri urniku od ponedeljka do petka #{data.fetch(:working_days)} delovnih dni oziroma #{hours} načrtovanih ur pri osmih urah na dan."
+    intro = "Od #{date_label(from)} do #{date_label(to)} je pri urniku od ponedeljka do petka #{I18n.t('work_days', count: data.fetch(:working_days))}. Pri osmih urah na dan to pomeni #{hours} ur dela."
 
     if month && (example = workday_examples[from.strftime('%Y-%m')])
       return monthly_work_example(example, intro, holidays, work)
@@ -131,7 +131,7 @@ class EditorialNote
     daily = format('%g', hours).tr('.', ',')
     total = format('%g', hours * result.fetch(:working_days)).tr('.', ',')
     excluded = result.fetch(:excluded_holidays)
-    outcome = "Od #{date_label(from)} do #{date_label(to)}, vključno z obema datumoma: #{result.fetch(:working_days)} delovnih dni × #{daily} ure na dan = #{total} načrtovanih ur."
+    outcome = "Od #{date_label(from)} do #{date_label(to)} štejemo tudi prvi in zadnji dan. Izračun za ta urnik je #{I18n.t('work_days', count: result.fetch(:working_days))} × #{daily} h na dan = #{total} h."
     holiday_note = excluded.empty? ?
       'V tem vzorcu na izbrane dneve ne pade noben zakonsko dela prost dan.' :
       "Dela prosti datumi, izločeni iz izbranega urnika: #{excluded.map { |day| date_label(day) }.join(', ')}."

@@ -1,6 +1,20 @@
 require 'test_helper'
 
 class PlanningNotebookTest < ActiveSupport::TestCase
+  test 'workday examples distinguish calendar bounds, paid days and hours on each monthly page' do
+    (2027..2030).each do |year|
+      EditorialNote::MONTH_NAMES.each_with_index do |month, index|
+        path = "/delovni-dnevi/#{year}/#{month}/"
+        paragraphs = EditorialNote.for(path).fetch('paragraphs')
+        first = Date.new(year, index + 1, 1)
+        days = CalendarEngine.working_days(first, first.end_of_month).fetch(:working_days)
+        assert_includes paragraphs.first, I18n.t('work_days', count: days), path
+        assert_match(/Od 1\. \p{L}+ /, paragraphs.first, path)
+        assert_match(/\d+(,\d+)? h na dan = \d+(,\d+)? h\./, paragraphs.join(' '), path)
+      end
+    end
+  end
+
   test 'topic and festival records have a single destination and match their collections' do
     assert_equal OccasionCatalog.festivals.map { |entry| entry.fetch('slug') }.sort, PlanningNotebook.visits.keys.sort
     assert_equal 101, PlanningNotebook.days.size
@@ -62,6 +76,21 @@ class PlanningNotebookTest < ActiveSupport::TestCase
     end
     assert_equal 165, leads.uniq.size
     assert leads.all? { |lead| lead.length > 75 }
+  end
+
+  test 'each solar guide links to the two calculations for its own date' do
+    guides = JSON.parse(Rails.root.join('data/astronomy/local_sun_guides_sl.json').read)
+    assert_equal SunEngine::CITIES.keys.sort, guides.keys.sort
+    guides.each do |id, guide|
+      comparison = SunLocalEditorial.for(id).fetch('paragraphs').join(' ')
+      date = Date.iso8601(guide.fetch('date'))
+      [id, guide.fetch('peer')].each do |city|
+        assert_includes comparison, "/soncni-vzhod-in-zahod/#{city}/?date=#{date}#izracun"
+        reference = SunEngine.calculate(date, city)
+        assert_includes comparison, reference.fetch(:rise).strftime('%H.%M')
+        assert_includes comparison, reference.fetch(:set).strftime('%H.%M')
+      end
+    end
   end
 
   test 'moon series use matching data sets and sunsets are local' do

@@ -161,12 +161,16 @@ class PlanningNotebook
     high = records.max_by { |_d,s,_c| s }
     low = records.min_by { |_d,s,_c| s }
     name = SunEngine::CITIES.fetch(city).first
+    # These are twelve samples, not the first and last suitable dates of a year.
+    after_work = records.filter_map { |date, sunset, _dusk| date if sunset >= 17 * 60 + 90 }
+    lead = "Če se na enourni sprehod odpravite ob 17.00, potrebujete za pol ure rezerve zahod ob 18.30 ali pozneje. Med 12 preverjenimi datumi v letu #{YEAR} je prvi tak dan #{named(after_work.first)}, zadnji pa #{named(after_work.last)}."
+    lead << " Pozimi je treba začeti prej. Za #{named(low[0])} je najpoznejši odhod ob #{clock(low[1]-90)}, za #{named(high[0])} pa ob #{clock(high[1]-90)}."
     options = records.map do |date, sunset, dusk|
       ["#{named(date)} #{YEAR}", [['Začetek enournega sprehoda', clock(sunset-90)],
         ['Vrnitev pol ure pred zahodom', clock(sunset-30)], ['Zahod', clock(sunset)], ['Konec civilnega mraka', dusk.strftime('%H.%M')]]]
     end
     { kind: 'sun', title: "#{name} · kdaj po službi še ujamete svetlobo?",
-      lead: "Med dvanajstimi primeri za #{name} je najzgodnejši zahod #{named(low[0])} ob #{clock(low[1])}, najpoznejši pa #{named(high[0])} ob #{clock(high[1])}. Razlika med urama je #{duration(high[1]-low[1])}.",
+      lead:,
       prompt: 'Sredina meseca', options:,
       tip: 'Od izračunanega zahoda smo odšteli 60 minut hoje in 30 minut rezerve. Ure veljajo za središče kraja in ravno obzorje. V senci pobočja ali stavb lahko neposredna svetloba izgine prej.',
       link: '/blog/nacrt-izleta-po-svetlobi/', action: 'Kako prilagoditi pot dejanskemu obzorju' }

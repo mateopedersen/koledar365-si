@@ -40,6 +40,6 @@ module AstronomyHelper
     seconds = [Time.iso8601(utc) - at, 0].max.to_i
     days, rest = seconds.divmod(86_400)
     hours, rest = rest.divmod(3_600)
-    "#{days} #{days % 100 == 1 ? 'dan' : 'dni'} · #{hours} h · #{rest / 60} min"
+    "#{I18n.t('days', count: days)} · #{hours} h · #{rest / 60} min"
   end
 end

@@ -182,3 +182,56 @@ test('annual dashboard explains the actual selected daily hours and resets them'
   await expect(page.locator('[data-daily-hours-summary]')).toHaveText('Dnevni obseg: 8 h');
   await expect(page.locator('[data-year-hours]')).toHaveText(/^2\.?000$/);
 });
+
+test('opening a shared range restores endpoints, working days and hours and calculates locally', async ({page}) => {
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await page.addInitScript(() => Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async text=>{ window.__copied=text; }}}));
+  // Monday is outside the count, Tuesday is a holiday, Wednesday is counted.
+  await page.goto('/kalkulator-delovnih-dni/?mode=range&from=2027-04-26&to=2027-04-28&hours=7.5&weekdays=1,2,3&holidays=1&start=0&end=1');
+  const form = page.locator('[data-wdc-form="range"]');
+  const copy = page.locator('[data-wdc-copy]');
+  await expect(copy).toBeEnabled({timeout: 50000});
+  await expect(page.locator('[data-wdc-primary]')).toHaveText('1');
+  await expect(page.locator('[data-wdc-stat="calendar"]')).toHaveText('2');
+  await expect(page.locator('[data-wdc-stat="hours"]')).toHaveText('7,5 ure');
+  await copy.click();
+  await expect(page.locator('[data-wdc-status]')).toHaveText('Rezultat je kopiran.');
+  expect(await page.evaluate(()=>window.__copied)).toContain('Skupaj delovnih ur: 7,5 ure');
+  await form.locator('[data-wdc-preset="week"]').click();
+  await expect(copy).toBeDisabled();
+  await expect(page.locator('[data-wdc-primary]')).not.toHaveText('1');
+  const selected = form.locator('input[name="weekdays[]"]:checked');
+  while (await selected.count()) await selected.last().uncheck();
+  await page.locator('[data-wdc-share]').click();
+  await expect(page.locator('[data-wdc-status]')).toHaveText('Izberite vsaj en delovni dan.');
+  expect(errors).toEqual([]);
+});
+
+test('a shared negative shift counts back past a holiday and never leaks into the range tab', async ({page}) => {
+  await page.goto('/kalkulator-delovnih-dni/?mode=shift&from=2027-04-28&delta=-1&weekdays=1,2,3,4,5&holidays=1');
+  await expect(page.locator('[data-wdc-primary]')).toHaveText('26. april 2027',{timeout:50000});
+  await expect(page.locator('[data-wdc-summary]')).toContainText(/[-−]1 delovni dan/);
+  await expect(page.locator('[data-wdc-detail]')).toContainText('prejšnji koledarski dan');
+  await expect(page.locator('[data-wdc-detail]')).toContainText('27. april 2027');
+  await page.locator('[data-wdc-mode="range"]').click();
+  await expect(page.locator('[data-wdc-copy]')).toBeDisabled();
+  await expect(page.locator('[data-wdc-result]')).not.toContainText('26. april 2027');
+});
+
+test('a delayed result is discarded if the period changes while it loads', async ({page}) => {
+  await page.setContent(calculatorMarkup());
+  await page.evaluate(() => {
+    window.fetch=()=>new Promise(resolve=>{
+      window.returnOldCalculation=()=>resolve(new Response(JSON.stringify({workdays:{calendar_days:5,working_days:4,hours:32,excluded_holidays:['2027-04-27']}})));
+    });
+  });
+  const form=page.locator('[data-wdc-form="range"]');
+  await form.locator('[type="submit"]').click();
+  await expect(page.locator('[data-wdc-result]')).toHaveAttribute('aria-busy','true');
+  await form.locator('input[name="to"]').fill('2027-04-28');
+  await page.evaluate(async()=>{window.returnOldCalculation();await new Promise(requestAnimationFrame)});
+  await expect(page.locator('[data-wdc-primary]')).not.toHaveText('4');
+  await expect(page.locator('[data-wdc-copy]')).toBeDisabled();
+  await expect(form.locator('[type="submit"]')).toBeEnabled();
+});

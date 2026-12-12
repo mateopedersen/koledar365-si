@@ -22,4 +22,8 @@ assert.equal(api.nextNight(season,'ljubljana',Date.parse('2027-08-13T12:00:00Z')
 assert.equal(api.nextPerseids(data.perseids,'ljubljana',Date.parse('2027-08-14T12:00:00Z')).year,2028);
 const phases=[{utc:'2026-10-26T04:12:00Z'},{utc:'2026-11-24T14:53:00Z'}];
 assert.equal(api.nextMoon(phases,Date.parse('2026-10-26T04:12:00Z')),phases[1]);
-console.log('Astronomy browser calculations: 12 timezone, rounding, rollover and visibility checks passed.');
+const start=Date.parse('2027-01-01T00:00:00Z');
+for (const [days, noun] of [[2,'dneva'],[3,'dnevi'],[4,'dnevi'],[11,'dni'],[21,'dni'],[22,'dni'],[101,'dan'],[102,'dneva']]) {
+  assert.equal(api.countdown(new Date(start+days*86400000).toISOString(), start), `${days} ${noun} · 0 h · 0 min`);
+}
+console.log('Astronomy browser calculations: timezone, rounding, rollover, plural and visibility checks passed.');

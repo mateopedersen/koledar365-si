@@ -35,8 +35,27 @@
       status.setAttribute('role', error ? 'alert' : 'status');
       result.classList.toggle('wdc-result--error', error);
     };
+    const copy = calculator.querySelector('[data-wdc-copy]');
+    let revision = 0;
+    const clearResult = () => {
+      revision += 1;
+      const shift = calculator.dataset.wdcActive === 'shift';
+      copy.disabled = true;
+      result.removeAttribute('aria-busy');
+      calculator.querySelectorAll('[data-wdc-form] [type="submit"]').forEach(button => { button.disabled = false; });
+      result.querySelector('[data-wdc-title]').textContent = shift ? 'Datum po delovnih dneh' : 'Pregled vašega obdobja';
+      result.querySelector('[data-wdc-summary]').textContent = shift ? 'Izberite začetni datum in število delovnih dni.' : 'Vnesite datuma in urnik, nato izberite »Izračunaj obdobje«.';
+      result.querySelector('[data-wdc-primary]').textContent = '…';
+      result.querySelector('[data-wdc-caption]').textContent = shift ? 'ciljni datum' : 'delovnih dni';
+      result.querySelector('[data-wdc-label="calendar"]').textContent = shift ? 'Koledarski premik' : 'Koledarski dnevi';
+      result.querySelector('[data-wdc-label="hours"]').textContent = shift ? 'Delovnih dni' : 'Skupaj ur';
+      result.querySelectorAll('[data-wdc-stat]').forEach(field => { field.textContent = '…'; });
+      result.querySelector('[data-wdc-detail]').textContent = 'Ko je izračun pripravljen, lahko kopirate tudi podrobnosti.';
+      showStatus('');
+    };
     const activate = (mode, focus = false) => {
       const selected = mode === 'shift' ? 'shift' : 'range';
+      const changed = calculator.dataset.wdcActive !== selected;
       calculator.dataset.wdcActive = selected;
       tabs.forEach((tab) => {
         const active = tab.dataset.wdcMode === selected;
@@ -45,12 +64,9 @@
         if (active && focus) tab.focus();
       });
       panels.forEach((panel) => { panel.hidden = panel.dataset.wdcPanel !== selected; });
-      status.textContent = '';
-      result.classList.remove('wdc-result--error');
+      if (changed) clearResult();
     };
-    const renderRange = (data, form) => {
-      const from = form.elements.from.value;
-      const to = form.elements.to.value;
+    const renderRange = (data, { from, to }) => {
       const holidays = data.excluded_holidays || [];
       result.querySelector('[data-wdc-title]').textContent = 'Delovni dnevi v obdobju';
       result.querySelector('[data-wdc-summary]').textContent = `${dateText(from)} – ${dateText(to)}`;
@@ -64,11 +80,11 @@
       result.querySelector('[data-wdc-stat="holidays"]').textContent = number.format(holidays.length);
       result.querySelector('[data-wdc-detail]').textContent = holidays.length ? `Izločeni prazniki na izbrane delovne dni: ${holidays.map(dateText).join(', ')}.` : 'V izbranem obdobju ni bilo izločenih dela prostih praznikov.';
     };
-    const renderShift = (data, form) => {
-      const from = form.elements.from.value;
+    const renderShift = (data, { from, delta }) => {
+      const distance = Number(delta);
       const shifted = data.target_date;
       result.querySelector('[data-wdc-title]').textContent = 'Datum po delovnih dneh';
-      result.querySelector('[data-wdc-summary]').textContent = `Premik: ${number.format(data.working_days)} ${workdayLabel(data.working_days)} · Izhodišče: ${dateText(from)}`;
+      result.querySelector('[data-wdc-summary]').textContent = `Premik: ${number.format(distance)} ${workdayLabel(distance)} · Izhodišče: ${dateText(from)}`;
       result.querySelector('[data-wdc-primary]').textContent = dateText(shifted);
       result.querySelector('[data-wdc-caption]').textContent = `${weekdayText(shifted)} · ${shifted}`;
       result.querySelector('[data-wdc-label="calendar"]').textContent = 'Koledarski premik';
@@ -78,9 +94,26 @@
       result.querySelector('[data-wdc-label="holidays"]').textContent = 'Izločeni prazniki';
       result.querySelector('[data-wdc-stat="holidays"]').textContent = number.format((data.excluded_holidays || []).length);
       const holidays = data.excluded_holidays || [];
-      result.querySelector('[data-wdc-detail]').textContent = holidays.length ? `Med izhodiščem in ciljem preskočeni prazniki: ${holidays.map(dateText).join(', ')}.` : 'Izhodiščni datum ni vštet; štetje se začne naslednji dan.';
+      const countedFrom = distance === 0 ? 'Pri premiku za 0 dni ostane datum nespremenjen.' :
+        `Izhodiščni datum ni vštet. Štetje se začne ${distance < 0 ? 'prejšnji' : 'naslednji'} koledarski dan.`;
+      result.querySelector('[data-wdc-detail]').textContent = holidays.length ? `${countedFrom} Preskočeni prazniki: ${holidays.map(dateText).join(', ')}.` : countedFrom;
+    };
+    const validSchedule = (form) => {
+      if (!form.reportValidity()) return false;
+      if (!form.querySelector('input[name="weekdays[]"]:checked')) {
+        showStatus('Izberite vsaj en delovni dan.', true);
+        return false;
+      }
+      if (form.elements.to && form.elements.from.value > form.elements.to.value) {
+        showStatus('Končni datum ne sme biti pred začetnim datumom.', true);
+        return false;
+      }
+      return true;
     };
     const postCalculation = async (form) => {
+      if (!validSchedule(form)) return;
+      const attempt = ++revision;
+      copy.disabled = true;
       const submit = form.querySelector('[type="submit"]');
       submit.disabled = true;
       result.setAttribute('aria-busy', 'true');
@@ -99,16 +132,20 @@
           body: JSON.stringify(payload),
         });
         const body = await response.json();
+        if (revision !== attempt) return;
         if (!response.ok) throw new Error(body.error || 'Izračun ni uspel. Preverite datume in poskusite znova.');
-        if (payload.tool === 'workdays') renderRange(body.workdays, form);
-        else if (body.workday_shift) renderShift(body.workday_shift, form);
+        if (payload.tool === 'workdays') renderRange(body.workdays, payload);
+        else if (body.workday_shift) renderShift(body.workday_shift, payload);
         else throw new Error('Podrobnosti izračuna niso na voljo.');
+        copy.disabled = false;
         showStatus('Izračun je pripravljen.');
       } catch (error) {
-        showStatus(error.message || 'Povezava ni uspela. Poskusite znova.', true);
+        if (revision === attempt) showStatus(error.message || 'Povezava ni uspela. Poskusite znova.', true);
       } finally {
-        submit.disabled = false;
-        result.removeAttribute('aria-busy');
+        if (revision === attempt) {
+          submit.disabled = false;
+          result.removeAttribute('aria-busy');
+        }
       }
     };
     tabs.forEach((tab, index) => {
@@ -124,11 +161,13 @@
         activate(tabs[target].dataset.wdcMode, true);
       });
     });
-    calculator.querySelectorAll('[data-wdc-form]').forEach((form) => form.addEventListener('submit', (event) => {
-      event.preventDefault();
-      if (!form.reportValidity()) return;
-      postCalculation(form);
-    }));
+    calculator.querySelectorAll('[data-wdc-form]').forEach((form) => {
+      form.addEventListener('input', clearResult);
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        postCalculation(form);
+      });
+    });
     calculator.querySelectorAll('[data-wdc-preset]').forEach((button) => button.addEventListener('click', () => {
       const form = calculator.querySelector('[data-wdc-form="range"]');
       const fromInput = form.elements.from;
@@ -148,22 +187,30 @@
       if (last > maximum) last = maximum;
       fromInput.value = dateISO(first);
       toInput.value = dateISO(last);
+      clearResult();
     }));
-    calculator.querySelector('[data-wdc-copy]').addEventListener('click', async (event) => {
-      const content = [result.querySelector('[data-wdc-title]').textContent, result.querySelector('[data-wdc-summary]').textContent, result.querySelector('[data-wdc-primary]').textContent, result.querySelector('[data-wdc-caption]').textContent, result.querySelector('[data-wdc-detail]').textContent].filter(Boolean).join('\n');
+    copy.addEventListener('click', async () => {
+      const attempt = revision;
+      const details = [...result.querySelectorAll('[data-wdc-stat]')].map(field =>
+        `${result.querySelector(`[data-wdc-label="${field.dataset.wdcStat}"]`).textContent}: ${field.textContent}`);
+      const content = [
+        result.querySelector('[data-wdc-title]').textContent, result.querySelector('[data-wdc-summary]').textContent,
+        `${result.querySelector('[data-wdc-primary]').textContent} ${result.querySelector('[data-wdc-caption]').textContent}`,
+        ...details, result.querySelector('[data-wdc-detail]').textContent,
+      ].filter(Boolean).join('\n');
       try {
         if (navigator.clipboard?.writeText) await navigator.clipboard.writeText(content);
         else {
           const input = document.createElement('textarea'); input.value = content; input.style.position = 'fixed'; input.style.opacity = '0'; document.body.append(input); input.select();
           const copied = document.execCommand('copy'); input.remove(); if (!copied) throw new Error('copy');
         }
-        showStatus('Rezultat je kopiran.');
+        if (revision === attempt) showStatus('Rezultat je kopiran.');
       } catch { showStatus('Kopiranje ni uspelo. Označite rezultat in ga kopirajte ročno.', true); }
-      event.currentTarget.blur();
     });
     calculator.querySelector('[data-wdc-share]').addEventListener('click', async () => {
       const mode = calculator.dataset.wdcActive || 'range';
       const form = calculator.querySelector(`[data-wdc-form="${mode}"]`);
+      if (!validSchedule(form)) return;
       const url = new URL(location.href);
       url.search = '';
       url.searchParams.set('mode', mode);
@@ -196,7 +243,11 @@
     if (form.elements.exclude_holidays && params.has('holidays')) form.elements.exclude_holidays.checked = params.get('holidays') === '1';
     if (form.elements.include_start) form.elements.include_start.checked = params.get('start') !== '0';
     if (form.elements.include_end) form.elements.include_end.checked = params.get('end') !== '0';
+    copy.disabled = true;
     activate(mode);
+    if (params.has('from') && params.has(mode === 'shift' ? 'delta' : 'to') && form.checkValidity()) {
+      postCalculation(form);
+    }
   }
 
   const dashboard = document.querySelector('[data-workdays-dashboard]');

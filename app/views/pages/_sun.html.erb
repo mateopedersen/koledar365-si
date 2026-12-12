@@ -68,6 +68,7 @@
       <button class="sun-submit" type="submit"><span aria-hidden="true"><%= ui_icon('chevron-right') %></span> Prikaži sončno pot</button>
       <button class="sun-today" type="button" data-sun-live>Danes · trenutni čas</button>
       <p class="sun-form-status" role="status" aria-live="polite" data-sun-status></p>
+      <a class="sun-form-status" hidden data-sun-local-guide></a>
     </form>
   </div>
 
@@ -79,7 +80,7 @@
       </div>
       <div class="sun-scene-wrap">
         <svg class="sun-scene" viewBox="0 0 720 390" role="img" aria-labelledby="sun-scene-title sun-scene-description" data-sun-scene>
-          <title id="sun-scene-title">Pot Sonca za <%= sun[:name] %></title>
+          <title id="sun-scene-title"><%= sun[:name] %> · pot Sonca</title>
           <desc id="sun-scene-description">Sonce se premika po izračunani poti nad ilustrativno alpsko panoramo. Barve neba, mrak, svetlobni sij in oblaki se spreminjajo z izbrano uro. Čas lahko izberete z drsnikom.</desc>
           <defs>
             <linearGradient id="sun-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#10264a"/><stop offset=".42" stop-color="#315678"/><stop offset=".78" stop-color="#90717b"/><stop offset="1" stop-color="#eaa079"/></linearGradient>
@@ -158,17 +159,17 @@
         </svg>
       </div>
       <div class="sun-timeline">
-        <div class="sun-timeline__meta"><span>Izbrana ura</span><output data-sun-clock aria-live="polite">—:—</output><span class="sun-time-note">po slovenskem času</span></div>
+        <div class="sun-timeline__meta"><span>Izbrana ura</span><output data-sun-clock aria-live="polite">—:—</output><span class="sun-time-note" data-sun-time-note>po slovenskem času</span></div>
         <label class="sr-only" for="sun-time">Izberite čas za prikaz položaja Sonca</label>
-        <input id="sun-time" type="range" min="0" max="1439" step="5" value="720" data-sun-time>
-        <div class="sun-timeline__ends"><span>00.00 · noč</span><span>12.00 · poldne</span><span>23.55 · noč</span></div>
+        <input id="sun-time" type="range" min="0" max="1439" step="1" value="720" data-sun-time>
+        <div class="sun-timeline__ends"><span>00.00 · noč</span><span data-sun-midpoint>12.00 · poldne</span><span>23.59 · noč</span></div>
         <div class="sun-play-row"><p data-sun-position role="status" aria-live="polite">Izračunani položaj Sonca</p><button type="button" data-sun-play aria-pressed="false"><span aria-hidden="true">▶</span> Predvajaj dnevno pot</button></div>
       </div>
           <p class="sun-scene-note">Položaj in azimut Sonca izračunamo za izbrani trenutek. Na posnetku observatorija SDO, ki ga uporabimo za prikaz Sonca, so vidne sončne pege in zrnata struktura fotosfere. Svetli rob ponazarja sipanje svetlobe v ozračju. Alpska panorama in oblaki so ilustrativni, ne prikazujejo lokalnega reliefa ali dejanskega vremena. Površinska fotografija: NASA/SDO HMI Continuum, 21. 10. 2026.</p>
     </div>
 
     <section class="sun-day-card" aria-label="Sončni časi in dnevna svetloba">
-      <div class="sun-day-card__head"><span class="sun-step">03 <i aria-hidden="true"></i> SONČNI ČASI ZA <b data-sun-city-name><%= sun[:name] %></b></span><span class="sun-day-number" data-sun-day-number><%= sun[:minutes] / 60 %><small>h</small> <%= (sun[:minutes] % 60) %><small>min svetlobe</small></span></div>
+      <div class="sun-day-card__head"><span class="sun-step">03 <i aria-hidden="true"></i> SONČNI ČASI · <b data-sun-city-name><%= sun[:name] %></b></span><span class="sun-day-number" data-sun-day-number><%= sun[:minutes] / 60 %><small>h</small> <%= (sun[:minutes] % 60) %><small>min svetlobe</small></span></div>
       <div class="sun-event-list">
         <div class="sun-event sun-event--twilight"><span class="sun-event__icon" aria-hidden="true">◌</span><div><small>Jutranji civilni mrak</small><strong data-sun-value="civil-dawn"><%= sun[:civil_dawn].strftime('%H:%M') %></strong></div><small>–6°</small></div>
         <div class="sun-event sun-event--rise"><span class="sun-event__icon" aria-hidden="true"><%= ui_icon('trend-up') %></span><div><small>Sončni vzhod</small><strong data-sun-value="sunrise"><%= sun[:rise].strftime('%H:%M') %></strong></div><small>obzorje</small></div>
@@ -194,7 +195,7 @@
   <section class="sun-city-section" aria-labelledby="sun-cities-title">
     <div class="sun-city-heading"><div><span class="sun-step">04 <i aria-hidden="true"></i> PO MESTIH</span><h2 id="sun-cities-title">Sončni časi v vseh slovenskih mestih</h2><p>Izberite mesto za lasten dnevni lok, vzhod, zahod in trajanje svetlega dela dneva.</p></div>
       <label class="sun-city-search"><span class="sr-only">Filtrirajte seznam mest</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.4"/><path d="m15.5 15.5 5 5"/></svg><input type="search" placeholder="Poiščite mesto …" autocomplete="off" data-sun-city-filter></label></div>
-    <p class="sun-city-count" data-sun-city-count>69 mest · <a href="/fotografije-in-licence/#fotografije-mest">fotografije, avtorji in licence</a></p>
+    <p class="sun-city-count"><span data-sun-city-count><%= city_names.size %> mest</span> · <a href="/fotografije-in-licence/#fotografije-mest">fotografije, avtorji in licence</a></p>
     <div class="sun-city-grid" data-sun-city-grid>
       <% city_names.each do |id, values| %>
         <% photo = city_catalog.fetch(id).fetch('photo') %>

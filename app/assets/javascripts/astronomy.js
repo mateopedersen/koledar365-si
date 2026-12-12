@@ -18,11 +18,13 @@
     const offset = new Intl.DateTimeFormat('en-US', { timeZone:ZONE, timeZoneName:'shortOffset' }).formatToParts(date).find(p => p.type === 'timeZoneName').value;
     return `${result} ${offset === 'GMT+2' ? 'CEST' : 'CET'}`;
   };
+  const cardinal = new Intl.PluralRules('sl-SI');
+  const dayWord = { one: 'dan', two: 'dneva', few: 'dnevi', other: 'dni' };
   const countdown = (utc, now = Date.now()) => {
     let seconds = Math.max(0, Math.floor((new Date(utc).getTime()-now)/1000));
     const days = Math.floor(seconds/86400); seconds %= 86400;
     const hours = Math.floor(seconds/3600); seconds %= 3600;
-    return `${days} ${days%100===1?'dan':'dni'} · ${hours} h · ${Math.floor(seconds/60)} min`;
+    return `${days} ${dayWord[cardinal.select(days)]} · ${hours} h · ${Math.floor(seconds/60)} min`;
   };
   const localDate = value => new Intl.DateTimeFormat('en-CA',{timeZone:ZONE,year:'numeric',month:'2-digit',day:'2-digit'}).format(roundMinute(value));
   const shortDate = value => {const [,month,day]=localDate(value).split('-').map(Number);return `${day}. ${month}.`;};

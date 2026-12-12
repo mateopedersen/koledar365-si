@@ -24,7 +24,7 @@
       </div>
       <div class="date-options">
         <label class="date-check"><input type="checkbox" name="inclusive" value="1" data-date-inclusive><span><strong>Vključi oba izbrana dneva</strong><small>Šteje tudi začetni in končni datum.</small></span></label>
-        <div class="date-shortcuts" aria-label="Hitri časovni razponi"><span>Hiter izbor</span><button type="button" data-date-preset="7">1 teden</button><button type="button" data-date-preset="30">30 dni</button><button type="button" data-date-preset="90">90 dni</button><button type="button" data-date-preset="365">1 leto</button></div>
+        <div class="date-shortcuts" aria-label="Hitri časovni razponi"><span>Hiter izbor</span><button type="button" data-date-preset="7">1 teden</button><button type="button" data-date-preset="30">30 dni</button><button type="button" data-date-preset="90">90 dni</button><button type="button" data-date-preset="year">1 leto</button></div>
       </div>
       </div>
     </fieldset>
@@ -123,7 +123,7 @@
         <form action="/izracun/" method="post" data-wdc-form="shift">
           <%= hidden_field_tag :authenticity_token,form_authenticity_token %><input type="hidden" name="tool" value="workday_shift">
           <div class="wdc-date-row wdc-date-row--shift"><label>Izhodiščni datum<input type="date" name="from" value="<%= Date.new(tool_year,1,1) %>" min="2026-01-01" max="2030-12-31" required></label><label>Število delovnih dni<input type="number" name="delta" min="-1000" max="1000" step="1" value="10" required inputmode="numeric"></label></div>
-          <p class="wdc-hint">Pozitivno število poišče datum naprej, negativno pa nazaj. Izhodiščni datum se ne šteje; začne se z naslednjim koledarskim dnem.</p>
+          <p class="wdc-hint">Pozitivno število poišče datum naprej, negativno pa nazaj. Pri premiku naprej začnemo šteti naslednji dan, pri premiku nazaj pa prejšnji dan.</p>
           <fieldset class="wdc-weekdays"><legend>Kateri dnevi so za vas delovni?</legend><div><% CalendarEngine::DAYS.each_with_index do |day,index| %><label><input type="checkbox" name="weekdays[]" value="<%= index+1 %>" <%= 'checked' if index<5 %>><span><%= CalendarEngine::SHORT_DAYS[index].capitalize %></span></label><% end %></div></fieldset>
           <label class="wdc-check wdc-check--single"><input type="checkbox" name="exclude_holidays" value="1" checked><span><strong>Izključi dela proste praznike</strong><small>Upošteva le praznike, ki so po zakonu dela prosti.</small></span></label>
           <button class="wdc-submit" type="submit"><span aria-hidden="true">✦</span> Poišči datum <b aria-hidden="true"><%= ui_icon('arrow') %></b></button>
@@ -137,7 +137,7 @@
       <div class="wdc-result__primary"><strong data-wdc-primary>—</strong><span data-wdc-caption>delovnih dni</span></div>
       <div class="wdc-result__stats"><div><span data-wdc-label="calendar">Koledarski dnevi</span><strong data-wdc-stat="calendar">—</strong></div><div><span data-wdc-label="hours">Skupaj delovnih ur</span><strong data-wdc-stat="hours">—</strong></div><div><span data-wdc-label="holidays">Izločeni prazniki</span><strong data-wdc-stat="holidays">—</strong></div></div>
       <p class="wdc-result__detail" data-wdc-detail>Rezultat se prikaže tukaj in ga lahko kopirate ali delite.</p>
-      <div class="wdc-result__actions"><button type="button" data-wdc-copy>⧉ Kopiraj rezultat</button><button type="button" data-wdc-share><%= ui_icon('share') %> Deli izračun</button></div>
+      <div class="wdc-result__actions"><button type="button" data-wdc-copy disabled>⧉ Kopiraj rezultat</button><button type="button" data-wdc-share><%= ui_icon('share') %> Deli izračun</button></div>
       <p class="wdc-result__status" data-wdc-status role="status"></p>
     </aside>
   </div>

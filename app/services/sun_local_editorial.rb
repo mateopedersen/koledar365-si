@@ -15,6 +15,15 @@ class SunLocalEditorial
     peer = SunEngine.calculate(date, peer_id)
     day = LunarCalendar.date_label(date.iso8601)
     rise, sunset, dawn, dusk = here.values_at(:rise, :set, :civil_dawn, :civil_dusk).map { |time| clock(time) }
+    # The two ends of the common interval are rounded inwards. In the
+    # individual displays, keep the same clock minute as the interactive sky.
+    common_start = [here, peer].map { |point| point.fetch(:rise) }.max
+    common_end = [here, peer].map { |point| point.fetch(:set) }.min
+    first = common_start.change(sec: 0)
+    first += 1.minute if common_start > first
+    last = common_end.change(sec: 0)
+    here_link = "[#{here.fetch(:name)}](#{BASE_PATH}#{city_id}/?date=#{date.iso8601}#izracun)"
+    peer_link = "[#{peer.fetch(:name)}](#{BASE_PATH}#{peer_id}/?date=#{date.iso8601}#izracun)"
     offset = here.fetch(:rise).utc_offset / 3600
     coordinates = [here.fetch(:latitude), here.fetch(:longitude)].join(',')
     primary_url = "#{USNO_ONE_DAY}?#{URI.encode_www_form(date: date.iso8601, coords: coordinates, tz: offset)}"
@@ -23,10 +32,11 @@ class SunLocalEditorial
       'title' => guide.fetch('title'),
       'paragraphs' => [
         guide.fetch('body'),
-        "#{day} za referenčno točko #{here.fetch(:name)} model izračuna civilni svit ob #{dawn}, vzhod ob #{rise}, zahod ob #{sunset} in konec civilnega mraka ob #{dusk}. V istem časovnem pasu je za kraj #{peer.fetch(:name)} izračunan vzhod ob #{clock(peer.fetch(:rise))} in zahod ob #{clock(peer.fetch(:set))}."
+        "Izračun za #{day} (#{here_link}) pokaže civilni svit ob #{dawn}, sončni vzhod ob #{rise}, zahod ob #{sunset} in konec civilnega mraka ob #{dusk}. Na drugi lokaciji (#{peer_link}) Sonce vzide ob #{clock(peer.fetch(:rise))} in zaide ob #{clock(peer.fetch(:set))}.",
+        "Za skupni termin upoštevajte poznejši vzhod in zgodnejši zahod. Med #{clock(first)} in #{clock(last)} je Sonce po izračunu nad obzorjem v obeh krajih. Izberite ime kraja za prikaz istega dne na časovni osi."
       ],
       'links' => ["#{BASE_PATH}#{peer_id}/", guide.fetch('related')],
-      'sources' => [["Podatki za #{here.fetch(:name)} in izbrani datum (USNO, JSON)", primary_url],
+      'sources' => [["#{here.fetch(:name)} · sončni časi za #{day} (USNO, JSON)", primary_url],
                     ['Javni zemljevidi in prostorski podatki (GURS)', MAPS]]
     }
   end
@@ -45,7 +55,7 @@ class SunLocalEditorial
   end
 
   def self.clock(time)
-    Time.at((time.to_f / 60).round * 60).getlocal(time.utc_offset).strftime('%H.%M')
+    time.strftime('%H.%M')
   end
   private_class_method :guides, :clock
 end

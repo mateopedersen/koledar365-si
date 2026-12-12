@@ -34,6 +34,11 @@ sl:
     two: "%{count} zadetka"
     few: "%{count} zadetki"
     other: "%{count} zadetkov"
+  work_days:
+    one: "%{count} delovni dan"
+    two: "%{count} delovna dneva"
+    few: "%{count} delovni dnevi"
+    other: "%{count} delovnih dni"
   day_count_acc:
     one: "%{count} dan"
     two: "%{count} dneva"

@@ -164,3 +164,37 @@ test('default solar date follows Ljubljana today after a static build and histor
  await expect(page.locator('[data-sun-value="sunrise"]')).not.toHaveText('—');
  await expect(page.locator('[data-sun-status]')).toContainText('Datum v povezavi ni veljaven');
 });
+
+test('the city guide and its comparison links follow the selected city and date', async ({page}) => {
+ await page.goto('/soncni-vzhod-in-zahod/ljubljana/?date=2027-09-22');
+ await chooseNecessaryCookies(page);
+ await page.locator('[data-sun-city]').selectOption('koper');
+ await expect(page).toHaveURL(/\/koper\/\?date=2027-09-22#izracun/);
+ await expect(page.locator('main h1')).toContainText('Koper');
+ await expect(page.locator('.planning-copy h2')).toContainText('Koper');
+ await expect(page.locator('[data-sun-date]')).toHaveValue('2027-09-22');
+ const comparison=page.locator('.editorial-note__intro a[href*="?date="]');
+ await expect(comparison).toHaveCount(2);
+ await comparison.last().click();
+ await expect(page).toHaveURL(/\/lendava\/\?date=2027-09-25#izracun/);
+ await expect(page.locator('[data-sun-date]')).toHaveValue('2027-09-25');
+ await expect(page.locator('.planning-copy h2')).toContainText('Lendava');
+});
+test('solar slider skips the missing hour and identifies the repeated hour',async({page})=>{
+ const input=page.locator('[data-sun-time]');
+ const clock=page.locator('[data-sun-clock]');
+ const zone=page.locator('[data-sun-time-note]');
+ const position=async val=>input.evaluate((e,n)=>{ e.value=String(n); e.dispatchEvent(new Event('input',{bubbles:true})); }, val);
+ await page.goto('/soncni-vzhod-in-zahod/maribor/?date=2027-03-28');
+ await expect(input).toHaveAttribute('max','1379');
+ await position(119); await expect(clock).toHaveText('01:59');
+ await position(120); await expect(clock).toHaveText('03:00');
+ await position(1379); await expect(clock).toHaveText('23:59');
+ await page.goto('/soncni-vzhod-in-zahod/maribor/?date=2027-10-31');
+ await expect(input).toHaveAttribute('max','1499');
+ await position(150); await expect(clock).toHaveText('02:30');
+ await expect(zone).toContainText('+2');
+ await position(210); await expect(clock).toHaveText('02:30');
+ await expect(zone).toContainText('+1');
+ await position(1499); await expect(clock).toHaveText('23:59');
+});

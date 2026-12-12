@@ -172,19 +172,25 @@
       'golden-evening-end': find(goldLowEvents, 'set'),
       'civil-dusk': find(civilEvents, 'set')
     };
+    // Slider positions represent elapsed minutes, not wall-clock labels.
+    // The two local midnights can be 23 or 25 hours apart.
+    const startMs = localMinuteToUtc(year, month, day, 0);
+    const endMs = localMinuteToUtc(year, month, day+1, 0);
+    const elapsedMinutes = Math.round((endMs - startMs) / 60000);
     const sunriseMs = instants.sunrise;
     const sunsetMs = instants.sunset;
     if (!sunriseMs || !sunsetMs) throw new Error('Sončnega vzhoda ali zahoda za izbrani datum ni bilo mogoče izračunati.');
     return {
       year, month, day, latitudeDegrees, longitude, latitude: degreesToRadians(latitudeDegrees),
       sunriseMs, sunsetMs, solarNoonMs,
-      localNoon: minuteInZone(new Date(solarNoonMs)),
+      startMs, elapsedMinutes,
+      localNoon: (solarNoonMs - startMs) / 60000,
       dayMinutes: Math.round((sunsetMs - sunriseMs) / 60_000),
       labels: Object.fromEntries(Object.entries(instants).map(([key, value]) => [key, timeLabel(year, month, day, (value - utcMidnightMs) / 60_000)]))
     };
   };
   const positionAt = (model, localMinute) => {
-    const instant = localMinuteToUtc(model.year, model.month, model.day, localMinute);
+    const instant = model.startMs + localMinute * 60000;
     const solar = solarPosition(instant, model.longitude, model.latitudeDegrees);
     const elevation = solar.elevation;
     const azimuth = solar.azimuth;
@@ -205,7 +211,7 @@
     return points.join(' ');
   };
   const formatMinute = (minute) => `${String(Math.floor(minute / 60)).padStart(2, '0')}:${String(minute % 60).padStart(2, '0')}`;
-  const direction = (azimuth) => ['sever', 'severovzhodu', 'vzhodu', 'jugovzhodu', 'jugu', 'jugozahodu', 'zahodu', 'severozahodu'][Math.round(azimuth / 45) % 8];
+  const direction = (azimuth) => ['severu', 'severovzhodu', 'vzhodu', 'jugovzhodu', 'jugu', 'jugozahodu', 'zahodu', 'severozahodu'][Math.round(azimuth / 45) % 8];
   const skyPalettes = {
     night: ['#07162b', '#102744', '#1c3650', '#2b3e52'],
     dawnBlue: ['#102440', '#294565', '#52647b', '#967887'],
@@ -263,8 +269,8 @@
       scatter.style.opacity = elevation < -13 ? '.008' : String(.025 + nearHorizon * .46);
     }
     clouds.forEach((cloud, index) => {
-      const phase = minute / 1440 * Math.PI * 2 + index * 1.8;
-      const phaseShift = minute / 1440 * (index === 0 ? 28 : -20) + Math.sin(phase) * 2.2;
+      const phase = minute / model.elapsedMinutes * Math.PI * 2 + index * 1.8;
+      const phaseShift = minute / model.elapsedMinutes * (index === 0 ? 28 : -20) + Math.sin(phase) * 2.2;
       const lift = Math.cos(phase) * 1.1;
       cloud.setAttribute('transform', `translate(${phaseShift.toFixed(1)} ${lift.toFixed(1)})`);
       cloud.style.opacity = elevation < -8 ? '.23' : elevation < 0 ? '.48' : '.76';
@@ -287,20 +293,38 @@
       reflection.setAttribute('d', `M${x.toFixed(1)} 332 Q${(x - 9).toFixed(1)} 344 ${x.toFixed(1)} 357`);
       reflection.style.opacity = position.elevation > -0.83 ? String(Math.max(.06, Math.min(.42, (11 - position.elevation) / 28))) : '0';
     }
-    clockOutput.textContent = formatMinute(minute);
-    slider.setAttribute('aria-valuetext', `${formatMinute(minute)} po času v Sloveniji`);
-    if (position.elevation < -0.833) {
-      positionText.textContent = position.elevation < -6
-        ? 'Sonce je pod obzorjem; simulacija prikazuje nočno nebo.'
-        : `Sonce je pod obzorjem, ${Math.abs(position.elevation).toFixed(1)}° pod obzorjem.`;
+    const instant = new Date(activeModel.startMs + minute * 60000);
+    const wallTime = formatMinute(minuteInZone(instant));
+    const zoneText = activeModel.elapsedMinutes === 1440 ? 'po slovenskem času' :
+      new Intl.DateTimeFormat('sl-SI', {timeZone: timezone, timeZoneName: 'shortOffset'})
+        .formatToParts(instant).find(part => part.type === 'timeZoneName')?.value || 'po slovenskem času';
+    clockOutput.textContent = wallTime;
+    root.querySelector('[data-sun-time-note]').textContent = zoneText;
+    slider.setAttribute('aria-valuetext', `${wallTime} ${zoneText}`);
+    const degrees = Math.abs(position.elevation).toFixed(1).replace('.', ',');
+    const bearing = Math.round(position.azimuth) % 360;
+    if (position.elevation < -6) {
+      positionText.textContent = 'Sonce je pod obzorjem. Prikazano je nočno nebo.';
+    } else if (position.elevation < -0.833) {
+      positionText.textContent = `Središče Sonca je ${degrees}° pod obzorjem. ${minute < activeModel.localNoon ? 'Dani se.' : 'Mrači se.'}`;
+    } else if (position.elevation < 0.05) {
+      positionText.textContent = `Sonce je tik ob obzorju, proti ${direction(position.azimuth)} (azimut ${bearing}°).`;
     } else {
-      positionText.textContent = `Sonce je ${position.elevation.toFixed(1)}° nad obzorjem, proti ${direction(position.azimuth)}; azimut ${Math.round(position.azimuth)}°.`;
+      positionText.textContent = `Sonce je ${degrees}° nad obzorjem, proti ${direction(position.azimuth)} (azimut ${bearing}°).`;
     }
   };
+  const cityUrl = () => {
+    const next = new URL(`/soncni-vzhod-in-zahod/${encodeURIComponent(citySelect.value)}/`, window.location.origin);
+    next.searchParams.set('date', requestedDateOrToday(dateInput.value));
+    return next;
+  };
   const updateUrl = (replace = false) => {
-    const city = citySelect.value;
-    const date = dateInput.value;
-    const next = new URL(`/soncni-vzhod-in-zahod/${encodeURIComponent(city)}/?date=${encodeURIComponent(date)}`, window.location.origin);
+    // Keep the address of the guide we actually loaded. A local location
+    // lookup changes only the calculator until someone opens the link.
+    const next = new URL(window.location.href);
+    next.searchParams.set('date', dateInput.value);
+    if (citySelect.value === (routeCity || root.dataset.selectedCity)) next.searchParams.delete('city');
+    else next.searchParams.set('city', citySelect.value);
     if (replace) history.replaceState({ sun: true }, '', next);
     else history.pushState({ sun: true }, '', next);
   };
@@ -315,6 +339,12 @@
     }
     activeModel = compute(dateIso, option);
     const city = option.textContent.trim();
+    const guide = root.querySelector('[data-sun-local-guide]');
+    guide.hidden = citySelect.value === routeCity;
+    if (!guide.hidden) {
+      guide.href = cityUrl().href;
+      guide.textContent = `${city} · odprite krajevni vodnik za izbrani datum`;
+    }
     const coordinateSource = root.querySelector('[data-sun-coordinate-source]');
     if (coordinateSource) {
       coordinateSource.href = option.dataset.coordinateSource;
@@ -331,10 +361,14 @@
       if (activeModel.labels[map[key]]) node.textContent = activeModel.labels[map[key]];
     });
     if (dayCount) dayCount.innerHTML = `${Math.floor(activeModel.dayMinutes / 60)}<small>h</small> ${activeModel.dayMinutes % 60}<small>min svetlobe</small>`;
-    scene.querySelector('#sun-scene-title').textContent = `Pot Sonca za ${city}`;
-    scene.querySelector('#sun-scene-description').textContent = `Izračunana pot Sonca za ${label} v ${city}. Drsnik prikaže položaj Sonca v izbrani slovenski uri.`;
+    scene.querySelector('#sun-scene-title').textContent = `${city} · pot Sonca`;
+    scene.querySelector('#sun-scene-description').textContent = `${city}, ${label}. Z drsnikom izberite uro po slovenskem času in preverite položaj Sonca.`;
     path.setAttribute('d', scenePath(activeModel));
-    if (dateIso === localToday()) slider.value = String(minuteInZone(new Date()));
+    slider.max = String(activeModel.elapsedMinutes - 1);
+    const midClock = minuteInZone(new Date(activeModel.startMs + activeModel.elapsedMinutes * 30000));
+    root.querySelector('[data-sun-midpoint]').textContent = midClock === 720 ? '12.00 · poldne' :
+      `${formatMinute(midClock).replace(':', '.')} · sredina`;
+    if (dateIso === localToday()) slider.value = String(Math.floor((Date.now() - activeModel.startMs) / 60000));
     else slider.value = String(Math.round(activeModel.localNoon));
     paintSun(Number(slider.value));
     if (status) status.textContent = `Izračun posodobljen: ${city}, ${label}.`;
@@ -349,7 +383,7 @@
   };
   const animate = (now) => {
     const progress = Math.min(1, (now - animationStarted) / 22_000);
-    const minute = Math.floor(animationFrom + (1439 - animationFrom) * progress);
+    const minute = Math.floor(animationFrom + (Number(slider.max) - animationFrom) * progress);
     if (now - lastFrame > 70 || progress === 1) {
       lastFrame = now;
       slider.value = String(minute);
@@ -361,7 +395,7 @@
   const startAnimation = () => {
     if (animation) { stopAnimation(); return; }
     animationFrom = Number(slider.value);
-    if (animationFrom >= 1430) animationFrom = 0;
+    if (animationFrom >= Number(slider.max) - 9) animationFrom = 0;
     animationStarted = performance.now();
     lastFrame = 0;
     playButton.dataset.playing = 'true';
@@ -385,7 +419,15 @@
     stopAnimation();
     render({ syncUrl: true });
   });
-  citySelect.addEventListener('change', () => { stopAnimation(); render({ syncUrl: true }); });
+  citySelect.addEventListener('change', () => {
+    stopAnimation();
+    if (citySelect.value === routeCity) return render({syncUrl: true});
+    // The photographs, walk, nearby towns, USNO link and editorial text are
+    // specific to a place. Load that document, retaining the selected date.
+    const next = cityUrl();
+    next.hash = 'izracun';
+    window.location.assign(next.href);
+  });
   dateInput.addEventListener('change', () => { stopAnimation(); render({ syncUrl: true }); });
   slider.addEventListener('input', () => { stopAnimation(); paintSun(Number(slider.value)); });
   playButton.addEventListener('click', startAnimation);
@@ -397,6 +439,7 @@
     render({ syncUrl: true });
   });
   function moveDate(days) {
+    if (!dateInput.reportValidity()) return;
     const { year, month, day } = dateParts(dateInput.value);
     const shifted = new Date(Date.UTC(year, month - 1, day + days, 12));
     const value = asIsoDate(shifted.getUTCFullYear(), shifted.getUTCMonth() + 1, shifted.getUTCDate());
@@ -404,6 +447,8 @@
       dateInput.value = value;
       stopAnimation();
       render({ syncUrl: true });
+    } else if (status) {
+      status.textContent = 'Izberite datum med letoma 1901 in 2099.';
     }
   }
 
@@ -425,7 +470,8 @@
       if (nearest) {
         citySelect.value = nearest.value;
         stopAnimation();
-        render({ syncUrl: true });
+        dateInput.value = requestedDateOrToday(dateInput.value);
+        render();
         status.textContent = `Najbližje mesto s seznama je ${nearest.textContent.trim()} (${Math.round(nearestDistance)} km). Vaših koordinat ne pošiljamo.`;
       }
     }, (error) => {
@@ -434,13 +480,14 @@
     }, { enableHighAccuracy: false, maximumAge: 300_000, timeout: 10_000 });
   });
   root.querySelector('[data-sun-share]')?.addEventListener('click', async (event) => {
-    updateUrl(true);
+    if (!dateInput.reportValidity()) return;
     const button = event.currentTarget;
     try {
-      await navigator.clipboard.writeText(window.location.href);
+      await navigator.clipboard.writeText(cityUrl().href);
       button.textContent = 'Povezava je kopirana';
       status.textContent = 'Povezava do mesta, datuma in izračuna je kopirana.';
     } catch {
+      updateUrl(true);
       button.textContent = 'Povezavo kopirajte iz naslovne vrstice';
       status.textContent = 'Brskalnik ni dovolil kopiranja. Povezavo lahko kopirate iz naslovne vrstice.';
     }
@@ -449,7 +496,8 @@
   window.addEventListener('popstate', () => {
     const current = new URL(window.location.href);
     const city = current.searchParams.get('city') || current.pathname.match(/^\/soncni-vzhod-in-zahod\/([a-z0-9-]+)\/$/)?.[1];
-    if (city && [...citySelect.options].some((option) => option.value === city)) citySelect.value = city;
+    stopAnimation();
+    citySelect.value = [...citySelect.options].some(option => option.value === city) ? city : root.dataset.selectedCity;
     const date = current.searchParams.get('date');
     dateInput.value = requestedDateOrToday(date);
     render();
@@ -466,7 +514,10 @@
         card.hidden = !match;
         if (match) visible += 1;
       });
-      if (cityCount) cityCount.textContent = `${visible} ${visible === 1 ? 'mesto' : 'mest'}`;
+      if (cityCount) {
+        const form = new Intl.PluralRules('sl-SI').select(visible);
+        cityCount.textContent = `${visible} ${({one:'mesto',two:'mesti',few:'mesta',other:'mest'})[form]}`;
+      }
       if (cityEmpty) cityEmpty.hidden = visible !== 0;
     });
   }
