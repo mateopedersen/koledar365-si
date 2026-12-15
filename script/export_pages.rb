@@ -361,12 +361,13 @@ out.join('_headers').write(headers)
 redirect_file=out.join('_redirects')
 redirect_lines=redirect_file.exist? ? redirect_file.readlines.map(&:strip) : []
 redirect_sources=PublicPagePolicy::REDIRECTS.keys.flat_map { |path| [path,path.delete_suffix('/')] }
-redirect_lines.reject! { |line| redirect_sources.include?(line.split.first) || line.split.first == '/favicon.ico' }
+icon_paths=%w[/favicon.ico /apple-touch-icon.png /apple-touch-icon-precomposed.png]
+redirect_lines.reject! { |line| redirect_sources.include?(line.split.first) || icon_paths.include?(line.split.first) }
 PublicPagePolicy::REDIRECTS.each do |source,destination|
  [source,source.delete_suffix('/')].each { |path| redirect_lines << "#{path} #{destination} 301" }
 end
-# Some browsers request the conventional icon before parsing the link element.
-redirect_lines << '/favicon.ico /icon.png 200'
+# Browsers and home-screen shortcuts may request these before parsing the HTML.
+icon_paths.each { |source| redirect_lines << "#{source} /icon.png 200" }
 redirect_file.write(redirect_lines.join("\n")+"\n")
 AdvertisingRoutes.generate(root: Rails.root, output: out, enabled: AdvertisingConfig.enabled?, existing_routes: ['/vreme/*','/horoskop/*','/city-detect*','/koledar-z-imenom','/koledar-z-imenom/*','/imena','/imena/*','/godovi','/godovi/*','/free/names','/free/names/*','/free/search.json','/sitemap-names.xml','/sitemap.xml','/sitemap-pages.xml','/robots.txt'])
 # Re-materialize after all page and asset transforms so the final static tree
