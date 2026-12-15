@@ -25,7 +25,8 @@ test('cookie consent appears without advertising before the main script loads', 
     const notice = page.locator('#storage-notice');
     await expect(notice).toBeVisible();
     await expect(notice.getByRole('link', { name: 'Politika piškotkov' })).toHaveAttribute('href', '/piskotki/');
-    await expect(notice.locator('button')).toHaveCount(3);
+    await expect(notice.locator('button')).toHaveCount(4);
+    await expect(notice.getByRole('button', { name: 'Dovoli analitiko', exact: true })).toBeVisible();
     await expect(page.locator('[data-advertising-stage], [data-sponsored-link]')).toHaveCount(0);
 
     const layout = await notice.evaluate(bar => {
@@ -40,9 +41,10 @@ test('cookie consent appears without advertising before the main script loads', 
       expect((await button.boundingBox()).height).toBeGreaterThanOrEqual(44);
     }
 
-    await notice.getByRole('button', { name: 'Zapri obvestilo', exact: true }).click();
+    await notice.getByRole('button', { name: 'Brez analitike', exact: true }).click();
     await expect(notice).toBeHidden();
     expect(await page.evaluate(() => localStorage.getItem('k365.consent'))).toBeNull();
+    expect(await page.evaluate(() => JSON.parse(localStorage.getItem('k365.analytics-consent')).allowed)).toBe(false);
     const acknowledgement = await page.evaluate(key => JSON.parse(localStorage.getItem(key)), noticeKey);
     expect(acknowledgement.expiresAt - acknowledgement.savedAt).toBe(180 * 86400000);
   } finally {
@@ -65,6 +67,7 @@ test('closing this page and allowing the city are separate actions', async ({ pa
   await notice.getByRole('button', { name: 'Zapri obvestilo na tej strani' }).click();
   await expect(notice).toBeHidden();
   expect(await page.evaluate(key => localStorage.getItem(key), noticeKey)).toBeNull();
+  expect(await page.evaluate(() => localStorage.getItem('k365.analytics-consent'))).toBeNull();
   await page.reload();
   await expect(notice).toBeVisible();
   await notice.getByRole('button', { name: 'Zapri obvestilo na tej strani' }).click();
@@ -115,4 +118,78 @@ test('analytics consent loads the Google tag through the production security pol
   await dialog.getByRole('button', { name: 'Shrani nastavitve' }).click();
   await expect.poll(() => page.evaluate(() => window.k365GoogleTagLoaded)).toBe(true);
   expect(violations).toEqual([]);
+});
+
+test('one explicit choice starts one page view and leaves city settings alone', async ({ page }) => {
+  await page.addInitScript(key => {
+    if (sessionStorage.getItem('quick-choice-setup')) return;
+    sessionStorage.setItem('quick-choice-setup', 'done');
+    localStorage.removeItem(key);
+    localStorage.removeItem('k365.consent');
+    localStorage.setItem('k365.personal.v1', JSON.stringify({ notes: { test: 'ostane' } }));
+  }, noticeKey);
+  let loads = 0;
+  await page.route('https://www.googletagmanager.com/gtag/js?*', route => {
+    loads += 1;
+    return route.fulfill({ contentType: 'application/javascript', body: 'window.k365GoogleTagLoaded = true;' });
+  });
+  const pageviews = () => page.evaluate(() => (window.dataLayer || []).filter(entry =>
+    (entry[0] === 'config' && entry[2].send_page_view) || (entry[0] === 'event' && entry[1] === 'page_view')
+  ).map(entry => entry[2].page_location));
+  await page.goto('/piskotki/?filter=private#info');
+  const notice = page.locator('#storage-notice');
+  await expect(notice).toBeVisible();
+  expect(loads).toBe(0);
+  await notice.getByRole('button', { name: 'Dovoli analitiko', exact: true }).click();
+  await expect(notice).toBeHidden();
+  await expect.poll(() => page.evaluate(() => window.k365GoogleTagLoaded)).toBe(true);
+  expect(await pageviews()).toEqual([new URL(page.url()).origin + '/piskotki/']);
+  expect(await page.evaluate(() => localStorage.getItem('k365.consent'))).toBeNull();
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('k365.analytics-consent')).allowed)).toBe(true);
+
+  const edit = page.locator('main [data-cookie-open]').first();
+  const dialog = page.getByRole('dialog', { name: 'Nastavitve zasebnosti' });
+  const choice = dialog.getByRole('checkbox', { name: 'Dovoli analitiko obiskov' });
+  const save = dialog.getByRole('button', { name: 'Shrani nastavitve' });
+  await edit.click();
+  await expect(choice).toBeChecked();
+  await save.click();
+  expect(await pageviews()).toHaveLength(1);
+  await page.reload();
+  await expect(notice).toBeHidden();
+  await expect.poll(() => page.evaluate(() => window.k365GoogleTagLoaded)).toBe(true);
+  expect(await pageviews()).toHaveLength(1);
+  await edit.click();
+  await choice.uncheck();
+  await save.click();
+  expect(await page.evaluate(() => window['ga-disable-' + document.querySelector('#cookie-preferences-runtime').dataset.ga4MeasurementId])).toBe(true);
+  expect(await pageviews()).toHaveLength(1);
+  await page.reload();
+  await expect(notice).toBeHidden();
+  expect(await pageviews()).toHaveLength(0);
+  expect(loads).toBe(2);
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('k365.personal.v1')).notes.test)).toBe('ostane');
+});
+
+test('blocked storage keeps analytics off and does not break the notice', async ({ page }) => {
+  await page.addInitScript(() => {
+    const blocked = () => { throw new DOMException('Storage unavailable', 'SecurityError'); };
+    Object.defineProperty(window, 'localStorage', { get: blocked });
+    Object.defineProperty(document, 'cookie', { get: blocked, set: blocked });
+  });
+  let attempts = 0;
+  await page.route('https://www.googletagmanager.com/**', route => {
+    attempts += 1;
+    return route.abort();
+  });
+  await page.goto('/piskotki/');
+  const notice = page.locator('#storage-notice');
+  await notice.getByRole('button', { name: 'Dovoli analitiko', exact: true }).click();
+  const dialog = page.getByRole('dialog', { name: 'Nastavitve zasebnosti' });
+  await expect(dialog.getByRole('status')).toContainText('Analitika ostaja izklopljena.');
+  await expect(dialog.getByRole('checkbox', { name: 'Dovoli analitiko obiskov' })).not.toBeChecked();
+  await dialog.getByRole('button', { name: 'Prekliči' }).click();
+  await notice.getByRole('button', { name: 'Zapri obvestilo na tej strani' }).click();
+  await expect(notice).toBeHidden();
+  expect(attempts).toBe(0);
 });

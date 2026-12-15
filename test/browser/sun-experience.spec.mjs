@@ -96,7 +96,7 @@ test('the mobile privacy choice stays a compact, usable bottom ribbon',async({pa
   return{height:bar.height,choices,settingsVisible:Boolean(settings?.width&&settings?.height)};
  });
  expect(layout.height).toBeLessThanOrEqual(225);
- expect(layout.choices).toHaveLength(4);
+ expect(layout.choices).toHaveLength(5);
  expect(layout.settingsVisible).toBe(true);
  expect(layout.choices.every(choice=>choice.visible&&choice.inside)).toBe(true);
  await chooseNecessaryCookies(page);

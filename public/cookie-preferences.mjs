@@ -56,17 +56,23 @@ function analyticsChoice() {
 }
 
 function removeAnalyticsCookies() {
-  const names = document.cookie.split(';').map(item => item.trim().split('=')[0])
-    .filter(name => name === '_ga' || name.startsWith('_ga_'));
-  for (const name of names) {
-    document.cookie = `${name}=; Max-Age=0; path=/; SameSite=Lax; Secure`;
-    document.cookie = `${name}=; Max-Age=0; path=/; domain=.koledar365.si; SameSite=Lax; Secure`;
+  try {
+    const names = document.cookie.split(';').map(item => item.trim().split('=')[0])
+      .filter(name => name === '_ga' || name.startsWith('_ga_'));
+    for (const name of names) {
+      document.cookie = `${name}=; Max-Age=0; path=/; SameSite=Lax; Secure`;
+      document.cookie = `${name}=; Max-Age=0; path=/; domain=.koledar365.si; SameSite=Lax; Secure`;
+    }
+  } catch {
+    // Some private browsing contexts deny cookie access altogether.
   }
 }
 
 function applyAnalyticsConsent(allowed) {
   if (!validMeasurementId) return;
   const disableKey = `ga-disable-${measurementId}`;
+  const wasAllowed = window[disableKey] === false;
+  if (tagStarted && allowed === wasAllowed) return;
   if (!allowed) {
     window[disableKey] = true;
     if (tagStarted && window.gtag) {
@@ -106,11 +112,12 @@ function applyAnalyticsConsent(allowed) {
     document.head.append(script);
     tagStarted = true;
   } else {
+    // The initial config already counted this document. Saving preferences
+    // or restoring a background tab must not report another page view.
     window.gtag('consent', 'update', {
       analytics_storage: 'granted', ad_storage: 'denied',
       ad_user_data: 'denied', ad_personalization: 'denied',
     });
-    window.gtag('event', 'page_view', analyticsPageInfo());
   }
 }
 
@@ -162,7 +169,7 @@ function updateClearance() {
 }
 
 function updateNotice() {
-  notice.hidden = closedOnPage || noticeAcknowledged() || Boolean(cityChoice());
+  notice.hidden = closedOnPage || noticeAcknowledged() || Boolean(cityChoice()) || Boolean(analyticsChoice());
   updateClearance();
 }
 
@@ -171,11 +178,25 @@ function dismissNotice() {
   updateNotice();
 }
 
-notice.querySelector('[data-storage-dismiss]').addEventListener('click', () => {
+function acknowledgeNotice() {
   const savedAt = Date.now();
   save(noticeKey, { version: 1, savedAt, expiresAt: savedAt + lifetime });
   dismissNotice();
-});
+}
+
+// A quick analytics decision must never change the separate city preference.
+notice.querySelector('[data-storage-dismiss]:not([data-analytics-choice])')?.addEventListener('click', acknowledgeNotice);
+for (const button of notice.querySelectorAll('[data-analytics-choice]')) {
+  button.addEventListener('click', () => {
+    if (chooseAnalytics(button.dataset.analyticsChoice === 'allow')) {
+      acknowledgeNotice();
+      return;
+    }
+    notice.querySelector('[data-cookie-open]').click();
+    status.textContent = 'Izbire ni mogoče shraniti v tem brskalniku. Analitika ostaja izklopljena.';
+    status.hidden = false;
+  });
+}
 notice.querySelector('[data-storage-close]').addEventListener('click', dismissNotice);
 notice.addEventListener('keydown', event => {
   if (event.key === 'Escape') dismissNotice();
@@ -206,8 +227,13 @@ document.addEventListener('click', event => {
 });
 
 window.addEventListener('storage', event => {
-  if ([noticeKey, cityConsentKey, null].includes(event.key)) updateNotice();
+  if ([noticeKey, cityConsentKey, analyticsConsentKey, null].includes(event.key)) updateNotice();
   if ([analyticsConsentKey, null].includes(event.key)) applyAnalyticsConsent(analyticsChoice()?.allowed === true);
+});
+window.addEventListener('pageshow', event => {
+  if (!event.persisted) return;
+  applyAnalyticsConsent(analyticsChoice()?.allowed === true);
+  updateNotice();
 });
 new ResizeObserver(updateClearance).observe(notice);
 window.addEventListener('resize', updateClearance);

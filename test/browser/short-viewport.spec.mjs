@@ -95,7 +95,7 @@ test('the first-visit notice and tools can both be used on a landscape phone', a
   await panel.getByRole('searchbox').fill('datumski kalkulator');
   await expect(panel.getByRole('link', { name: /Datumski kalkulator/ })).toBeVisible();
   await panel.getByRole('button', { name: 'Zapri meni orodij' }).click();
-  await notice.getByRole('button', { name: 'Zapri obvestilo', exact: true }).click();
+  await notice.getByRole('button', { name: 'Brez analitike', exact: true }).click();
   await expect(notice).toBeHidden();
 });
 
