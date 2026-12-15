@@ -1,5 +1,6 @@
 require 'fileutils'
 require 'set'
+require 'uri'
 
 module SocialCardPaths
   # A fresh database can give an unchanged page a new updated_at and PNG key.
@@ -18,11 +19,17 @@ module SocialCardPaths
       next unless previous
 
       stable = previous.relative_path_from(site).to_s
+      source_url = "https://koledar365.si/#{name}"
+      stable_url = "https://koledar365.si/#{stable}"
+      encoded_source = URI.encode_www_form_component(source_url)
+      encoded_stable = URI.encode_www_form_component(stable_url)
       files.each do |file|
         html = File.binread(file)
-        unless html.gsub!("https://koledar365.si/#{name}", "https://koledar365.si/#{stable}")
+        unless html.gsub!(source_url, stable_url)
           raise "Missing social card reference in #{file}"
         end
+        # Pinterest embeds this same URL in the media query parameter.
+        html.gsub!(encoded_source, encoded_stable)
         File.binwrite(file, html)
       end
       keep.delete(name)

@@ -27,6 +27,18 @@ class SocialCardPathsTest < Minitest::Test
     [@html, @copy].each { |file| assert_equal @original.gsub(@new, @old), file.binread }
   end
 
+  def test_pinterest_media_uses_the_same_stable_png_as_the_page_metadata
+    @dir.join(@old).binwrite('current')
+    address = 'https%3A%2F%2Fkoledar365.si%2Fdruzabno%2Fpages%2F1%2F'
+    pin = %(<a href="https://www.pinterest.com/pin/create/button/?url=https%3A%2F%2Fkoledar365.si%2F&amp;media=#{address}22222222222222222222.png&amp;description=Koledar">Pinterest</a>)
+    [@html, @copy].each { |file| file.binwrite(@original + pin) }
+
+    assert_equal Set[@old], SocialCardPaths.reuse_identical(@dir, @documents)
+    [@html, @copy].each do |file|
+      assert_equal @original.gsub(@new, @old) + pin.sub(File.basename(@new), File.basename(@old)), file.binread
+    end
+  end
+
   def test_changed_card_and_different_page_are_not_reused
     @dir.join(@old).binwrite('previous')
     other = @dir.join(@old.sub('pages/1/', 'pages/2/'))
