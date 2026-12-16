@@ -12,5 +12,6 @@ class CitiesController < ApplicationController
     @title='Fotografije in licence';@description='Avtorji, izvirniki in licence fotografij iz vodnikov, vrtnin, praznikov, slovenskih običajev in mest. Tukaj so tudi viri vremenskih podatkov.';@canonical='/fotografije-in-licence/'
     @cities=CityCatalog.all
     @holiday_photos=HolidayPhotoCatalog.all.select { |photo|photo['reviewed']==true }
+    @school_photos = JSON.parse(Rails.root.join('public/school/data.json').read).fetch('photos')
   end
 end

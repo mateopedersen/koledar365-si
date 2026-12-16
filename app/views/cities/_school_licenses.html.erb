@@ -1,0 +1,24 @@
+<section class="panel prose" id="fotografije-solskih-pocitnic">
+  <h2>Šolske počitnice v Sloveniji</h2>
+  <p>Fotografije Bleda, Završnice, Ljubljane, Pohorja, Kranjske Gore, Golice in Pirana spremljajo <a href="/solske-pocitnice/">koledar šolskih počitnic</a>. Pri vsaki je naveden izvirnik. Spletne različice v formatu WebP ohranjajo licenco izvirnika.</p>
+</section>
+<div class="photo-license-grid school-photo-licenses">
+  <% @school_photos.each do |key, photo| %>
+    <article class="panel photo-license" id="pocitnice-foto-<%= key %>">
+      <img src="<%= photo.fetch('display_path') %>" srcset="<%= photo.fetch('srcset') %>" sizes="(max-width: 560px) 90vw, 320px" width="<%= photo.fetch('width') %>" height="<%= photo.fetch('height') %>" alt="<%= photo.fetch('alt') %>" loading="lazy" decoding="async">
+      <h2><%= photo.fetch('alt') %></h2>
+      <dl>
+        <dt>Izvirnik</dt><dd><%= photo.fetch('title') %></dd>
+        <dt>Avtor</dt><dd><%= photo.fetch('author') %></dd>
+        <dt>Licenca oziroma pravni status</dt>
+        <dd><% if photo['licenseUrl'].present? %>
+          <%= image_reference_link(ImageRights.license_label(photo.fetch('license')), photo.fetch('licenseUrl')) %>
+        <% else %>
+          <%= ImageRights.license_label(photo.fetch('license')) %>
+        <% end %></dd>
+        <dt>Prilagoditev za prikaz</dt><dd><%= photo.fetch('changes') %></dd>
+      </dl>
+      <%= image_reference_link('Izvirna fotografija in podatki o avtorstvu', photo.fetch('source')) %>
+    </article>
+  <% end %>
+</div>

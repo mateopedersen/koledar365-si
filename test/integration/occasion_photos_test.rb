@@ -1,6 +1,43 @@
 require 'test_helper'
 
 class OccasionPhotosTest < ActionDispatch::IntegrationTest
+  test 'unconfirmed school years keep noindex and show different licensed locations without making up dates' do
+    photos = JSON.parse(Rails.root.join('public/school/data.json').read).fetch('photos')
+    %w[autumn winterEast spring summer].each_with_index do |season, offset|
+      year = 2027 + offset
+      get "/solske-pocitnice/#{year}-#{year + 1}/"
+      assert_response :success
+      assert_select 'meta[name=robots][content*="noindex"]'
+      assert_select '.school-page[data-held="true"]' do
+        assert_select 'h1', count: 1
+        assert_select '.sp-hero-art img[src=?][alt=?]', photos[season]['display_path'], photos[season]['alt']
+        assert_select 'a[href=?]', "/fotografije-in-licence/#pocitnice-foto-#{season}"
+        assert_select '[data-break-id]', count: 0
+      end
+    end
+  end
+
+  test 'school holidays share all seven local photographs with the license register' do
+    photos = JSON.parse(Rails.root.join('public/school/data.json').read).fetch('photos')
+    get '/solske-pocitnice/'
+    assert_response :success
+    assert_select 'a[href="/fotografije-in-licence/#fotografije-solskih-pocitnic"]'
+    get '/fotografije-in-licence/'
+    assert_response :success
+    assert_select '#fotografije-solskih-pocitnic', count: 1
+    assert_select '.photo-license-nav a[href="#fotografije-solskih-pocitnic"]', count: 1
+    assert_select '.school-photo-licenses article', count: photos.size
+    photos.each do |key, photo|
+      assert_select "#pocitnice-foto-#{key}", count: 1 do
+        assert_select 'img[src=?][alt=?]', photo.fetch('display_path'), photo.fetch('alt')
+        assert_select 'dd', text: photo.fetch('author')
+        assert_select 'dd', text: ImageRights.license_label(photo.fetch('license'))
+        assert_select 'a[href=?]', photo.fetch('source')
+        assert_select 'a[href=?]', photo['licenseUrl'] if photo['licenseUrl'].present?
+      end
+    end
+  end
+
   test 'dated examples use a local photo with a license, a working guide and responsive variants' do
     photos = HolidayPhotoCatalog.all
     assert_equal photos.size, photos.map { |photo| photo.fetch('slug') }.uniq.size
