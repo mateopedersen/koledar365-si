@@ -1,17 +1,18 @@
 {
-  "checked_at": "2026-12-15T17:54:13.609264+00:00",
+  "checked_at": "2026-12-16T09:41:10.618517+00:00",
   "mode": "static",
   "passed": true,
-  "html_files": 839,
-  "indexable_pages": 528,
-  "sitemap_urls": 528,
-  "reachable_public_pages": 528,
+  "html_files": 841,
+  "indexable_pages": 529,
+  "sitemap_urls": 529,
+  "reachable_public_pages": 529,
   "noindex_pages": [
     "/400.html",
     "/404.html",
     "/406-unsupported-browser.html",
     "/422.html",
     "/500.html",
+    "/fotografije-in-licence/",
     "/free/views/home/2026-01-day.html",
     "/free/views/home/2026-01-list.html",
     "/free/views/home/2026-01-month.html",
@@ -379,6 +380,15 @@
       "content_characters": 6978
     },
     {
+      "path": "/blog/dan-zastave-ljubljana-geoss/",
+      "indexable": true,
+      "canonical": [
+        "https://koledar365.si/blog/dan-zastave-ljubljana-geoss/"
+      ],
+      "title": "Dan slovenske zastave 2027. Na Wolfovo ali na Slivno? | Koledar365",
+      "content_characters": 6036
+    },
+    {
       "path": "/blog/delovne-ure-zmogljivost-ekipe/",
       "indexable": true,
       "canonical": [
@@ -421,7 +431,7 @@
         "https://koledar365.si/blog/"
       ],
       "title": "Vodniki za koledar in načrtovanje | Koledar365",
-      "content_characters": 5935
+      "content_characters": 6337
     },
     {
       "path": "/blog/izpitni-roki-koledar-ucenja/",
@@ -557,6 +567,15 @@
       ],
       "title": "Stenski koledar za dom: izbira postavitve in tisk | Koledar365",
       "content_characters": 6901
+    },
+    {
+      "path": "/blog/ta-veseli-dan-kulture-obisk-muzeja/",
+      "indexable": true,
+      "canonical": [
+        "https://koledar365.si/blog/ta-veseli-dan-kulture-obisk-muzeja/"
+      ],
+      "title": "Ta veseli dan kulture 2027. Kdaj na ogled muzeja? | Koledar365",
+      "content_characters": 6018
     },
     {
       "path": "/blog/tedenski-koledar-pregled-v-30-minutah/",
@@ -1114,7 +1133,7 @@
         "https://koledar365.si/dnevi-za-zastavo/"
       ],
       "title": "Dnevi za izobešanje slovenske zastave 2027–2030 | Koledar365",
-      "content_characters": 6782
+      "content_characters": 7099
     },
     {
       "path": "/dnevni-planer/",
@@ -1559,12 +1578,12 @@
     },
     {
       "path": "/fotografije-in-licence/",
-      "indexable": true,
+      "indexable": false,
       "canonical": [
         "https://koledar365.si/fotografije-in-licence/"
       ],
       "title": "Fotografije in licence | Koledar365",
-      "content_characters": 48842
+      "content_characters": 73763
     },
     {
       "path": "/free/views/home/2026-01-day.html",
@@ -1573,7 +1592,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5780
+      "content_characters": 5779
     },
     {
       "path": "/free/views/home/2026-01-list.html",
@@ -1582,7 +1601,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5819
+      "content_characters": 5818
     },
     {
       "path": "/free/views/home/2026-01-month.html",
@@ -1591,7 +1610,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5994
+      "content_characters": 5993
     },
     {
       "path": "/free/views/home/2026-01-week.html",
@@ -1600,7 +1619,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5824
+      "content_characters": 5823
     },
     {
       "path": "/free/views/home/2026-01-year.html",
@@ -1609,7 +1628,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 7627
+      "content_characters": 7626
     },
     {
       "path": "/free/views/home/2026-02-day.html",
@@ -1618,7 +1637,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5772
+      "content_characters": 5771
     },
     {
       "path": "/free/views/home/2026-02-list.html",
@@ -1627,7 +1646,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5824
+      "content_characters": 5823
     },
     {
       "path": "/free/views/home/2026-02-month.html",
@@ -1636,7 +1655,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 6015
+      "content_characters": 6014
     },
     {
       "path": "/free/views/home/2026-02-week.html",
@@ -1645,7 +1664,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5844
+      "content_characters": 5843
     },
     {
       "path": "/free/views/home/2026-02-year.html",
@@ -1654,7 +1673,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 7629
+      "content_characters": 7628
     },
     {
       "path": "/free/views/home/2026-03-day.html",
@@ -1663,7 +1682,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5770
+      "content_characters": 5769
     },
     {
       "path": "/free/views/home/2026-03-list.html",
@@ -1672,7 +1691,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5764
+      "content_characters": 5763
     },
     {
       "path": "/free/views/home/2026-03-month.html",
@@ -1681,7 +1700,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 6040
+      "content_characters": 6039
     },
     {
       "path": "/free/views/home/2026-03-week.html",
@@ -1690,7 +1709,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5842
+      "content_characters": 5841
     },
     {
       "path": "/free/views/home/2026-03-year.html",
@@ -1699,7 +1718,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 7627
+      "content_characters": 7626
     },
     {
       "path": "/free/views/home/2026-04-day.html",
@@ -1708,7 +1727,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5769
+      "content_characters": 5768
     },
     {
       "path": "/free/views/home/2026-04-list.html",
@@ -1717,7 +1736,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5948
+      "content_characters": 5947
     },
     {
       "path": "/free/views/home/2026-04-month.html",
@@ -1726,7 +1745,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 6141
+      "content_characters": 6140
     },
     {
       "path": "/free/views/home/2026-04-week.html",
@@ -1735,7 +1754,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5886
+      "content_characters": 5885
     },
     {
       "path": "/free/views/home/2026-04-year.html",
@@ -1744,7 +1763,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 7628
+      "content_characters": 7627
     },
     {
       "path": "/free/views/home/2026-05-day.html",
@@ -1753,7 +1772,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5781
+      "content_characters": 5780
     },
     {
       "path": "/free/views/home/2026-05-list.html",
@@ -1762,7 +1781,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5871
+      "content_characters": 5870
     },
     {
       "path": "/free/views/home/2026-05-month.html",
@@ -1771,7 +1790,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 6071
+      "content_characters": 6070
     },
     {
       "path": "/free/views/home/2026-05-week.html",
@@ -1780,7 +1799,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5894
+      "content_characters": 5893
     },
     {
       "path": "/free/views/home/2026-05-year.html",
@@ -1789,7 +1808,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 7627
+      "content_characters": 7626
     },
     {
       "path": "/free/views/home/2026-06-day.html",
@@ -1798,7 +1817,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5775
+      "content_characters": 5774
     },
     {
       "path": "/free/views/home/2026-06-list.html",
@@ -1807,7 +1826,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5795
+      "content_characters": 5794
     },
     {
       "path": "/free/views/home/2026-06-month.html",
@@ -1816,7 +1835,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5988
+      "content_characters": 5987
     },
     {
       "path": "/free/views/home/2026-06-week.html",
@@ -1825,7 +1844,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5839
+      "content_characters": 5838
     },
     {
       "path": "/free/views/home/2026-06-year.html",
@@ -1834,7 +1853,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 7629
+      "content_characters": 7628
     },
     {
       "path": "/free/views/home/2026-07-day.html",
@@ -1843,7 +1862,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5770
+      "content_characters": 5769
     },
     {
       "path": "/free/views/home/2026-07-list.html",
@@ -1852,7 +1871,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5766
+      "content_characters": 5765
     },
     {
       "path": "/free/views/home/2026-07-month.html",
@@ -1861,7 +1880,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5969
+      "content_characters": 5968
     },
     {
       "path": "/free/views/home/2026-07-week.html",
@@ -1870,7 +1889,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5841
+      "content_characters": 5840
     },
     {
       "path": "/free/views/home/2026-07-year.html",
@@ -1879,7 +1898,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 7629
+      "content_characters": 7628
     },
     {
       "path": "/free/views/home/2026-08-day.html",
@@ -1888,7 +1907,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5772
+      "content_characters": 5771
     },
     {
       "path": "/free/views/home/2026-08-list.html",
@@ -1897,7 +1916,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5802
+      "content_characters": 5801
     },
     {
       "path": "/free/views/home/2026-08-month.html",
@@ -1906,7 +1925,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 6019
+      "content_characters": 6018
     },
     {
       "path": "/free/views/home/2026-08-week.html",
@@ -1915,7 +1934,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5845
+      "content_characters": 5844
     },
     {
       "path": "/free/views/home/2026-08-year.html",
@@ -1924,7 +1943,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 7630
+      "content_characters": 7629
     },
     {
       "path": "/free/views/home/2026-09-day.html",
@@ -1933,7 +1952,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5774
+      "content_characters": 5773
     },
     {
       "path": "/free/views/home/2026-09-list.html",
@@ -1942,7 +1961,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5774
+      "content_characters": 5773
     },
     {
       "path": "/free/views/home/2026-09-month.html",
@@ -1951,7 +1970,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5975
+      "content_characters": 5974
     },
     {
       "path": "/free/views/home/2026-09-week.html",
@@ -1960,7 +1979,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5844
+      "content_characters": 5843
     },
     {
       "path": "/free/views/home/2026-09-year.html",
@@ -1969,7 +1988,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 7633
+      "content_characters": 7632
     },
     {
       "path": "/free/views/home/2026-10-day.html",
@@ -1978,7 +1997,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5774
+      "content_characters": 5773
     },
     {
       "path": "/free/views/home/2026-10-list.html",
@@ -1987,7 +2006,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5799
+      "content_characters": 5798
     },
     {
       "path": "/free/views/home/2026-10-month.html",
@@ -1996,7 +2015,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 6024
+      "content_characters": 6023
     },
     {
       "path": "/free/views/home/2026-10-week.html",
@@ -2005,7 +2024,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5844
+      "content_characters": 5843
     },
     {
       "path": "/free/views/home/2026-10-year.html",
@@ -2014,7 +2033,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 7631
+      "content_characters": 7630
     },
     {
       "path": "/free/views/home/2026-11-day.html",
@@ -2023,7 +2042,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5796
+      "content_characters": 5795
     },
     {
       "path": "/free/views/home/2026-11-list.html",
@@ -2032,7 +2051,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5807
+      "content_characters": 5806
     },
     {
       "path": "/free/views/home/2026-11-month.html",
@@ -2041,7 +2060,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 6045
+      "content_characters": 6044
     },
     {
       "path": "/free/views/home/2026-11-week.html",
@@ -2050,7 +2069,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5885
+      "content_characters": 5884
     },
     {
       "path": "/free/views/home/2026-11-year.html",
@@ -2059,7 +2078,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 7632
+      "content_characters": 7631
     },
     {
       "path": "/free/views/home/2026-12-day.html",
@@ -2068,7 +2087,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5773
+      "content_characters": 5772
     },
     {
       "path": "/free/views/home/2026-12-list.html",
@@ -2077,7 +2096,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5842
+      "content_characters": 5841
     },
     {
       "path": "/free/views/home/2026-12-month.html",
@@ -2086,7 +2105,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 6053
+      "content_characters": 6052
     },
     {
       "path": "/free/views/home/2026-12-week.html",
@@ -2095,7 +2114,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5843
+      "content_characters": 5842
     },
     {
       "path": "/free/views/home/2026-12-year.html",
@@ -2104,7 +2123,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 7632
+      "content_characters": 7631
     },
     {
       "path": "/free/views/home/2027-01-day.html",
@@ -2113,7 +2132,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5779
+      "content_characters": 5778
     },
     {
       "path": "/free/views/home/2027-01-list.html",
@@ -2122,7 +2141,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5819
+      "content_characters": 5818
     },
     {
       "path": "/free/views/home/2027-01-month.html",
@@ -2131,7 +2150,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5997
+      "content_characters": 5996
     },
     {
       "path": "/free/views/home/2027-01-week.html",
@@ -2140,7 +2159,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5862
+      "content_characters": 5861
     },
     {
       "path": "/free/views/home/2027-01-year.html",
@@ -2149,7 +2168,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 7587
+      "content_characters": 7586
     },
     {
       "path": "/free/views/home/2027-02-day.html",
@@ -2158,7 +2177,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5775
+      "content_characters": 5774
     },
     {
       "path": "/free/views/home/2027-02-list.html",
@@ -2167,7 +2186,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5827
+      "content_characters": 5826
     },
     {
       "path": "/free/views/home/2027-02-month.html",
@@ -2176,7 +2195,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5993
+      "content_characters": 5992
     },
     {
       "path": "/free/views/home/2027-02-week.html",
@@ -2185,7 +2204,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5838
+      "content_characters": 5837
     },
     {
       "path": "/free/views/home/2027-02-year.html",
@@ -2194,7 +2213,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 7588
+      "content_characters": 7587
     },
     {
       "path": "/free/views/home/2027-03-day.html",
@@ -2203,7 +2222,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5773
+      "content_characters": 5772
     },
     {
       "path": "/free/views/home/2027-03-list.html",
@@ -2212,7 +2231,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5846
+      "content_characters": 5845
     },
     {
       "path": "/free/views/home/2027-03-month.html",
@@ -2221,7 +2240,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 6021
+      "content_characters": 6020
     },
     {
       "path": "/free/views/home/2027-03-week.html",
@@ -2230,7 +2249,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5836
+      "content_characters": 5835
     },
     {
       "path": "/free/views/home/2027-03-year.html",
@@ -2239,7 +2258,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 7586
+      "content_characters": 7585
     },
     {
       "path": "/free/views/home/2027-04-day.html",
@@ -2248,7 +2267,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5771
+      "content_characters": 5770
     },
     {
       "path": "/free/views/home/2027-04-list.html",
@@ -2257,7 +2276,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5804
+      "content_characters": 5803
     },
     {
       "path": "/free/views/home/2027-04-month.html",
@@ -2266,7 +2285,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 6066
+      "content_characters": 6065
     },
     {
       "path": "/free/views/home/2027-04-week.html",
@@ -2275,7 +2294,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5864
+      "content_characters": 5863
     },
     {
       "path": "/free/views/home/2027-04-year.html",
@@ -2284,7 +2303,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 7587
+      "content_characters": 7586
     },
     {
       "path": "/free/views/home/2027-05-day.html",
@@ -2293,7 +2312,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5782
+      "content_characters": 5781
     },
     {
       "path": "/free/views/home/2027-05-list.html",
@@ -2302,7 +2321,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5873
+      "content_characters": 5872
     },
     {
       "path": "/free/views/home/2027-05-month.html",
@@ -2311,7 +2330,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 6089
+      "content_characters": 6088
     },
     {
       "path": "/free/views/home/2027-05-week.html",
@@ -2320,7 +2339,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5895
+      "content_characters": 5894
     },
     {
       "path": "/free/views/home/2027-05-year.html",
@@ -2329,7 +2348,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 7586
+      "content_characters": 7585
     },
     {
       "path": "/free/views/home/2027-06-day.html",
@@ -2338,7 +2357,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5770
+      "content_characters": 5769
     },
     {
       "path": "/free/views/home/2027-06-list.html",
@@ -2347,7 +2366,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5793
+      "content_characters": 5792
     },
     {
       "path": "/free/views/home/2027-06-month.html",
@@ -2356,7 +2375,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5989
+      "content_characters": 5988
     },
     {
       "path": "/free/views/home/2027-06-week.html",
@@ -2365,7 +2384,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5840
+      "content_characters": 5839
     },
     {
       "path": "/free/views/home/2027-06-year.html",
@@ -2374,7 +2393,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 7588
+      "content_characters": 7587
     },
     {
       "path": "/free/views/home/2027-07-day.html",
@@ -2383,7 +2402,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5772
+      "content_characters": 5771
     },
     {
       "path": "/free/views/home/2027-07-list.html",
@@ -2392,7 +2411,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5766
+      "content_characters": 5765
     },
     {
       "path": "/free/views/home/2027-07-month.html",
@@ -2401,7 +2420,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5970
+      "content_characters": 5969
     },
     {
       "path": "/free/views/home/2027-07-week.html",
@@ -2410,7 +2429,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5842
+      "content_characters": 5841
     },
     {
       "path": "/free/views/home/2027-07-year.html",
@@ -2419,7 +2438,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 7588
+      "content_characters": 7587
     },
     {
       "path": "/free/views/home/2027-08-day.html",
@@ -2428,7 +2447,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5773
+      "content_characters": 5772
     },
     {
       "path": "/free/views/home/2027-08-list.html",
@@ -2437,7 +2456,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5803
+      "content_characters": 5802
     },
     {
       "path": "/free/views/home/2027-08-month.html",
@@ -2446,7 +2465,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 6020
+      "content_characters": 6019
     },
     {
       "path": "/free/views/home/2027-08-week.html",
@@ -2455,7 +2474,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5846
+      "content_characters": 5845
     },
     {
       "path": "/free/views/home/2027-08-year.html",
@@ -2464,7 +2483,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 7589
+      "content_characters": 7588
     },
     {
       "path": "/free/views/home/2027-09-day.html",
@@ -2473,7 +2492,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5774
+      "content_characters": 5773
     },
     {
       "path": "/free/views/home/2027-09-list.html",
@@ -2482,7 +2501,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5774
+      "content_characters": 5773
     },
     {
       "path": "/free/views/home/2027-09-month.html",
@@ -2491,7 +2510,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5976
+      "content_characters": 5975
     },
     {
       "path": "/free/views/home/2027-09-week.html",
@@ -2500,7 +2519,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5845
+      "content_characters": 5844
     },
     {
       "path": "/free/views/home/2027-09-year.html",
@@ -2509,7 +2528,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 7592
+      "content_characters": 7591
     },
     {
       "path": "/free/views/home/2027-10-day.html",
@@ -2518,7 +2537,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5772
+      "content_characters": 5771
     },
     {
       "path": "/free/views/home/2027-10-list.html",
@@ -2527,7 +2546,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5800
+      "content_characters": 5799
     },
     {
       "path": "/free/views/home/2027-10-month.html",
@@ -2536,7 +2555,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5998
+      "content_characters": 5997
     },
     {
       "path": "/free/views/home/2027-10-week.html",
@@ -2545,7 +2564,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5845
+      "content_characters": 5844
     },
     {
       "path": "/free/views/home/2027-10-year.html",
@@ -2554,7 +2573,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 7590
+      "content_characters": 7589
     },
     {
       "path": "/free/views/home/2027-11-day.html",
@@ -2563,7 +2582,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5799
+      "content_characters": 5798
     },
     {
       "path": "/free/views/home/2027-11-list.html",
@@ -2572,7 +2591,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5810
+      "content_characters": 5809
     },
     {
       "path": "/free/views/home/2027-11-month.html",
@@ -2581,7 +2600,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5999
+      "content_characters": 5998
     },
     {
       "path": "/free/views/home/2027-11-week.html",
@@ -2590,7 +2609,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5863
+      "content_characters": 5862
     },
     {
       "path": "/free/views/home/2027-11-year.html",
@@ -2599,7 +2618,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 7591
+      "content_characters": 7590
     },
     {
       "path": "/free/views/home/2027-12-day.html",
@@ -2608,7 +2627,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5773
+      "content_characters": 5772
     },
     {
       "path": "/free/views/home/2027-12-list.html",
@@ -2617,7 +2636,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5844
+      "content_characters": 5843
     },
     {
       "path": "/free/views/home/2027-12-month.html",
@@ -2626,7 +2645,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 6054
+      "content_characters": 6053
     },
     {
       "path": "/free/views/home/2027-12-week.html",
@@ -2635,7 +2654,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5844
+      "content_characters": 5843
     },
     {
       "path": "/free/views/home/2027-12-year.html",
@@ -2644,7 +2663,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 7591
+      "content_characters": 7590
     },
     {
       "path": "/free/views/home/2028-01-day.html",
@@ -2653,7 +2672,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5780
+      "content_characters": 5779
     },
     {
       "path": "/free/views/home/2028-01-list.html",
@@ -2662,7 +2681,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5821
+      "content_characters": 5820
     },
     {
       "path": "/free/views/home/2028-01-month.html",
@@ -2671,7 +2690,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 6014
+      "content_characters": 6013
     },
     {
       "path": "/free/views/home/2028-01-week.html",
@@ -2680,7 +2699,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5863
+      "content_characters": 5862
     },
     {
       "path": "/free/views/home/2028-01-year.html",
@@ -2689,7 +2708,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 7628
+      "content_characters": 7627
     },
     {
       "path": "/free/views/home/2028-02-day.html",
@@ -2698,7 +2717,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5770
+      "content_characters": 5769
     },
     {
       "path": "/free/views/home/2028-02-list.html",
@@ -2707,7 +2726,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5822
+      "content_characters": 5821
     },
     {
       "path": "/free/views/home/2028-02-month.html",
@@ -2716,7 +2735,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 6011
+      "content_characters": 6010
     },
     {
       "path": "/free/views/home/2028-02-week.html",
@@ -2725,7 +2744,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5839
+      "content_characters": 5838
     },
     {
       "path": "/free/views/home/2028-02-year.html",
@@ -2734,7 +2753,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 7629
+      "content_characters": 7628
     },
     {
       "path": "/free/views/home/2028-03-day.html",
@@ -2743,7 +2762,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5768
+      "content_characters": 5767
     },
     {
       "path": "/free/views/home/2028-03-list.html",
@@ -2752,7 +2771,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5764
+      "content_characters": 5763
     },
     {
       "path": "/free/views/home/2028-03-month.html",
@@ -2761,7 +2780,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5966
+      "content_characters": 5965
     },
     {
       "path": "/free/views/home/2028-03-week.html",
@@ -2770,7 +2789,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5838
+      "content_characters": 5837
     },
     {
       "path": "/free/views/home/2028-03-year.html",
@@ -2779,7 +2798,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 7627
+      "content_characters": 7626
     },
     {
       "path": "/free/views/home/2028-04-day.html",
@@ -2788,7 +2807,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5770
+      "content_characters": 5769
     },
     {
       "path": "/free/views/home/2028-04-list.html",
@@ -2797,7 +2816,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5896
+      "content_characters": 5895
     },
     {
       "path": "/free/views/home/2028-04-month.html",
@@ -2806,7 +2825,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 6059
+      "content_characters": 6058
     },
     {
       "path": "/free/views/home/2028-04-week.html",
@@ -2815,7 +2834,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5843
+      "content_characters": 5842
     },
     {
       "path": "/free/views/home/2028-04-year.html",
@@ -2824,7 +2843,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 7628
+      "content_characters": 7627
     },
     {
       "path": "/free/views/home/2028-05-day.html",
@@ -2833,7 +2852,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5786
+      "content_characters": 5785
     },
     {
       "path": "/free/views/home/2028-05-list.html",
@@ -2842,7 +2861,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5825
+      "content_characters": 5824
     },
     {
       "path": "/free/views/home/2028-05-month.html",
@@ -2851,7 +2870,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 6035
+      "content_characters": 6034
     },
     {
       "path": "/free/views/home/2028-05-week.html",
@@ -2860,7 +2879,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5863
+      "content_characters": 5862
     },
     {
       "path": "/free/views/home/2028-05-year.html",
@@ -2869,7 +2888,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 7627
+      "content_characters": 7626
     },
     {
       "path": "/free/views/home/2028-06-day.html",
@@ -2878,7 +2897,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5772
+      "content_characters": 5771
     },
     {
       "path": "/free/views/home/2028-06-list.html",
@@ -2887,7 +2906,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5845
+      "content_characters": 5844
     },
     {
       "path": "/free/views/home/2028-06-month.html",
@@ -2896,7 +2915,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 6027
+      "content_characters": 6026
     },
     {
       "path": "/free/views/home/2028-06-week.html",
@@ -2905,7 +2924,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5870
+      "content_characters": 5869
     },
     {
       "path": "/free/views/home/2028-06-year.html",
@@ -2914,7 +2933,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 7629
+      "content_characters": 7628
     },
     {
       "path": "/free/views/home/2028-07-day.html",
@@ -2923,7 +2942,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5771
+      "content_characters": 5770
     },
     {
       "path": "/free/views/home/2028-07-list.html",
@@ -2932,7 +2951,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5766
+      "content_characters": 5765
     },
     {
       "path": "/free/views/home/2028-07-month.html",
@@ -2941,7 +2960,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5989
+      "content_characters": 5988
     },
     {
       "path": "/free/views/home/2028-07-week.html",
@@ -2950,7 +2969,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5844
+      "content_characters": 5843
     },
     {
       "path": "/free/views/home/2028-07-year.html",
@@ -2959,7 +2978,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 7629
+      "content_characters": 7628
     },
     {
       "path": "/free/views/home/2028-08-day.html",
@@ -2968,7 +2987,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5771
+      "content_characters": 5770
     },
     {
       "path": "/free/views/home/2028-08-list.html",
@@ -2977,7 +2996,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5801
+      "content_characters": 5800
     },
     {
       "path": "/free/views/home/2028-08-month.html",
@@ -2986,7 +3005,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5998
+      "content_characters": 5997
     },
     {
       "path": "/free/views/home/2028-08-week.html",
@@ -2995,7 +3014,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5841
+      "content_characters": 5840
     },
     {
       "path": "/free/views/home/2028-08-year.html",
@@ -3004,7 +3023,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 7630
+      "content_characters": 7629
     },
     {
       "path": "/free/views/home/2028-09-day.html",
@@ -3013,7 +3032,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5774
+      "content_characters": 5773
     },
     {
       "path": "/free/views/home/2028-09-list.html",
@@ -3022,7 +3041,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5774
+      "content_characters": 5773
     },
     {
       "path": "/free/views/home/2028-09-month.html",
@@ -3031,7 +3050,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5978
+      "content_characters": 5977
     },
     {
       "path": "/free/views/home/2028-09-week.html",
@@ -3040,7 +3059,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5847
+      "content_characters": 5846
     },
     {
       "path": "/free/views/home/2028-09-year.html",
@@ -3049,7 +3068,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 7633
+      "content_characters": 7632
     },
     {
       "path": "/free/views/home/2028-10-day.html",
@@ -3058,7 +3077,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5774
+      "content_characters": 5773
     },
     {
       "path": "/free/views/home/2028-10-list.html",
@@ -3067,7 +3086,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5798
+      "content_characters": 5797
     },
     {
       "path": "/free/views/home/2028-10-month.html",
@@ -3076,7 +3095,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 6044
+      "content_characters": 6043
     },
     {
       "path": "/free/views/home/2028-10-week.html",
@@ -3085,7 +3104,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5847
+      "content_characters": 5846
     },
     {
       "path": "/free/views/home/2028-10-year.html",
@@ -3094,7 +3113,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 7631
+      "content_characters": 7630
     },
     {
       "path": "/free/views/home/2028-11-day.html",
@@ -3103,7 +3122,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5794
+      "content_characters": 5793
     },
     {
       "path": "/free/views/home/2028-11-list.html",
@@ -3112,7 +3131,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5805
+      "content_characters": 5804
     },
     {
       "path": "/free/views/home/2028-11-month.html",
@@ -3121,7 +3140,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 6024
+      "content_characters": 6023
     },
     {
       "path": "/free/views/home/2028-11-week.html",
@@ -3130,7 +3149,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5881
+      "content_characters": 5880
     },
     {
       "path": "/free/views/home/2028-11-year.html",
@@ -3139,7 +3158,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 7632
+      "content_characters": 7631
     },
     {
       "path": "/free/views/home/2028-12-day.html",
@@ -3148,7 +3167,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5773
+      "content_characters": 5772
     },
     {
       "path": "/free/views/home/2028-12-list.html",
@@ -3157,7 +3176,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5846
+      "content_characters": 5845
     },
     {
       "path": "/free/views/home/2028-12-month.html",
@@ -3166,7 +3185,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 6026
+      "content_characters": 6025
     },
     {
       "path": "/free/views/home/2028-12-week.html",
@@ -3175,7 +3194,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5846
+      "content_characters": 5845
     },
     {
       "path": "/free/views/home/2028-12-year.html",
@@ -3184,7 +3203,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 7632
+      "content_characters": 7631
     },
     {
       "path": "/free/views/home/2029-01-day.html",
@@ -3193,7 +3212,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5783
+      "content_characters": 5782
     },
     {
       "path": "/free/views/home/2029-01-list.html",
@@ -3202,7 +3221,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5822
+      "content_characters": 5821
     },
     {
       "path": "/free/views/home/2029-01-month.html",
@@ -3211,7 +3230,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5991
+      "content_characters": 5990
     },
     {
       "path": "/free/views/home/2029-01-week.html",
@@ -3220,7 +3239,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5856
+      "content_characters": 5855
     },
     {
       "path": "/free/views/home/2029-01-year.html",
@@ -3229,7 +3248,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 7625
+      "content_characters": 7624
     },
     {
       "path": "/free/views/home/2029-02-day.html",
@@ -3238,7 +3257,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5772
+      "content_characters": 5771
     },
     {
       "path": "/free/views/home/2029-02-list.html",
@@ -3247,7 +3266,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5824
+      "content_characters": 5823
     },
     {
       "path": "/free/views/home/2029-02-month.html",
@@ -3256,7 +3275,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 6012
+      "content_characters": 6011
     },
     {
       "path": "/free/views/home/2029-02-week.html",
@@ -3265,7 +3284,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5841
+      "content_characters": 5840
     },
     {
       "path": "/free/views/home/2029-02-year.html",
@@ -3274,7 +3293,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 7627
+      "content_characters": 7626
     },
     {
       "path": "/free/views/home/2029-03-day.html",
@@ -3283,7 +3302,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5770
+      "content_characters": 5769
     },
     {
       "path": "/free/views/home/2029-03-list.html",
@@ -3292,7 +3311,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5764
+      "content_characters": 5763
     },
     {
       "path": "/free/views/home/2029-03-month.html",
@@ -3301,7 +3320,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5994
+      "content_characters": 5993
     },
     {
       "path": "/free/views/home/2029-03-week.html",
@@ -3310,7 +3329,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5839
+      "content_characters": 5838
     },
     {
       "path": "/free/views/home/2029-03-year.html",
@@ -3319,7 +3338,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 7625
+      "content_characters": 7624
     },
     {
       "path": "/free/views/home/2029-04-day.html",
@@ -3328,7 +3347,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5791
+      "content_characters": 5790
     },
     {
       "path": "/free/views/home/2029-04-list.html",
@@ -3337,7 +3356,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5894
+      "content_characters": 5893
     },
     {
       "path": "/free/views/home/2029-04-month.html",
@@ -3346,7 +3365,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 6113
+      "content_characters": 6112
     },
     {
       "path": "/free/views/home/2029-04-week.html",
@@ -3355,7 +3374,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5864
+      "content_characters": 5863
     },
     {
       "path": "/free/views/home/2029-04-year.html",
@@ -3364,7 +3383,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 7626
+      "content_characters": 7625
     },
     {
       "path": "/free/views/home/2029-05-day.html",
@@ -3373,7 +3392,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5781
+      "content_characters": 5780
     },
     {
       "path": "/free/views/home/2029-05-list.html",
@@ -3382,7 +3401,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5870
+      "content_characters": 5869
     },
     {
       "path": "/free/views/home/2029-05-month.html",
@@ -3391,7 +3410,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 6036
+      "content_characters": 6035
     },
     {
       "path": "/free/views/home/2029-05-week.html",
@@ -3400,7 +3419,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5864
+      "content_characters": 5863
     },
     {
       "path": "/free/views/home/2029-05-year.html",
@@ -3409,7 +3428,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 7625
+      "content_characters": 7624
     },
     {
       "path": "/free/views/home/2029-06-day.html",
@@ -3418,7 +3437,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5770
+      "content_characters": 5769
     },
     {
       "path": "/free/views/home/2029-06-list.html",
@@ -3427,7 +3446,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5798
+      "content_characters": 5797
     },
     {
       "path": "/free/views/home/2029-06-month.html",
@@ -3436,7 +3455,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5992
+      "content_characters": 5991
     },
     {
       "path": "/free/views/home/2029-06-week.html",
@@ -3445,7 +3464,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5843
+      "content_characters": 5842
     },
     {
       "path": "/free/views/home/2029-06-year.html",
@@ -3454,7 +3473,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 7627
+      "content_characters": 7626
     },
     {
       "path": "/free/views/home/2029-07-day.html",
@@ -3463,7 +3482,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5772
+      "content_characters": 5771
     },
     {
       "path": "/free/views/home/2029-07-list.html",
@@ -3472,7 +3491,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5766
+      "content_characters": 5765
     },
     {
       "path": "/free/views/home/2029-07-month.html",
@@ -3481,7 +3500,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 6012
+      "content_characters": 6011
     },
     {
       "path": "/free/views/home/2029-07-week.html",
@@ -3490,7 +3509,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5860
+      "content_characters": 5859
     },
     {
       "path": "/free/views/home/2029-07-year.html",
@@ -3499,7 +3518,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 7627
+      "content_characters": 7626
     },
     {
       "path": "/free/views/home/2029-08-day.html",
@@ -3508,7 +3527,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5771
+      "content_characters": 5770
     },
     {
       "path": "/free/views/home/2029-08-list.html",
@@ -3517,7 +3536,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5801
+      "content_characters": 5800
     },
     {
       "path": "/free/views/home/2029-08-month.html",
@@ -3526,7 +3545,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5999
+      "content_characters": 5998
     },
     {
       "path": "/free/views/home/2029-08-week.html",
@@ -3535,7 +3554,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5842
+      "content_characters": 5841
     },
     {
       "path": "/free/views/home/2029-08-year.html",
@@ -3544,7 +3563,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 7628
+      "content_characters": 7627
     },
     {
       "path": "/free/views/home/2029-09-day.html",
@@ -3553,7 +3572,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5775
+      "content_characters": 5774
     },
     {
       "path": "/free/views/home/2029-09-list.html",
@@ -3562,7 +3581,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5774
+      "content_characters": 5773
     },
     {
       "path": "/free/views/home/2029-09-month.html",
@@ -3571,7 +3590,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5979
+      "content_characters": 5978
     },
     {
       "path": "/free/views/home/2029-09-week.html",
@@ -3580,7 +3599,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5848
+      "content_characters": 5847
     },
     {
       "path": "/free/views/home/2029-09-year.html",
@@ -3589,7 +3608,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 7631
+      "content_characters": 7630
     },
     {
       "path": "/free/views/home/2029-10-day.html",
@@ -3598,7 +3617,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5777
+      "content_characters": 5776
     },
     {
       "path": "/free/views/home/2029-10-list.html",
@@ -3607,7 +3626,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5798
+      "content_characters": 5797
     },
     {
       "path": "/free/views/home/2029-10-month.html",
@@ -3616,7 +3635,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 6021
+      "content_characters": 6020
     },
     {
       "path": "/free/views/home/2029-10-week.html",
@@ -3625,7 +3644,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5841
+      "content_characters": 5840
     },
     {
       "path": "/free/views/home/2029-10-year.html",
@@ -3634,7 +3653,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 7629
+      "content_characters": 7628
     },
     {
       "path": "/free/views/home/2029-11-day.html",
@@ -3643,7 +3662,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5796
+      "content_characters": 5795
     },
     {
       "path": "/free/views/home/2029-11-list.html",
@@ -3652,7 +3671,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5807
+      "content_characters": 5806
     },
     {
       "path": "/free/views/home/2029-11-month.html",
@@ -3661,7 +3680,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 6025
+      "content_characters": 6024
     },
     {
       "path": "/free/views/home/2029-11-week.html",
@@ -3670,7 +3689,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5882
+      "content_characters": 5881
     },
     {
       "path": "/free/views/home/2029-11-year.html",
@@ -3679,7 +3698,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 7630
+      "content_characters": 7629
     },
     {
       "path": "/free/views/home/2029-12-day.html",
@@ -3688,7 +3707,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5774
+      "content_characters": 5773
     },
     {
       "path": "/free/views/home/2029-12-list.html",
@@ -3697,7 +3716,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5841
+      "content_characters": 5840
     },
     {
       "path": "/free/views/home/2029-12-month.html",
@@ -3706,7 +3725,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 6073
+      "content_characters": 6072
     },
     {
       "path": "/free/views/home/2029-12-week.html",
@@ -3715,7 +3734,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5847
+      "content_characters": 5846
     },
     {
       "path": "/free/views/home/2029-12-year.html",
@@ -3724,7 +3743,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 7630
+      "content_characters": 7629
     },
     {
       "path": "/free/views/home/2030-01-day.html",
@@ -3733,7 +3752,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5778
+      "content_characters": 5777
     },
     {
       "path": "/free/views/home/2030-01-list.html",
@@ -3742,7 +3761,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5817
+      "content_characters": 5816
     },
     {
       "path": "/free/views/home/2030-01-month.html",
@@ -3751,7 +3770,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5992
+      "content_characters": 5991
     },
     {
       "path": "/free/views/home/2030-01-week.html",
@@ -3760,7 +3779,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5857
+      "content_characters": 5856
     },
     {
       "path": "/free/views/home/2030-01-year.html",
@@ -3769,7 +3788,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 7606
+      "content_characters": 7605
     },
     {
       "path": "/free/views/home/2030-02-day.html",
@@ -3778,7 +3797,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5770
+      "content_characters": 5769
     },
     {
       "path": "/free/views/home/2030-02-list.html",
@@ -3787,7 +3806,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5822
+      "content_characters": 5821
     },
     {
       "path": "/free/views/home/2030-02-month.html",
@@ -3796,7 +3815,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 6013
+      "content_characters": 6012
     },
     {
       "path": "/free/views/home/2030-02-week.html",
@@ -3805,7 +3824,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5842
+      "content_characters": 5841
     },
     {
       "path": "/free/views/home/2030-02-year.html",
@@ -3814,7 +3833,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 7608
+      "content_characters": 7607
     },
     {
       "path": "/free/views/home/2030-03-day.html",
@@ -3823,7 +3842,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5768
+      "content_characters": 5767
     },
     {
       "path": "/free/views/home/2030-03-list.html",
@@ -3832,7 +3851,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5764
+      "content_characters": 5763
     },
     {
       "path": "/free/views/home/2030-03-month.html",
@@ -3841,7 +3860,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5968
+      "content_characters": 5967
     },
     {
       "path": "/free/views/home/2030-03-week.html",
@@ -3850,7 +3869,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5840
+      "content_characters": 5839
     },
     {
       "path": "/free/views/home/2030-03-year.html",
@@ -3859,7 +3878,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 7606
+      "content_characters": 7605
     },
     {
       "path": "/free/views/home/2030-04-day.html",
@@ -3868,7 +3887,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5774
+      "content_characters": 5773
     },
     {
       "path": "/free/views/home/2030-04-list.html",
@@ -3877,7 +3896,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5895
+      "content_characters": 5894
     },
     {
       "path": "/free/views/home/2030-04-month.html",
@@ -3886,7 +3905,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 6090
+      "content_characters": 6089
     },
     {
       "path": "/free/views/home/2030-04-week.html",
@@ -3895,7 +3914,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5838
+      "content_characters": 5837
     },
     {
       "path": "/free/views/home/2030-04-year.html",
@@ -3904,7 +3923,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 7607
+      "content_characters": 7606
     },
     {
       "path": "/free/views/home/2030-05-day.html",
@@ -3913,7 +3932,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5781
+      "content_characters": 5780
     },
     {
       "path": "/free/views/home/2030-05-list.html",
@@ -3922,7 +3941,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5822
+      "content_characters": 5821
     },
     {
       "path": "/free/views/home/2030-05-month.html",
@@ -3931,7 +3950,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 6001
+      "content_characters": 6000
     },
     {
       "path": "/free/views/home/2030-05-week.html",
@@ -3940,7 +3959,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5865
+      "content_characters": 5864
     },
     {
       "path": "/free/views/home/2030-05-year.html",
@@ -3949,7 +3968,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 7606
+      "content_characters": 7605
     },
     {
       "path": "/free/views/home/2030-06-day.html",
@@ -3958,7 +3977,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5771
+      "content_characters": 5770
     },
     {
       "path": "/free/views/home/2030-06-list.html",
@@ -3967,7 +3986,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5843
+      "content_characters": 5842
     },
     {
       "path": "/free/views/home/2030-06-month.html",
@@ -3976,7 +3995,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 6029
+      "content_characters": 6028
     },
     {
       "path": "/free/views/home/2030-06-week.html",
@@ -3985,7 +4004,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5844
+      "content_characters": 5843
     },
     {
       "path": "/free/views/home/2030-06-year.html",
@@ -3994,7 +4013,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 7608
+      "content_characters": 7607
     },
     {
       "path": "/free/views/home/2030-07-day.html",
@@ -4003,7 +4022,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5775
+      "content_characters": 5774
     },
     {
       "path": "/free/views/home/2030-07-list.html",
@@ -4012,7 +4031,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5766
+      "content_characters": 5765
     },
     {
       "path": "/free/views/home/2030-07-month.html",
@@ -4021,7 +4040,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5967
+      "content_characters": 5966
     },
     {
       "path": "/free/views/home/2030-07-week.html",
@@ -4030,7 +4049,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5839
+      "content_characters": 5838
     },
     {
       "path": "/free/views/home/2030-07-year.html",
@@ -4039,7 +4058,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 7608
+      "content_characters": 7607
     },
     {
       "path": "/free/views/home/2030-08-day.html",
@@ -4048,7 +4067,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5773
+      "content_characters": 5772
     },
     {
       "path": "/free/views/home/2030-08-list.html",
@@ -4057,7 +4076,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5803
+      "content_characters": 5802
     },
     {
       "path": "/free/views/home/2030-08-month.html",
@@ -4066,7 +4085,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 6000
+      "content_characters": 5999
     },
     {
       "path": "/free/views/home/2030-08-week.html",
@@ -4075,7 +4094,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5843
+      "content_characters": 5842
     },
     {
       "path": "/free/views/home/2030-08-year.html",
@@ -4084,7 +4103,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 7609
+      "content_characters": 7608
     },
     {
       "path": "/free/views/home/2030-09-day.html",
@@ -4093,7 +4112,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5776
+      "content_characters": 5775
     },
     {
       "path": "/free/views/home/2030-09-list.html",
@@ -4102,7 +4121,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5774
+      "content_characters": 5773
     },
     {
       "path": "/free/views/home/2030-09-month.html",
@@ -4111,7 +4130,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5997
+      "content_characters": 5996
     },
     {
       "path": "/free/views/home/2030-09-week.html",
@@ -4120,7 +4139,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5849
+      "content_characters": 5848
     },
     {
       "path": "/free/views/home/2030-09-year.html",
@@ -4129,7 +4148,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 7612
+      "content_characters": 7611
     },
     {
       "path": "/free/views/home/2030-10-day.html",
@@ -4138,7 +4157,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5772
+      "content_characters": 5771
     },
     {
       "path": "/free/views/home/2030-10-list.html",
@@ -4147,7 +4166,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5800
+      "content_characters": 5799
     },
     {
       "path": "/free/views/home/2030-10-month.html",
@@ -4156,7 +4175,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 6022
+      "content_characters": 6021
     },
     {
       "path": "/free/views/home/2030-10-week.html",
@@ -4165,7 +4184,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5842
+      "content_characters": 5841
     },
     {
       "path": "/free/views/home/2030-10-year.html",
@@ -4174,7 +4193,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 7610
+      "content_characters": 7609
     },
     {
       "path": "/free/views/home/2030-11-day.html",
@@ -4183,7 +4202,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5794
+      "content_characters": 5793
     },
     {
       "path": "/free/views/home/2030-11-list.html",
@@ -4192,7 +4211,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5805
+      "content_characters": 5804
     },
     {
       "path": "/free/views/home/2030-11-month.html",
@@ -4201,7 +4220,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 6026
+      "content_characters": 6025
     },
     {
       "path": "/free/views/home/2030-11-week.html",
@@ -4210,7 +4229,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5883
+      "content_characters": 5882
     },
     {
       "path": "/free/views/home/2030-11-year.html",
@@ -4219,7 +4238,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 7611
+      "content_characters": 7610
     },
     {
       "path": "/free/views/home/2030-12-day.html",
@@ -4228,7 +4247,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5775
+      "content_characters": 5774
     },
     {
       "path": "/free/views/home/2030-12-list.html",
@@ -4237,7 +4256,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5843
+      "content_characters": 5842
     },
     {
       "path": "/free/views/home/2030-12-month.html",
@@ -4246,7 +4265,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 6074
+      "content_characters": 6073
     },
     {
       "path": "/free/views/home/2030-12-week.html",
@@ -4255,7 +4274,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 5848
+      "content_characters": 5847
     },
     {
       "path": "/free/views/home/2030-12-year.html",
@@ -4264,7 +4283,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 7611
+      "content_characters": 7610
     },
     {
       "path": "/horoskop/bik/",
@@ -4273,7 +4292,7 @@
         "https://koledar365.si/horoskop/bik/"
       ],
       "title": "Dnevni horoskop za bika | Koledar365",
-      "content_characters": 6398
+      "content_characters": 6432
     },
     {
       "path": "/horoskop/devica/",
@@ -4282,7 +4301,7 @@
         "https://koledar365.si/horoskop/devica/"
       ],
       "title": "Dnevni horoskop za devico | Koledar365",
-      "content_characters": 6445
+      "content_characters": 6454
     },
     {
       "path": "/horoskop/dvojcka/",
@@ -4291,7 +4310,7 @@
         "https://koledar365.si/horoskop/dvojcka/"
       ],
       "title": "Dnevni horoskop za dvojčka | Koledar365",
-      "content_characters": 6399
+      "content_characters": 6387
     },
     {
       "path": "/horoskop/",
@@ -4318,7 +4337,7 @@
         "https://koledar365.si/horoskop/kozorog/"
       ],
       "title": "Dnevni horoskop za kozoroga | Koledar365",
-      "content_characters": 6382
+      "content_characters": 6427
     },
     {
       "path": "/horoskop/lev/",
@@ -4327,7 +4346,7 @@
         "https://koledar365.si/horoskop/lev/"
       ],
       "title": "Dnevni horoskop za leva | Koledar365",
-      "content_characters": 6415
+      "content_characters": 6392
     },
     {
       "path": "/horoskop/oven/",
@@ -4336,7 +4355,7 @@
         "https://koledar365.si/horoskop/oven/"
       ],
       "title": "Dnevni horoskop za ovna | Koledar365",
-      "content_characters": 6458
+      "content_characters": 6436
     },
     {
       "path": "/horoskop/rak/",
@@ -4345,7 +4364,7 @@
         "https://koledar365.si/horoskop/rak/"
       ],
       "title": "Dnevni horoskop za raka | Koledar365",
-      "content_characters": 6310
+      "content_characters": 6301
     },
     {
       "path": "/horoskop/ribi/",
@@ -4354,7 +4373,7 @@
         "https://koledar365.si/horoskop/ribi/"
       ],
       "title": "Dnevni horoskop za ribi | Koledar365",
-      "content_characters": 6482
+      "content_characters": 6472
     },
     {
       "path": "/horoskop/skorpijon/",
@@ -4363,7 +4382,7 @@
         "https://koledar365.si/horoskop/skorpijon/"
       ],
       "title": "Dnevni horoskop za škorpijona | Koledar365",
-      "content_characters": 6615
+      "content_characters": 6624
     },
     {
       "path": "/horoskop/strelec/",
@@ -4372,7 +4391,7 @@
         "https://koledar365.si/horoskop/strelec/"
       ],
       "title": "Dnevni horoskop za strelca | Koledar365",
-      "content_characters": 6392
+      "content_characters": 6400
     },
     {
       "path": "/horoskop/tehtnica/",
@@ -4381,7 +4400,7 @@
         "https://koledar365.si/horoskop/tehtnica/"
       ],
       "title": "Dnevni horoskop za tehtnico | Koledar365",
-      "content_characters": 6337
+      "content_characters": 6328
     },
     {
       "path": "/horoskop/vodnar/",
@@ -4390,7 +4409,7 @@
         "https://koledar365.si/horoskop/vodnar/"
       ],
       "title": "Dnevni horoskop za vodnarja | Koledar365",
-      "content_characters": 6515
+      "content_characters": 6519
     },
     {
       "path": "/",
@@ -4399,7 +4418,7 @@
         "https://koledar365.si/"
       ],
       "title": "Slovenski koledar 2026–2030: prazniki in načrtovanje | Koledar365",
-      "content_characters": 6054
+      "content_characters": 6053
     },
     {
       "path": "/isci/",
@@ -4426,7 +4445,7 @@
         "https://koledar365.si/izplacila-socialnih-transferjev/"
       ],
       "title": "Koledar izplačil socialnih transferjev CSD za leto 2027 | Koledar365",
-      "content_characters": 18637
+      "content_characters": 18624
     },
     {
       "path": "/kalkulator-ddv/",
@@ -4993,7 +5012,7 @@
         "https://koledar365.si/koledar-svetnikov/"
       ],
       "title": "Koledar svetnikov in godovi po imenih | Koledar365",
-      "content_characters": 7302
+      "content_characters": 7602
     },
     {
       "path": "/koledar-za-tiskanje/",
@@ -5020,7 +5039,7 @@
         "https://koledar365.si/letni-casi/"
       ],
       "title": "Letni časi 2027–2030 v Sloveniji | Koledar365",
-      "content_characters": 5076
+      "content_characters": 5334
     },
     {
       "path": "/letni-casi/jesensko-enakonocje/",
@@ -5578,7 +5597,7 @@
         "https://koledar365.si/lunin-mrk/"
       ],
       "title": "Lunin mrk v Sloveniji: datumi, potek in vidnost | Koledar365",
-      "content_characters": 6426
+      "content_characters": 6698
     },
     {
       "path": "/lunin-vzhod-in-zahod/",
@@ -5596,7 +5615,7 @@
         "https://koledar365.si/lunine-mene/"
       ],
       "title": "Lunine mene 2026–2030: datumi, ure in fotografije | Koledar365",
-      "content_characters": 8805
+      "content_characters": 8804
     },
     {
       "path": "/matura/2027/",
@@ -5641,7 +5660,7 @@
         "https://koledar365.si/mlaj/"
       ],
       "title": "Mlaj 2026–2030 v Sloveniji: datumi in prvi Lunin srp | Koledar365",
-      "content_characters": 6085
+      "content_characters": 6086
     },
     {
       "path": "/nacrtovalnik-dopusta/",
@@ -5722,7 +5741,7 @@
         "https://koledar365.si/orodja/"
       ],
       "title": "Koledarska orodja: planerji in kalkulatorji | Koledar365",
-      "content_characters": 25416
+      "content_characters": 25520
     },
     {
       "path": "/otroski-dodatek/",
@@ -5740,7 +5759,7 @@
         "https://koledar365.si/perzeidi/"
       ],
       "title": "Perzeidi v Sloveniji: opazovalne noči in razmere | Koledar365",
-      "content_characters": 6780
+      "content_characters": 7058
     },
     {
       "path": "/piskotki/",
@@ -5758,7 +5777,7 @@
         "https://koledar365.si/podaljsani-vikendi/2027/"
       ],
       "title": "Podaljšani vikendi 2027 | Koledar365",
-      "content_characters": 4472
+      "content_characters": 4722
     },
     {
       "path": "/podaljsani-vikendi/2028/",
@@ -5767,7 +5786,7 @@
         "https://koledar365.si/podaljsani-vikendi/2028/"
       ],
       "title": "Podaljšani vikendi 2028 | Koledar365",
-      "content_characters": 4588
+      "content_characters": 4856
     },
     {
       "path": "/podaljsani-vikendi/2029/",
@@ -5776,7 +5795,7 @@
         "https://koledar365.si/podaljsani-vikendi/2029/"
       ],
       "title": "Podaljšani vikendi 2029 | Koledar365",
-      "content_characters": 4504
+      "content_characters": 4781
     },
     {
       "path": "/podaljsani-vikendi/2030/",
@@ -5785,7 +5804,7 @@
         "https://koledar365.si/podaljsani-vikendi/2030/"
       ],
       "title": "Podaljšani vikendi 2030 | Koledar365",
-      "content_characters": 4519
+      "content_characters": 4757
     },
     {
       "path": "/podaljsani-vikendi/",
@@ -5794,7 +5813,7 @@
         "https://koledar365.si/podaljsani-vikendi/"
       ],
       "title": "Podaljšani vikendi | Koledar365",
-      "content_characters": 2836
+      "content_characters": 3118
     },
     {
       "path": "/pogoji-uporabe/",
@@ -5812,7 +5831,7 @@
         "https://koledar365.si/polna-luna/"
       ],
       "title": "Polna luna: naslednji datum in čas v Sloveniji | Koledar365",
-      "content_characters": 4453
+      "content_characters": 4454
     },
     {
       "path": "/pomembni-dnevi/2027/",
@@ -5821,7 +5840,7 @@
         "https://koledar365.si/pomembni-dnevi/2027/"
       ],
       "title": "Pomembni dnevi in praznovanja 2027 | Koledar365",
-      "content_characters": 14819
+      "content_characters": 15114
     },
     {
       "path": "/pomembni-dnevi/2028/",
@@ -5830,7 +5849,7 @@
         "https://koledar365.si/pomembni-dnevi/2028/"
       ],
       "title": "Pomembni dnevi in praznovanja 2028 | Koledar365",
-      "content_characters": 11891
+      "content_characters": 12159
     },
     {
       "path": "/pomembni-dnevi/2029/",
@@ -5839,7 +5858,7 @@
         "https://koledar365.si/pomembni-dnevi/2029/"
       ],
       "title": "Pomembni dnevi in praznovanja 2029 | Koledar365",
-      "content_characters": 11829
+      "content_characters": 12094
     },
     {
       "path": "/pomembni-dnevi/2030/",
@@ -5848,7 +5867,7 @@
         "https://koledar365.si/pomembni-dnevi/2030/"
       ],
       "title": "Pomembni dnevi in praznovanja 2030 | Koledar365",
-      "content_characters": 11869
+      "content_characters": 12118
     },
     {
       "path": "/pomembni-dnevi/april/",
@@ -5857,7 +5876,7 @@
         "https://koledar365.si/pomembni-dnevi/april/"
       ],
       "title": "Pomembni dnevi za april | Koledar365",
-      "content_characters": 3527
+      "content_characters": 3858
     },
     {
       "path": "/pomembni-dnevi/avgust/",
@@ -5866,7 +5885,7 @@
         "https://koledar365.si/pomembni-dnevi/avgust/"
       ],
       "title": "Pomembni dnevi za avgust | Koledar365",
-      "content_characters": 3097
+      "content_characters": 3352
     },
     {
       "path": "/pomembni-dnevi/crni-petek/",
@@ -5875,7 +5894,7 @@
         "https://koledar365.si/pomembni-dnevi/crni-petek/"
       ],
       "title": "Črni petek 2027 v Sloveniji: datum in primerjava cen | Koledar365",
-      "content_characters": 8132
+      "content_characters": 8428
     },
     {
       "path": "/pomembni-dnevi/dan-civilne-zascite/",
@@ -5884,7 +5903,7 @@
         "https://koledar365.si/pomembni-dnevi/dan-civilne-zascite/"
       ],
       "title": "Dan Civilne zaščite: datumi 2027–2030 | Koledar365",
-      "content_characters": 3608
+      "content_characters": 3726
     },
     {
       "path": "/pomembni-dnevi/dan-clovekovih-pravic/",
@@ -5893,7 +5912,7 @@
         "https://koledar365.si/pomembni-dnevi/dan-clovekovih-pravic/"
       ],
       "title": "Dan človekovih pravic: datumi 2027–2030 | Koledar365",
-      "content_characters": 3665
+      "content_characters": 3795
     },
     {
       "path": "/pomembni-dnevi/dan-maribora/",
@@ -5902,7 +5921,7 @@
         "https://koledar365.si/pomembni-dnevi/dan-maribora/"
       ],
       "title": "Dan Maribora – praznik Mestne občine Maribor: datumi 2027–2030 | Koledar365",
-      "content_characters": 3600
+      "content_characters": 3669
     },
     {
       "path": "/pomembni-dnevi/dan-policije/",
@@ -5911,7 +5930,7 @@
         "https://koledar365.si/pomembni-dnevi/dan-policije/"
       ],
       "title": "Dan policije: datumi 2027–2030 | Koledar365",
-      "content_characters": 3427
+      "content_characters": 3480
     },
     {
       "path": "/pomembni-dnevi/dan-slovenske-diplomacije/",
@@ -5920,7 +5939,7 @@
         "https://koledar365.si/pomembni-dnevi/dan-slovenske-diplomacije/"
       ],
       "title": "Dan slovenske diplomacije: datumi 2027–2030 | Koledar365",
-      "content_characters": 3441
+      "content_characters": 3557
     },
     {
       "path": "/pomembni-dnevi/dan-slovenske-hrane/",
@@ -5938,7 +5957,7 @@
         "https://koledar365.si/pomembni-dnevi/dan-slovenske-vojske/"
       ],
       "title": "Dan Slovenske vojske: datumi 2027–2030 | Koledar365",
-      "content_characters": 3497
+      "content_characters": 3595
     },
     {
       "path": "/pomembni-dnevi/dan-slovenske-zastave/",
@@ -5947,7 +5966,7 @@
         "https://koledar365.si/pomembni-dnevi/dan-slovenske-zastave/"
       ],
       "title": "Dan slovenske zastave: datumi 2027–2030 | Koledar365",
-      "content_characters": 3717
+      "content_characters": 4350
     },
     {
       "path": "/pomembni-dnevi/dan-slovenskega-krvodajalstva/",
@@ -5974,7 +5993,7 @@
         "https://koledar365.si/pomembni-dnevi/dan-splosnih-knjiznic/"
       ],
       "title": "Dan slovenskih splošnih knjižnic: datumi 2027–2030 | Koledar365",
-      "content_characters": 3460
+      "content_characters": 3556
     },
     {
       "path": "/pomembni-dnevi/dan-spomina-na-zrtve-holokavsta/",
@@ -5992,7 +6011,7 @@
         "https://koledar365.si/pomembni-dnevi/december/"
       ],
       "title": "Pomembni dnevi za december | Koledar365",
-      "content_characters": 3313
+      "content_characters": 3610
     },
     {
       "path": "/pomembni-dnevi/evropski-dan-jezikov/",
@@ -6019,7 +6038,7 @@
         "https://koledar365.si/pomembni-dnevi/februar/"
       ],
       "title": "Pomembni dnevi za februar | Koledar365",
-      "content_characters": 3058
+      "content_characters": 3336
     },
     {
       "path": "/pomembni-dnevi/gospodov-vnebohod/",
@@ -6028,7 +6047,7 @@
         "https://koledar365.si/pomembni-dnevi/gospodov-vnebohod/"
       ],
       "title": "Gospodov vnebohod: datumi 2027–2030 | Koledar365",
-      "content_characters": 3094
+      "content_characters": 3157
     },
     {
       "path": "/pomembni-dnevi/",
@@ -6037,7 +6056,7 @@
         "https://koledar365.si/pomembni-dnevi/"
       ],
       "title": "Pomembni dnevi in praznovanja v Sloveniji | Koledar365",
-      "content_characters": 14345
+      "content_characters": 14689
     },
     {
       "path": "/pomembni-dnevi/januar/",
@@ -6046,7 +6065,7 @@
         "https://koledar365.si/pomembni-dnevi/januar/"
       ],
       "title": "Pomembni dnevi za januar | Koledar365",
-      "content_characters": 3527
+      "content_characters": 3837
     },
     {
       "path": "/pomembni-dnevi/jozefovo/",
@@ -6055,7 +6074,7 @@
         "https://koledar365.si/pomembni-dnevi/jozefovo/"
       ],
       "title": "Jožefovo: datumi 2027–2030 | Koledar365",
-      "content_characters": 3219
+      "content_characters": 3305
     },
     {
       "path": "/pomembni-dnevi/julij/",
@@ -6064,7 +6083,7 @@
         "https://koledar365.si/pomembni-dnevi/julij/"
       ],
       "title": "Pomembni dnevi za julij | Koledar365",
-      "content_characters": 2973
+      "content_characters": 3234
     },
     {
       "path": "/pomembni-dnevi/junij/",
@@ -6073,7 +6092,7 @@
         "https://koledar365.si/pomembni-dnevi/junij/"
       ],
       "title": "Pomembni dnevi za junij | Koledar365",
-      "content_characters": 4108
+      "content_characters": 4431
     },
     {
       "path": "/pomembni-dnevi/kibernetski-ponedeljek/",
@@ -6082,7 +6101,7 @@
         "https://koledar365.si/pomembni-dnevi/kibernetski-ponedeljek/"
       ],
       "title": "Kibernetski ponedeljek 2027 v Sloveniji: datum in spletni nakupi | Koledar365",
-      "content_characters": 7621
+      "content_characters": 7939
     },
     {
       "path": "/pomembni-dnevi/kresna-noc/",
@@ -6091,7 +6110,7 @@
         "https://koledar365.si/pomembni-dnevi/kresna-noc/"
       ],
       "title": "Kresna noč: datumi 2027–2030 | Koledar365",
-      "content_characters": 3231
+      "content_characters": 3358
     },
     {
       "path": "/pomembni-dnevi/maj/",
@@ -6100,7 +6119,7 @@
         "https://koledar365.si/pomembni-dnevi/maj/"
       ],
       "title": "Pomembni dnevi za maj | Koledar365",
-      "content_characters": 3685
+      "content_characters": 3925
     },
     {
       "path": "/pomembni-dnevi/marec/",
@@ -6109,7 +6128,7 @@
         "https://koledar365.si/pomembni-dnevi/marec/"
       ],
       "title": "Pomembni dnevi za marec | Koledar365",
-      "content_characters": 3566
+      "content_characters": 3878
     },
     {
       "path": "/pomembni-dnevi/mednarodni-dan-druzin/",
@@ -6127,7 +6146,7 @@
         "https://koledar365.si/pomembni-dnevi/mednarodni-dan-gora/"
       ],
       "title": "Mednarodni dan gora: datumi 2027–2030 | Koledar365",
-      "content_characters": 3395
+      "content_characters": 3453
     },
     {
       "path": "/pomembni-dnevi/mednarodni-dan-invalidov/",
@@ -6136,7 +6155,7 @@
         "https://koledar365.si/pomembni-dnevi/mednarodni-dan-invalidov/"
       ],
       "title": "Mednarodni dan invalidov: datumi 2027–2030 | Koledar365",
-      "content_characters": 3460
+      "content_characters": 3558
     },
     {
       "path": "/pomembni-dnevi/mednarodni-dan-knjig-za-otroke/",
@@ -6145,7 +6164,7 @@
         "https://koledar365.si/pomembni-dnevi/mednarodni-dan-knjig-za-otroke/"
       ],
       "title": "Mednarodni dan knjig za otroke: datumi 2027–2030 | Koledar365",
-      "content_characters": 3543
+      "content_characters": 3626
     },
     {
       "path": "/pomembni-dnevi/mednarodni-dan-maternega-jezika/",
@@ -6163,7 +6182,7 @@
         "https://koledar365.si/pomembni-dnevi/mednarodni-dan-miru/"
       ],
       "title": "Mednarodni dan miru: datumi 2027–2030 | Koledar365",
-      "content_characters": 3448
+      "content_characters": 3533
     },
     {
       "path": "/pomembni-dnevi/mednarodni-dan-mladih/",
@@ -6172,7 +6191,7 @@
         "https://koledar365.si/pomembni-dnevi/mednarodni-dan-mladih/"
       ],
       "title": "Mednarodni dan mladih: datumi 2027–2030 | Koledar365",
-      "content_characters": 3436
+      "content_characters": 3516
     },
     {
       "path": "/pomembni-dnevi/mednarodni-dan-muzejev/",
@@ -6181,7 +6200,7 @@
         "https://koledar365.si/pomembni-dnevi/mednarodni-dan-muzejev/"
       ],
       "title": "Mednarodni dan muzejev: datumi 2027–2030 | Koledar365",
-      "content_characters": 3354
+      "content_characters": 3788
     },
     {
       "path": "/pomembni-dnevi/mednarodni-dan-pismenosti/",
@@ -6190,7 +6209,7 @@
         "https://koledar365.si/pomembni-dnevi/mednarodni-dan-pismenosti/"
       ],
       "title": "Mednarodni dan pismenosti: datumi 2027–2030 | Koledar365",
-      "content_characters": 3340
+      "content_characters": 3432
     },
     {
       "path": "/pomembni-dnevi/mednarodni-dan-prostovoljstva/",
@@ -6199,7 +6218,7 @@
         "https://koledar365.si/pomembni-dnevi/mednarodni-dan-prostovoljstva/"
       ],
       "title": "Mednarodni dan prostovoljstva: datumi 2027–2030 | Koledar365",
-      "content_characters": 3439
+      "content_characters": 3535
     },
     {
       "path": "/pomembni-dnevi/mednarodni-dan-starejsih/",
@@ -6208,7 +6227,7 @@
         "https://koledar365.si/pomembni-dnevi/mednarodni-dan-starejsih/"
       ],
       "title": "Mednarodni dan starejših: datumi 2027–2030 | Koledar365",
-      "content_characters": 3450
+      "content_characters": 3528
     },
     {
       "path": "/pomembni-dnevi/noc-carovnic/",
@@ -6226,7 +6245,7 @@
         "https://koledar365.si/pomembni-dnevi/november/"
       ],
       "title": "Pomembni dnevi za november | Koledar365",
-      "content_characters": 3296
+      "content_characters": 3590
     },
     {
       "path": "/pomembni-dnevi/oktober/",
@@ -6235,7 +6254,7 @@
         "https://koledar365.si/pomembni-dnevi/oktober/"
       ],
       "title": "Pomembni dnevi za oktober | Koledar365",
-      "content_characters": 3334
+      "content_characters": 3610
     },
     {
       "path": "/pomembni-dnevi/pepelnica/",
@@ -6244,7 +6263,7 @@
         "https://koledar365.si/pomembni-dnevi/pepelnica/"
       ],
       "title": "Pepelnica: datumi 2027–2030 | Koledar365",
-      "content_characters": 3261
+      "content_characters": 3373
     },
     {
       "path": "/pomembni-dnevi/praznik-celja/",
@@ -6253,7 +6272,7 @@
         "https://koledar365.si/pomembni-dnevi/praznik-celja/"
       ],
       "title": "Praznik Mestne občine Celje: datumi 2027–2030 | Koledar365",
-      "content_characters": 3496
+      "content_characters": 3555
     },
     {
       "path": "/pomembni-dnevi/praznik-idrije/",
@@ -6262,7 +6281,7 @@
         "https://koledar365.si/pomembni-dnevi/praznik-idrije/"
       ],
       "title": "Praznik Občine Idrija: datumi 2027–2030 | Koledar365",
-      "content_characters": 3493
+      "content_characters": 3541
     },
     {
       "path": "/pomembni-dnevi/praznik-kopra/",
@@ -6271,7 +6290,7 @@
         "https://koledar365.si/pomembni-dnevi/praznik-kopra/"
       ],
       "title": "Praznik Mestne občine Koper: datumi 2027–2030 | Koledar365",
-      "content_characters": 3602
+      "content_characters": 3659
     },
     {
       "path": "/pomembni-dnevi/praznik-kranja/",
@@ -6280,7 +6299,7 @@
         "https://koledar365.si/pomembni-dnevi/praznik-kranja/"
       ],
       "title": "Praznik Mestne občine Kranj: datumi 2027–2030 | Koledar365",
-      "content_characters": 3429
+      "content_characters": 3471
     },
     {
       "path": "/pomembni-dnevi/praznik-krskega/",
@@ -6289,7 +6308,7 @@
         "https://koledar365.si/pomembni-dnevi/praznik-krskega/"
       ],
       "title": "Občinski praznik Krškega: datumi 2027–2030 | Koledar365",
-      "content_characters": 3542
+      "content_characters": 3606
     },
     {
       "path": "/pomembni-dnevi/praznik-ljubljane/",
@@ -6298,7 +6317,7 @@
         "https://koledar365.si/pomembni-dnevi/praznik-ljubljane/"
       ],
       "title": "Mestni praznik Ljubljane: datumi 2027–2030 | Koledar365",
-      "content_characters": 3395
+      "content_characters": 3457
     },
     {
       "path": "/pomembni-dnevi/praznik-murske-sobote/",
@@ -6307,7 +6326,7 @@
         "https://koledar365.si/pomembni-dnevi/praznik-murske-sobote/"
       ],
       "title": "Praznik Mestne občine Murska Sobota: datumi 2027–2030 | Koledar365",
-      "content_characters": 3509
+      "content_characters": 3563
     },
     {
       "path": "/pomembni-dnevi/praznik-nove-gorice/",
@@ -6316,7 +6335,7 @@
         "https://koledar365.si/pomembni-dnevi/praznik-nove-gorice/"
       ],
       "title": "Praznik Mestne občine Nova Gorica: datumi 2027–2030 | Koledar365",
-      "content_characters": 3550
+      "content_characters": 3618
     },
     {
       "path": "/pomembni-dnevi/praznik-novega-mesta/",
@@ -6325,7 +6344,7 @@
         "https://koledar365.si/pomembni-dnevi/praznik-novega-mesta/"
       ],
       "title": "Občinski praznik Novega mesta: datumi 2027–2030 | Koledar365",
-      "content_characters": 3312
+      "content_characters": 3383
     },
     {
       "path": "/pomembni-dnevi/praznik-ptuja/",
@@ -6334,7 +6353,7 @@
         "https://koledar365.si/pomembni-dnevi/praznik-ptuja/"
       ],
       "title": "Praznik Mestne občine Ptuj in jurjevo: datumi 2027–2030 | Koledar365",
-      "content_characters": 3484
+      "content_characters": 3539
     },
     {
       "path": "/pomembni-dnevi/praznik-skofje-loke/",
@@ -6343,7 +6362,7 @@
         "https://koledar365.si/pomembni-dnevi/praznik-skofje-loke/"
       ],
       "title": "Občinski praznik Škofje Loke: datumi 2027–2030 | Koledar365",
-      "content_characters": 3426
+      "content_characters": 3490
     },
     {
       "path": "/pomembni-dnevi/praznik-slovenj-gradca/",
@@ -6352,7 +6371,7 @@
         "https://koledar365.si/pomembni-dnevi/praznik-slovenj-gradca/"
       ],
       "title": "Občinski praznik Slovenj Gradca: datumi 2027–2030 | Koledar365",
-      "content_characters": 3512
+      "content_characters": 3603
     },
     {
       "path": "/pomembni-dnevi/praznik-velenja/",
@@ -6361,7 +6380,7 @@
         "https://koledar365.si/pomembni-dnevi/praznik-velenja/"
       ],
       "title": "Praznik Mestne občine Velenje: datumi 2027–2030 | Koledar365",
-      "content_characters": 3525
+      "content_characters": 3583
     },
     {
       "path": "/pomembni-dnevi/september/",
@@ -6370,7 +6389,7 @@
         "https://koledar365.si/pomembni-dnevi/september/"
       ],
       "title": "Pomembni dnevi za september | Koledar365",
-      "content_characters": 3632
+      "content_characters": 3913
     },
     {
       "path": "/pomembni-dnevi/slovenski-dan-brez-zavrzene-hrane/",
@@ -6379,7 +6398,7 @@
         "https://koledar365.si/pomembni-dnevi/slovenski-dan-brez-zavrzene-hrane/"
       ],
       "title": "Slovenski dan brez zavržene hrane: datumi 2027–2030 | Koledar365",
-      "content_characters": 3509
+      "content_characters": 3589
     },
     {
       "path": "/pomembni-dnevi/spomin-vseh-vernih-rajnih/",
@@ -6397,7 +6416,7 @@
         "https://koledar365.si/pomembni-dnevi/stefanovo/"
       ],
       "title": "Štefanovo in blagoslov konj: datumi 2027–2030 | Koledar365",
-      "content_characters": 3816
+      "content_characters": 3938
     },
     {
       "path": "/pomembni-dnevi/svecnica/",
@@ -6406,7 +6425,7 @@
         "https://koledar365.si/pomembni-dnevi/svecnica/"
       ],
       "title": "Svečnica: datumi 2027–2030 | Koledar365",
-      "content_characters": 3167
+      "content_characters": 3264
     },
     {
       "path": "/pomembni-dnevi/sveto-resnje-telo-in-kri/",
@@ -6415,7 +6434,7 @@
         "https://koledar365.si/pomembni-dnevi/sveto-resnje-telo-in-kri/"
       ],
       "title": "Sveto Rešnje telo in kri: datumi 2027–2030 | Koledar365",
-      "content_characters": 3235
+      "content_characters": 3334
     },
     {
       "path": "/pomembni-dnevi/svetovni-dan-hrane/",
@@ -6424,7 +6443,7 @@
         "https://koledar365.si/pomembni-dnevi/svetovni-dan-hrane/"
       ],
       "title": "Svetovni dan hrane: datumi 2027–2030 | Koledar365",
-      "content_characters": 3301
+      "content_characters": 3367
     },
     {
       "path": "/pomembni-dnevi/svetovni-dan-knjige-in-avtorskih-pravic/",
@@ -6460,7 +6479,7 @@
         "https://koledar365.si/pomembni-dnevi/svetovni-dan-romov/"
       ],
       "title": "Svetovni dan Romov: datumi 2027–2030 | Koledar365",
-      "content_characters": 3423
+      "content_characters": 3511
     },
     {
       "path": "/pomembni-dnevi/svetovni-dan-turizma/",
@@ -6469,7 +6488,7 @@
         "https://koledar365.si/pomembni-dnevi/svetovni-dan-turizma/"
       ],
       "title": "Svetovni dan turizma: datumi 2027–2030 | Koledar365",
-      "content_characters": 3327
+      "content_characters": 3391
     },
     {
       "path": "/pomembni-dnevi/svetovni-dan-uciteljev/",
@@ -6496,7 +6515,7 @@
         "https://koledar365.si/pomembni-dnevi/svetovni-dan-zdravja/"
       ],
       "title": "Svetovni dan zdravja: datumi 2027–2030 | Koledar365",
-      "content_characters": 3385
+      "content_characters": 3470
     },
     {
       "path": "/pomembni-dnevi/svetovni-dan-zivali/",
@@ -6514,7 +6533,7 @@
         "https://koledar365.si/pomembni-dnevi/ta-veseli-dan-kulture/"
       ],
       "title": "Ta veseli dan kulture: datumi 2027–2030 | Koledar365",
-      "content_characters": 3603
+      "content_characters": 4025
     },
     {
       "path": "/pomembni-dnevi/teden-otroka/",
@@ -6532,7 +6551,7 @@
         "https://koledar365.si/pomembni-dnevi/velika-sobota/"
       ],
       "title": "Velika sobota: datumi 2027–2030 | Koledar365",
-      "content_characters": 3301
+      "content_characters": 3428
     },
     {
       "path": "/pomembni-dnevi/veliki-cetrtek/",
@@ -6541,7 +6560,7 @@
         "https://koledar365.si/pomembni-dnevi/veliki-cetrtek/"
       ],
       "title": "Veliki četrtek: datumi 2027–2030 | Koledar365",
-      "content_characters": 3249
+      "content_characters": 3350
     },
     {
       "path": "/pomoc-ob-rojstvu-otroka/",
@@ -6568,7 +6587,7 @@
         "https://koledar365.si/prazniki/2026/"
       ],
       "title": "Prazniki 2026 | Koledar365",
-      "content_characters": 4211
+      "content_characters": 4511
     },
     {
       "path": "/prazniki/2027/",
@@ -6775,7 +6794,7 @@
         "https://koledar365.si/prazniki/"
       ],
       "title": "Prazniki in dela prosti dnevi | Koledar365",
-      "content_characters": 3083
+      "content_characters": 3339
     },
     {
       "path": "/prazniki/marijino-vnebovzetje/",
@@ -6946,7 +6965,7 @@
         "https://koledar365.si/premik-ure/"
       ],
       "title": "Premik ure 2026–2030: poletni in zimski čas | Koledar365",
-      "content_characters": 5754
+      "content_characters": 6040
     },
     {
       "path": "/prestopno-leto/",
@@ -6973,7 +6992,7 @@
         "https://koledar365.si/rojstnodnevni-koledar/"
       ],
       "title": "Rojstnodnevni koledar | Koledar365",
-      "content_characters": 5522
+      "content_characters": 5781
     },
     {
       "path": "/setveni-koledar/",
@@ -6991,7 +7010,7 @@
         "https://koledar365.si/sezonski-opomniki/"
       ],
       "title": "Sezonski opomniki za dom in vrt | Koledar365",
-      "content_characters": 2076
+      "content_characters": 2368
     },
     {
       "path": "/socialni-prejemki/",
@@ -7072,7 +7091,7 @@
         "https://koledar365.si/soncni-mrk/"
       ],
       "title": "Sončni mrk v Sloveniji: datumi in lokalna vidnost | Koledar365",
-      "content_characters": 6888
+      "content_characters": 7172
     },
     {
       "path": "/soncni-vzhod-in-zahod/ajdovscina/",
