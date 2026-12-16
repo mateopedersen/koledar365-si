@@ -189,7 +189,6 @@ class PagesController < ApplicationController
       rows.concat(SunEngine::CITIES.keys.map { |city_id| ["/soncni-vzhod-in-zahod/#{city_id}/",Date.new(2026,10,21)] })
       rows=rows.uniq { |path,_| path }
     end
-    rows << ['/fotografije-in-licence/',Date.new(2026,10,20)] if params[:kind]=='pages' && Page.published.exists?(path:'/')
     xml=Nokogiri::XML::Builder.new(encoding:'UTF-8') do |x|
       x.urlset('xmlns'=>'http://www.sitemaps.org/schemas/sitemap/0.9','xmlns:image'=>'http://www.google.com/schemas/sitemap-image/1.1') do
           collection_pages=page_rows.select { |p| p.path.start_with?('/koledar/') && (2027..2030).cover?(p.year.to_i) }.index_by(&:path)

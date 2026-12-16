@@ -1,0 +1,10 @@
+<% photo = HolidayPhotoCatalog.find(feature.fetch('photo')) %>
+<figure class="occasion-feature">
+  <%= render 'holiday_image', photo: photo, preview: true %>
+  <figcaption>
+    <h2><%= feature.fetch('title') %></h2>
+    <p><%= feature.fetch('text') %></p>
+    <%= link_to feature.fetch('label'), feature.fetch('href') %>
+    <small><%= photo.fetch('caption_sl') %> <a href="/fotografije-in-licence/#praznik-<%= photo.fetch('slug') %>">Avtor in licenca</a></small>
+  </figcaption>
+</figure>

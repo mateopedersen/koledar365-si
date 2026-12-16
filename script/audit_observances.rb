@@ -14,7 +14,7 @@ events.each do |slug,entries|
     next
   end
   photo=photos.find { |candidate|candidate['slug']==slug }
-  unless photo&.fetch('reviewed',false) || (photo.nil? && OccasionCatalog.pages.key?(path))
+  unless photo&.fetch('reviewed', false)
     issues<<{slug:slug,problem:'missing_page_or_reviewed_photo'}
     next
   end

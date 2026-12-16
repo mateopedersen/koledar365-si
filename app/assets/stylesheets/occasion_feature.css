@@ -1,0 +1,24 @@
+/* A dated example from this collection, separate from interactive calendars. */
+.occasion-feature {
+  display: grid;
+  grid-template-columns: minmax(0, min(34%, 420px)) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(18px, 3vw, 40px);
+  margin: 24px 0;
+  padding: clamp(12px, 2vw, 24px);
+  border: 1px solid #cdddea;
+  border-radius: 16px;
+  background: #fff;
+  color: #203d5a;
+}
+.occasion-feature img { width: 100%; height: auto; max-height: 310px; object-fit: contain; display: block; border-radius: 10px; }
+.occasion-feature figcaption { max-width: 70ch; min-width: 0; line-height: 1.6; overflow-wrap: anywhere; }
+.occasion-feature h2 { margin: 0; font-size: clamp(1.25rem, 2vw, 1.6rem); line-height: 1.25; color: #102b50; }
+.occasion-feature p { margin: 8px 0; }
+.occasion-feature a { color: #004f98; text-decoration: underline; text-underline-offset: .2em; }
+.occasion-feature small { display: block; margin-top: 12px; color: #405770; font-size: .875rem; }
+@media (max-width: 660px) {
+  .occasion-feature { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .occasion-feature img { max-height: 260px; }
+}
+@media print { .occasion-feature { display: none; } }

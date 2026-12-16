@@ -166,7 +166,7 @@ write=lambda do |path,html|
  FileUtils.mkdir_p(file.dirname);file.write(html)
 end
 removed_name_path=%r{\A/(?:koledar-z-imenom|imena|godovi)(?:/|\z)}
-paths=Page.order(:path).reject { |page|page.path.match?(removed_name_path) || PublicPagePolicy.redirect(page.path) }.map { |page|[page.path,page.status=='published'] }+SunEngine::CITIES.keys.map { |city_id|["/soncni-vzhod-in-zahod/#{city_id}/",true] }+[['/fotografije-in-licence/',true],['/isci/',false]]
+paths=Page.order(:path).reject { |page|page.path.match?(removed_name_path) || PublicPagePolicy.redirect(page.path) }.map { |page|[page.path,page.status=='published'] }+SunEngine::CITIES.keys.map { |city_id|["/soncni-vzhod-in-zahod/#{city_id}/",true] }+[['/fotografije-in-licence/',false],['/isci/',false]]
 paths=paths.map { |path,indexable|path.match?(%r{\A/soncni-vzhod-in-zahod/[a-z0-9-]+/\z}) ? [path,true] : [path,indexable] }.uniq { |path,_|path }
 unless partial || ENV['STATIC_LIMIT']
  # Remove only pages owned by the previous export. A deleted source must not

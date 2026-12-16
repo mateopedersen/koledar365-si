@@ -34,7 +34,9 @@ module SeoHelper
 
   def seo_photo
     return nil if @clock_change
-    @observance&.photo || (@section=='holidays' ? HolidayPhotoCatalog.find('pust') : nil)
+    feature = HolidayPhotoCatalog.feature(page_path)
+    @observance&.photo || (feature && HolidayPhotoCatalog.find(feature.fetch('photo'))) ||
+      (@section == 'holidays' ? HolidayPhotoCatalog.find('pust') : nil)
   end
 
   def seo_image

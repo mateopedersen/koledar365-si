@@ -175,6 +175,11 @@ class CityPageTest < ActionDispatch::IntegrationTest
         end
       end
     end
-    assert_select '.holiday-photo-licenses .photo-license',count:58
+    assert_select 'meta[name=robots][content=?]', 'noindex, follow'
+    assert_equal 110, HolidayPhotoCatalog.all.size
+    assert_select '.holiday-photo-licenses .photo-license', count: HolidayPhotoCatalog.all.size
+    get '/sitemap-pages.xml'
+    assert_response :success
+    refute_includes response.body, '/fotografije-in-licence/'
   end
 end

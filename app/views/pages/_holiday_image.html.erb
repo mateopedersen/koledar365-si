@@ -1,0 +1,10 @@
+<% low = photo.fetch('small_width')
+   full = photo.fetch('width')
+   lazy = local_assigns.fetch(:preview, false) %>
+<picture>
+  <img src="<%= photo.fetch('local_path') %>"
+    <% if full > low %>srcset="<%= photo.fetch('small_path') %> <%= low %>w, <%= photo.fetch('local_path') %> <%= full %>w"
+    sizes="<%= lazy ? '(max-width: 660px) 100vw, 420px' : '(max-width: 800px) 100vw, (max-width: 1440px) 50vw, 720px' %>"<% end %>
+    width="<%= full %>" height="<%= photo.fetch('height') %>" alt="<%= photo.fetch('alt_sl') %>"
+    loading="<%= lazy ? 'lazy' : 'eager' %>" fetchpriority="<%= lazy ? 'auto' : 'high' %>" decoding="async">
+</picture>
