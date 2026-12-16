@@ -30,21 +30,22 @@ async function applySizingRules(page) {
   await page.addStyleTag({ content: controlStyles });
 }
 
-test('shared controls have consistent, usable dimensions across site page families', async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem('k365.consent', JSON.stringify({
-    version: 2,
-    choice: 'essential',
-    preferences: false,
-    analytics: false,
-    advertising: false,
-    at: new Date().toISOString(),
-    expiresAt: Date.now() + 86400000,
-  })));
+// Each route gets its own browser context and timeout. A slow navigation on
+// one page should not consume the time available for the other ten pages.
+for (const route of pageFamilies) {
+  test(`shared controls have consistent, usable dimensions across site page families (${route})`, async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('k365.consent', JSON.stringify({
+      version: 2,
+      choice: 'essential',
+      preferences: false,
+      analytics: false,
+      advertising: false,
+      at: new Date().toISOString(),
+      expiresAt: Date.now() + 86400000,
+    })));
 
-  for (const width of [1440, 390]) {
-    await page.setViewportSize({ width, height: 960 });
-
-    for (const route of pageFamilies) {
+    for (const width of [1440, 390]) {
+      await page.setViewportSize({ width, height: 960 });
       const response = await page.goto(route, { waitUntil: 'domcontentloaded' });
       expect([200, 304], route).toContain(response?.status());
       await applySizingRules(page);
@@ -114,8 +115,8 @@ test('shared controls have consistent, usable dimensions across site page famili
         expect(control.height, `${route} at ${width}px: ${JSON.stringify(control)}`).toBeGreaterThanOrEqual(47);
       }
     }
-  }
-});
+  });
+}
 
 test('paired student, calendar and gallery controls keep matching box sizes', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('k365.consent', JSON.stringify({
