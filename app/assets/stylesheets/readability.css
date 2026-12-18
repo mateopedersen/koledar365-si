@@ -696,3 +696,14 @@
     overflow: visible;
   }
 }
+/* Label spacing belongs to the row gap, not below the field. */
+@media screen {
+  #vsebina :is(.astro-toolbar, .tool-inline-form, .tool-filter-row, .tool-fields, form.filters) {
+    align-items: end;
+  }
+  #vsebina :is(.astro-toolbar, .tool-inline-form, .tool-filter-row, .tool-fields, form.filters) > label,
+  #vsebina form.filters > button,
+  #vsebina .date-fields > .date-swap {
+    margin-block: 0;
+  }
+}
