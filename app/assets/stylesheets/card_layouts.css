@@ -86,3 +86,60 @@
     padding: 10px 12px;
   }
 }
+
+/* Keep each title with its number, and put files at the same height. */
+@media screen and (max-width: 379px) {
+  #vsebina .design-grid { grid-template-columns: minmax(0, 1fr); }
+  #vsebina .design-card img[data-preview-design] { height: 225px; }
+}
+@media screen and (min-width: 521px) {
+  #vsebina .lunar-download-grid > article.panel {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  #vsebina .lunar-download-grid > article.panel > h3 { margin-bottom: auto; }
+  @supports (grid-template-rows: subgrid) {
+    #vsebina .lunar-download-grid > article.panel {
+      display: grid;
+      grid-row: span 6;
+      grid-template-rows: subgrid;
+      row-gap: 0;
+      align-items: start;
+    }
+  }
+}
+@media screen {
+  #vsebina .countdown-categories { container: countdown-choices / inline-size; }
+  #vsebina .countdown-categories button {
+    flex-wrap: wrap;
+    gap: 4px 6px;
+    padding-inline: 5px;
+    overflow-wrap: normal;
+    hyphens: none;
+  }
+}
+@container countdown-choices (max-width: 27rem) {
+  #vsebina .countdown-categories button {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: center;
+  }
+}
+@media screen and (max-width: 379px) {
+  #vsebina .shift-saved .shift-saved__actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media screen {
+  #vsebina .design-card > div:has(> .actions) { container: design-copy / inline-size; }
+  #vsebina .student-backup-actions .student-file-button > input[type=file] { min-height: 0; margin: 0; padding: 0; border: 0; }
+}
+@container design-copy (max-width: 162px) {
+  #vsebina .design-card > div > h3 {
+    grid-template-columns: 28px minmax(0, 1fr);
+    gap: 6px;
+    font-size: 16px;
+  }
+  #vsebina .design-card h3 > .design-number { min-width: 28px; width: 28px; height: 28px; }
+}
