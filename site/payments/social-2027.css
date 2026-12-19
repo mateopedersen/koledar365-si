@@ -112,8 +112,8 @@
 #vsebina .csd-form-actions a{font-size:.94rem;min-height:42px;display:inline-flex;align-items:center;justify-content:center;line-height:1.2;gap:8px;font-weight:700}
 #vsebina .csd-form-actions .csd-direct{padding:9px 15px;border-radius:8px}
 #vsebina .csd-direct span{font-size:1.2em;line-height:1}
-#vsebina .csd-forms .csd-direct[data-csd-action=pdf]{color:#084788;background:#e8f2ff;border-color:#a4c5ea}
-#vsebina .csd-forms .csd-direct[data-csd-action=pdf]:hover{background:#d4e7ff}
+#vsebina .csd-forms .csd-direct:is([data-csd-action=pdf],[data-csd-action=word]){color:#084788;background:#e8f2ff;border-color:#a4c5ea}
+#vsebina .csd-forms .csd-direct:is([data-csd-action=pdf],[data-csd-action=word]):hover{background:#d4e7ff}
 #vsebina .csd-forms :is(.csd-explain,.csd-local a){color:#0051ac;text-underline-offset:3px;text-decoration:underline}
 #vsebina .csd-forms .csd-local{margin-top:18px;padding:18px 22px;border-radius:12px;background:#eef5fe;color:#153956}
 #vsebina .csd-forms a:focus-visible{outline:3px solid #286dd4;outline-offset:3px}
@@ -147,4 +147,10 @@
     #vsebina .csd-form-group li{justify-content:flex-start}
     #vsebina .csd-form-actions{margin-top:auto;padding-top:12px}
   }
+}
+
+@media screen and (max-width:480px){
+  #vsebina .csd-form-actions:has([data-csd-action=pdf]+[data-csd-action=word]){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(132px,100%),1fr));gap:8px}
+  #vsebina .csd-form-actions:has([data-csd-action=pdf]+[data-csd-action=word]) .csd-direct{padding-inline:6px;gap:4px;font-size:.9rem}
+  #vsebina .csd-form-actions:has([data-csd-action=pdf]+[data-csd-action=word]) .csd-explain{grid-column:1/-1;justify-self:start;min-height:32px}
 }

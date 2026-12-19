@@ -14,12 +14,14 @@ function init(root){
   function showForms(category) {
     if (!choices || choices.dataset.for === category) return;
     choices.dataset.for = category;
-    const links = formEntries.filter(item => item.dataset.csdBenefits.split(' ').includes(category)).map(item => {
-      const link = item.querySelector('[data-csd-action]').cloneNode(false);
-      link.removeAttribute('data-csd-action');
-      link.textContent = link.getAttribute('aria-label');
-      return link;
-    });
+    const links = formEntries.filter(item => item.dataset.csdBenefits.split(' ').includes(category))
+      .flatMap(item => [...item.querySelectorAll('[data-csd-action]')])
+      .map(original => {
+        const link = original.cloneNode(false);
+        link.removeAttribute('data-csd-action');
+        link.textContent = link.getAttribute('aria-label');
+        return link;
+      });
     get('[data-csd-links]').replaceChildren(...links);
     choices.hidden = links.length === 0;
   }
