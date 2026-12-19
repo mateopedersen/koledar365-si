@@ -83,7 +83,8 @@ test('payment coverage ends honestly and preserves the single January carry-over
   await page.clock.setFixedTime(new Date('2027-01-06T12:00:00Z'));await page.goto('/izplacila-pokojnin/');await dismiss(page);
   await expect(page.locator('[data-payment-next-date]')).toContainText('Ni potrjenega');await expect(page.locator('[data-payment-next-date]')).not.toHaveAttribute('datetime',/\d/);
   await page.goto('/izplacila-socialnih-transferjev/?mesec=2027-01&prihodnji=0');
-  await expect(page.locator('[data-payment-row]:visible')).toHaveCount(1);await expect(page.locator('[data-payment-row]:visible')).toContainText('2027');await expect(page.locator('[data-payment-row]:visible')).toContainText(/december 2026/i);
+  await expect(page.locator('[data-payment-row]:visible')).toHaveCount(12);
+  await expect(page.locator('[data-payment-row]:visible').first()).toContainText(/december 2026/i);
 });
 
 test('2027 pension limits and transfer publication status stay distinct from confirmed downloads', async ({page}) => {
@@ -97,13 +98,21 @@ test('2027 pension limits and transfer publication status stay distinct from con
 
   await page.goto('/izplacila-socialnih-transferjev/');
   await expect(page.locator('[data-payment-2027-month]')).toHaveCount(12);
-  await expect(page.locator('#koledar-2027 [datetime]')).toHaveCount(1);
-  await expect(page.locator('[data-payment-2027-month="2027-01"] time')).toHaveAttribute('datetime', '2027-01-05');
-  await expect(page.locator('[data-payment-2027-month="2027-02"]')).toContainText('Čaka na objavo');
-  await expect(page.locator('#kako-do-izplacila').getByRole('link', {name: 'Uradna vloga za varstveni dodatek'})).toBeVisible();
+  await expect(page.locator('[data-pay-period]')).toHaveCount(12);
+  await expect(page.locator('[data-payment-download]')).toHaveAttribute('href','/payments/socialni-transferji-2027.ics');
+  await expect(page.locator('[data-plan-row]')).toHaveCount(154);
+  await expect(page.locator('[data-plan-row="159"] .csd-date time')).toHaveAttribute('datetime','2028-01-03');
+  await page.locator('[data-pay-period="2027-10"]').click();
+  await expect(page.locator('[data-payment-row]:visible')).toHaveCount(15);
+  const forms = page.locator('#kako-do-izplacila');
+  await expect(forms.locator('[data-csd-action="online"]')).toHaveCount(12);
+  await expect(forms.locator('[data-csd-action="pdf"]')).toHaveCount(4);
+  await expect(forms.getByRole('link', {name:'Prenesi PDF – Varstveni dodatek'})).toHaveAttribute('href', 'https://www.gov.si/assets/Vloga-za-varstveni-dodatek.pdf');
+  await expect(forms.getByRole('link', {name:/Začni vlogo – Otroški dodatek/})).toHaveAttribute('href', 'https://e-uprava.gov.si/storitve/pripraviObrazec.esju?id=8328');
+  await expect(page.locator('.payment-actions .csd-jump')).toHaveAttribute('href','#terminski-plan-2027');
 });
 
-test('the 12 payment cards stay uniform even when only January has a published date', async ({page}) => {
+test('the 12 payment cards stay uniform across published and provisional schedules', async ({page}) => {
   for (const path of ['/izplacila-socialnih-transferjev/', '/izplacila-pokojnin/']) {
     await page.goto(path);
     await dismiss(page);

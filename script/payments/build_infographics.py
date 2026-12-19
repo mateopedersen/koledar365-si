@@ -104,16 +104,36 @@ def status_graphic(title, subtitle, stem, cards, source):
     canvas.save(stem)
 
 
-carryover = next(event for event in DATA['events'] if event['source_id'] == 'csd' and event['plan_month'] == '2026-12' and event['category'] == 'socialna-pomoc-2')
-day = date.fromisoformat(carryover['date'])
-status_graphic(
-    'Socialni transferji 2027', 'Kaj je potrjeno in kje preveriti naslednje nakazilo',
-    'socialni-transferji-2027', [
-        ('POTRJENO V NAČRTU CSD ZA 2026', f'{day.day}. januar {day.year}', [
-            'Denarna socialna pomoč: II. obdelava', 'Izplačilo po decembrskem načrtu.']),
-        ('CELOTNI NAČRT ZA 2027', 'Čaka na objavo', [
-            'Za nove termine preverite načrt CSD', 'in obvestila svojega centra.']),
-    ], 'Vir: CSD Savinjsko-Šaleška in pregled terminskih planov na GOV.SI.')
+def social_schedule_2027():
+    chart = Drawing('Socialni transferji 2027 – izbrana nakazila po mesecih izplačila')
+    chart.rect(0,0,WIDTH,146,'#10375e')
+    chart.rect(0,0,WIDTH,7,'#1874ed')
+    chart.text(47,51,'KOLEDAR365   /   SLOVENIJA',17,'#bcdcff',True)
+    chart.text(47,108,'Socialni transferji 2027',46,'#ffffff',True)
+    chart.text(1390,97,'Mesec izplačila',23,'#dbedf4',True,'right')
+    columns = [('stipendije','Štipendije'),('otroski-dodatek','Otroški dodatek'),
+               ('socialna-pomoc-1','DSP I.'),('socialna-pomoc-2','DSP II.'),('varstveni-dodatek','Varstveni dodatek')]
+    centers = [341,582,797,995,1246]
+    chart.rect(34,165,1372,54,'#dceaf2',8)
+    chart.text(59,199,'Mesec',19,INK,True)
+    for (_,title),cx in zip(columns,centers):
+        chart.text(cx,199,title,18,INK,True,'center')
+    for month in range(1,13):
+        y=222+(month-1)*46
+        chart.rect(34,y,1372,45,'#ffffff' if month%2 else '#eef4f8')
+        chart.text(59,y+30,MONTHS[month-1],20,INK,True)
+        for (cat,_),cx in zip(columns,centers):
+            days=[date.fromisoformat(e['date']).strftime('%-d.%-m.') for e in DATA['events']
+                  if e['date'].startswith(f'2027-{month:02}-') and e['category']==cat]
+            assert len(days)==(2 if cat=='stipendije' and month in (10,11) else 1), (month,cat,days)
+            chart.text(cx,y+30,' / '.join(days),20,'#0054b8' if cat.startswith('socialna') else INK,True,'center')
+    chart.text(45,813,'DSP = denarna socialna pomoč. Pri štipendijah sta oktobra in novembra dodana termina za državne štipendije.',17,MUTED)
+    chart.text(45,853,'Vir: GOV.SI in CSD (prenos iz decembra 2026)',17,INK,True)
+    chart.text(1392,853,'koledar365.si/izplacila-socialnih-transferjev/',17,BLUE,True,'right')
+    chart.save('socialni-transferji-2027')
+
+
+social_schedule_2027()
 
 status_graphic(
     'Izplačila pokojnin 2027', 'Kako brati mesečni pregled rokov in objavljenih datumov',

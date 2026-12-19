@@ -1,0 +1,34 @@
+<% planned = guide.plan.group_by { |e| e.fetch('plan_month') } %>
+<section class="csd-plan" id="terminski-plan-2027" aria-labelledby="csd-plan-title">
+  <header class="csd-plan-head">
+    <div>
+      <p class="csd-kicker">GOV.SI <span aria-hidden="true">/</span> 12 MESECEV</p>
+      <h2 id="csd-plan-title">Celotna tabela izplačil 2027</h2>
+      <p>Izberite mesec iz terminskega plana. Datum nakazila je označen modro.</p>
+    </div>
+    <a class="csd-file" href="<%= guide.source.fetch('url') %>"><span aria-hidden="true">↓</span> Izvirnik (Excel)</a>
+  </header>
+  <p class="csd-help"><strong>Rok za vnos na CSD</strong> velja do 15. ure, ob petkih do 14. ure. To je rok za center, ne za oddajo vaše vloge. Kratice so povzete iz izvirnika.</p>
+  <% planned.each do |key, events| %>
+    <% number = key.last(2); name = CalendarEngine::MONTHS.fetch(number.to_i - 1).capitalize %>
+    <details class="csd-month" id="plan-<%= key %>" <%= 'open' if key == guide.initial_month %>>
+      <summary><span class="csd-no"><%= number %></span><strong><%= name %> 2027</strong><span class="csd-size"><%= events.size %> postavk</span><span aria-hidden="true" class="csd-expand"></span></summary>
+      <table class="csd-rows">
+        <caption class="sr-only">Načrt za <%= name.downcase %> 2027. Roki za vnos na centru in datumi izplačil.</caption>
+        <thead><tr><th scope="col">Vrsta prejemka</th><th scope="col">Rok za vnos na CSD</th><th scope="col">Datum izplačila</th></tr></thead>
+        <tbody>
+        <% events.each do |e| %>
+          <tr data-plan-row="<%= e.fetch('source_row') %>">
+            <th scope="row"><%= guide.label(e) %><small><%= e.fetch('code') %></small></th>
+            <% %w[cutoff date].each do |field| %>
+              <% d = Date.iso8601(e.fetch(field)) %>
+              <td class="csd-<%= field %>"><span><%= field == 'date' ? 'Izplačilo' : 'Vnos na CSD' %></span><time datetime="<%= d.iso8601 %>"><strong><%= d.strftime('%-d. %-m. %Y') %></strong> <small><%= CalendarEngine::DAYS.fetch(d.cwday - 1) %></small></time></td>
+            <% end %>
+          </tr>
+        <% end %>
+        </tbody>
+      </table>
+    </details>
+  <% end %>
+  <p class="csd-foot">Druga obdelava denarne socialne pomoči za december 2027 ima datum izplačila <strong>3. 1. 2028</strong>. Oznako OD2 za oktober smo ohranili tako, kot je zapisana v načrtu.</p>
+</section>

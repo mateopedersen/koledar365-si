@@ -51,10 +51,33 @@ test('social payments preserve the actual January 2027 carry-over and original D
 test('published payment files exactly match their source category and date values',()=>{
   const ids=new Set();for(const event of payments.events){assert.equal(isDate(event.date),true);assert.equal(ids.has(event.id),false);ids.add(event.id);assert.ok(payments.categories[event.category]);assert.ok(payments.sources[event.source_id]);}
   for(const [key,category] of Object.entries(payments.categories)){
-    const events=payments.events.filter(e=>e.category===key);
+    if(category.source_id==='mddsz2027') continue;
+    const events=payments.events.filter(e=>e.category===key && e.source_id!=='mddsz2027');
     const ics=fs.readFileSync(new URL(`../public/payments/${key}-2026.ics`,import.meta.url),'utf8');
     assert.equal((ics.match(/BEGIN:VEVENT/g)||[]).length,events.length);
     for(const event of events)assert.ok(ics.includes('DTSTART;VALUE=DATE:'+event.date.replaceAll('-','')));
     assert.ok(paymentEvents(events,payments.categories,payments.sources).every(e=>e.description.includes(payments.sources[category.source_id].url)));
+  }
+});
+
+test('2027 payment calendar follows pay dates, keeps separate October runs and both year boundaries', () => {
+  const plan = payments.events.filter(e=>e.source_id==='mddsz2027');
+  assert.equal(plan.length,154);
+  assert.equal(new Set(plan.map(e=>e.source_row)).size,154);
+  assert.ok(plan.every(e=>isDate(e.date) && isDate(e.cutoff) && e.date > e.cutoff));
+  assert.equal(plan.at(-1).date,'2028-01-03');
+  const paid = payments.events.filter(e=>e.date.startsWith('2027-'));
+  assert.equal(paid.length,154);
+  assert.equal(paid[0].date,'2027-01-05');
+  assert.equal(paid[0].plan_month,'2026-12');
+  assert.equal(filterPayments(paid,{month:'2027-10',upcoming:false}).length,15);
+  for(const key of ['socialni-transferji', ...new Set(paid.map(e=>e.category))]) {
+    const expected=paid.filter(e=>key==='socialni-transferji'||e.category===key);
+    const ics=fs.readFileSync(new URL(`../public/payments/${key}-2027.ics`,import.meta.url),'utf8');
+    assert.equal((ics.match(/BEGIN:VEVENT/g)||[]).length,expected.length);
+    for (const e of expected) {
+      const block=ics.split('BEGIN:VEVENT').find(x=>x.includes('UID:'+e.id+'@koledar365.si'));
+      assert.ok(block?.includes('DTSTART;VALUE=DATE:'+e.date.replaceAll('-','')));
+    }
   }
 });

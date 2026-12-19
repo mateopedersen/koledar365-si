@@ -6,16 +6,19 @@
       <% if guide.pension? %>
         <p>»Najpozneje« označuje zadnji delovni dan po 111. členu ZPIZ-2. ZPIZ lahko izbere zgodnejši dan. Objavljeni termini so posebej označeni.</p>
       <% else %>
-        <p>Pri denarni socialni pomoči iz druge decembrske obdelave je datum nakazila že v januarju. Drugih datumov ne preračunavamo iz lanskega razporeda.</p>
+        <p>Izberite mesec, da odprete seznam nakazil. Pri drugi obdelavi denarne socialne pomoči je nakazilo praviloma v naslednjem mesecu.</p>
       <% end %>
     </div>
-    <a class="button" href="<%= guide.pension? ? guide.source.fetch('url') : PaymentCalendar::SOCIAL_PLANS %>"><%= guide.pension? ? 'Preveri ZPIZ' : 'Preveri plan CSD' %></a>
+    <a class="button" href="<%= guide.pension? ? guide.source.fetch('url') : PaymentCalendar::SOCIAL_PLANS %>"><%= guide.pension? ? 'Preveri ZPIZ' : 'Preveri GOV.SI' %></a>
   </div>
   <ul class="payment-month-grid">
     <% months.each do |row| %>
       <li data-payment-2027-month="<%= row.fetch(:month).strftime('%Y-%m') %>">
         <h3><%= CalendarEngine::MONTHS.fetch(row.fetch(:month).month - 1).capitalize %></h3>
-        <% if row.fetch(:confirmed).any? %>
+        <% if !guide.pension? && row.fetch(:confirmed).any? %>
+          <small class="payment-month-state is-confirmed"><%= row.fetch(:confirmed).size %> terminov</small>
+          <a class="pay-period" data-pay-period="<%= row.fetch(:month).strftime('%Y-%m') %>" href="#koledar-izplacil" aria-label="Prikaži nakazila za <%= CalendarEngine::MONTHS.fetch(row.fetch(:month).month - 1) %> 2027">Datumi <span aria-hidden="true">→</span></a>
+        <% elsif row.fetch(:confirmed).any? %>
           <% first, *others = row.fetch(:confirmed) %>
           <small class="payment-month-state is-confirmed">Objavljeno</small>
           <% if others.empty? %>
@@ -34,7 +37,7 @@
   </ul>
   <% months.each do |row| %>
     <% items = row.fetch(:confirmed) %>
-    <% next if items.empty? || (guide.pension? && items.one?) %>
+    <% next if !guide.pension? || items.size <= 1 %>
     <ul class="payment-month-events" id="nakazila-<%= row.fetch(:month).month %>">
       <% items.each do |event| %>
         <li>
@@ -66,8 +69,9 @@
   <% end %>
 </section>
 
+<% if guide.pension? %>
 <section class="payment-overview payment-applications" id="kako-do-izplacila" aria-labelledby="payment-applications-title">
-  <h2 id="payment-applications-title"><%= guide.pension? ? 'Kako do prve starostne pokojnine?' : 'Kako zaprositi za socialne prejemke?' %></h2>
+  <h2 id="payment-applications-title">Kako do prve starostne pokojnine?</h2>
   <ol>
     <% guide.application_steps.each do |title, content, links| %>
       <li>
@@ -80,3 +84,4 @@
     <% end %>
   </ol>
 </section>
+<% end %>
