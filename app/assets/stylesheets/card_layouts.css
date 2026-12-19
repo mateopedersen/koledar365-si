@@ -195,3 +195,13 @@
 @media screen and (min-width: 381px) {
   #vsebina .family-planner .family-stats { grid-template-columns: repeat(auto-fit,minmax(min(100%,155px),1fr)); }
 }
+
+@media screen {
+  #vsebina .topic-experience .payment-table td button[data-payment-event] {
+    min-width: max-content;
+    white-space: nowrap;
+    padding-inline: 6px;
+    font-size: 15px;
+  }
+  #vsebina td:has(> button[data-payment-event]) { width: auto; min-width: 102px; }
+}
