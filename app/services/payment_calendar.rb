@@ -85,10 +85,10 @@ class PaymentCalendar
         ['Dodatek za veliko družino', 'Če ste vložili vlogo za otroški dodatek, CSD o tem dodatku odloči po uradni dolžnosti.', 683]
       ],
       'Denarna pomoč in oskrba' => [
-        ['Denarna socialna pomoč', 'Polna vloga za pravice iz javnih sredstev. Uporabite jo tudi za več pravic hkrati.', 1468, 'https://e-uprava.gov.si/.download/vloge/datoteka?file=22470&lang=si'],
-        ['Izredna denarna socialna pomoč', 'Za izredne stroške. Vpišite namen in znesek, ki ga potrebujete.', 4045, 'https://e-uprava.gov.si/.download/vloge/datoteka?file=14810&lang=si'],
-        ['Varstveni dodatek', 'Z isto vlogo lahko zaprosite tudi za denarno socialno pomoč.', 5025, 'https://www.gov.si/assets/Vloga-za-varstveni-dodatek.pdf'],
-        ['Oskrbovalec družinskega člana', 'Za uveljavljanje pravice in izbiro oskrbovalca.', nil, 'https://www.gov.si/assets/ministrstva/MDDSZ/MSP/Dolgotrajna-oskrba/Vloge/Vloga-za-uveljavljanje-pravice-do-oskrbovalca-druzinskega-clana-in-izbiro-oskrbovalca-druzinskega-clana.pdf']
+        ['Denarna socialna pomoč', 'Polna vloga za pravice iz javnih sredstev. Uporabite jo tudi za več pravic hkrati.', 1468, { pdf: 22470, word: 22435 }],
+        ['Izredna denarna socialna pomoč', 'Za izredne stroške. Vpišite namen in znesek, ki ga potrebujete.', 4045, { pdf: 22475, word: 22433 }],
+        ['Varstveni dodatek', 'Z isto vlogo lahko zaprosite tudi za denarno socialno pomoč.', 5025, { word: 21430 }],
+        ['Oskrbovalec družinskega člana', 'Za uveljavljanje pravice in izbiro oskrbovalca.', nil, { pdf: 'https://www.gov.si/assets/ministrstva/MDDSZ/MSP/Dolgotrajna-oskrba/Vloge/Vloga-za-uveljavljanje-pravice-do-oskrbovalca-druzinskega-clana-in-izbiro-oskrbovalca-druzinskega-clana.pdf' }]
       ],
       'Rojstvo in starševstvo' => [
         ['Pomoč ob rojstvu otroka', 'Vloga za državno pomoč ob rojstvu otroka.', 3525],
@@ -103,6 +103,22 @@ class PaymentCalendar
         ['Pomoč pri nakupu vinjete', nil, 7145]
       ]
     }
+  end
+
+  def application_instructions(id)
+    return unless id
+
+    prefix = [8328, 8329, 9225, 1468, 5025, 6325, 7146, 7145].include?(id) ? '/si' : ''
+    "https://e-uprava.gov.si#{prefix}/podrocja/vloge/vloga.html?id=#{id}&lang=si"
+  end
+
+  def application_actions(id, files)
+    return [[:online, 'Začni vlogo', "https://e-uprava.gov.si/storitve/pripraviObrazec.esju?id=#{id}"]] unless files
+
+    files.map do |kind, target|
+      url = target.is_a?(Integer) ? "https://e-uprava.gov.si/.download/vloge/datoteka?file=#{target}" : target
+      [kind, kind == :pdf ? 'Prenesi PDF' : 'Prenesi Word', url]
+    end
   end
 
   def application_categories(form_id)

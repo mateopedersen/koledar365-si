@@ -106,8 +106,10 @@ test('2027 pension limits and transfer publication status stay distinct from con
   await expect(page.locator('[data-payment-row]:visible')).toHaveCount(15);
   const forms = page.locator('#kako-do-izplacila');
   await expect(forms.locator('[data-csd-action="online"]')).toHaveCount(12);
-  await expect(forms.locator('[data-csd-action="pdf"]')).toHaveCount(4);
-  await expect(forms.getByRole('link', {name:'Prenesi PDF – Varstveni dodatek'})).toHaveAttribute('href', 'https://www.gov.si/assets/Vloga-za-varstveni-dodatek.pdf');
+  await expect(forms.locator('[data-csd-action="pdf"]')).toHaveCount(3);
+  await expect(forms.locator('[data-csd-action="word"]')).toHaveCount(3);
+  await expect(forms.getByRole('link', {name:'Prenesi Word – Varstveni dodatek'})).toHaveAttribute('href', 'https://e-uprava.gov.si/.download/vloge/datoteka?file=21430');
+  await expect(forms.getByRole('link', {name:'Prenesi PDF – Izredna denarna socialna pomoč'})).toHaveAttribute('href', 'https://e-uprava.gov.si/.download/vloge/datoteka?file=22475');
   await expect(forms.getByRole('link', {name:/Začni vlogo – Otroški dodatek/})).toHaveAttribute('href', 'https://e-uprava.gov.si/storitve/pripraviObrazec.esju?id=8328');
   await expect(page.locator('.payment-actions .csd-jump')).toHaveAttribute('href','#terminski-plan-2027');
 });

@@ -1,22 +1,22 @@
 <section class="csd-forms" id="kako-do-izplacila" aria-labelledby="payment-applications-title">
   <header>
     <h2 id="payment-applications-title">Vloge za socialne prejemke</h2>
-    <p><strong>Začni vlogo</strong> odpre prijavo na eUpravi. Za elektronsko oddajo potrebujete e-identiteto. Obrazec <strong>PDF</strong> izpolnite in oddajte pristojnemu centru za socialno delo (CSD).</p>
+    <p><strong>Začni vlogo</strong> odpre prijavo na eUpravi. Za elektronsko oddajo potrebujete e-identiteto. Obrazec <strong>PDF</strong> ali <strong>Word</strong> izpolnite in oddajte pristojnemu centru za socialno delo (CSD).</p>
   </header>
   <div class="csd-form-grid">
     <% guide.social_applications.each do |heading, entries| %>
       <section class="csd-form-group">
         <h3><%= heading %></h3>
         <ul>
-          <% entries.each do |name, description, id, file| %>
-            <% instructions = id && "https://e-uprava.gov.si#{[8328,8329,9225,1468,5025,6325,7146,7145].include?(id) ? '/si' : ''}/podrocja/vloge/vloga.html?id=#{id}&lang=si" %>
-            <% action = file || "https://e-uprava.gov.si/storitve/pripraviObrazec.esju?id=#{id}" %>
-            <% label = file ? 'Prenesi PDF' : 'Začni vlogo' %>
+          <% entries.each do |name, description, id, files| %>
+            <% instructions = guide.application_instructions(id) %>
             <li data-csd-benefits="<%= guide.application_categories(id).join(' ') %>">
               <h4><%= name %></h4>
               <% if description %><p><%= description %></p><% end %>
               <div class="csd-form-actions">
-                <a class="csd-direct" href="<%= action %>" data-csd-action="<%= file ? 'pdf' : 'online' %>" aria-label="<%= label %> – <%= name %>"><%= label %> <span aria-hidden="true"><%= file ? '↓' : '→' %></span></a>
+                <% guide.application_actions(id, files).each do |kind, label, action| %>
+                  <a class="csd-direct" href="<%= action %>" data-csd-action="<%= kind %>" aria-label="<%= label %> – <%= name %>"><%= label %> <span aria-hidden="true"><%= kind == :online ? '→' : '↓' %></span></a>
+                <% end %>
                 <% if instructions %>
                   <a class="csd-explain" href="<%= instructions %>" aria-label="Navodila eUprave – <%= name %>">Navodila</a>
                 <% end %>
