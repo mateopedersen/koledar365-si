@@ -17,7 +17,7 @@
         <h3><%= CalendarEngine::MONTHS.fetch(row.fetch(:month).month - 1).capitalize %></h3>
         <% if !guide.pension? && row.fetch(:confirmed).any? %>
           <small class="payment-month-state is-confirmed"><%= row.fetch(:confirmed).size %> terminov</small>
-          <a class="pay-period" data-pay-period="<%= row.fetch(:month).strftime('%Y-%m') %>" href="#koledar-izplacil" aria-label="Prikaži nakazila za <%= CalendarEngine::MONTHS.fetch(row.fetch(:month).month - 1) %> 2027">Datumi <span aria-hidden="true">→</span></a>
+          <a class="pay-period" data-pay-period="<%= row.fetch(:month).strftime('%Y-%m') %>" href="#koledar-izplacil" aria-label="Datumi nakazil za <%= CalendarEngine::MONTHS.fetch(row.fetch(:month).month - 1) %> 2027">Datumi <span aria-hidden="true">→</span></a>
         <% elsif row.fetch(:confirmed).any? %>
           <% first, *others = row.fetch(:confirmed) %>
           <small class="payment-month-state is-confirmed">Objavljeno</small>
