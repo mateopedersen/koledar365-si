@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "checked_on": "2026-10-21",
-  "plan_year": 2026,
+  "checked_on": "2026-12-19",
+  "plan_year": 2027,
   "sources": {
     "zpiz": {
       "title": "ZPIZ – Izplačilni dnevi",
@@ -14,6 +14,14 @@
       "url": "https://www.csd-slovenije.si/csd-savinjsko-saleska/obvestila/terminski-plan-izplacil-javnih-transferjev-za-leto-2026/",
       "checked_on": "2026-10-21",
       "sha256": "1304f98431759f7ce403d43b52ffb2ee42e0fa6330d162f2fb3da6ccca8cb815"
+    },
+    "mddsz2027": {
+      "title": "GOV.SI – Terminski plan izplačil javnih transferjev za leto 2027",
+      "url": "https://www.gov.si/assets/ministrstva/MDDSZ/Direktorat-za-socialne-zadeve-/Terminski_plan_2027.xlsx",
+      "checked_on": "2026-12-19",
+      "sha256": "1e72b3d9e75e222ddaaa27cfff89828ebbf0b971f10df2980e2b5c63f7cfdd53",
+      "sheet": "2027",
+      "range": "A6:D159"
     }
   },
   "categories": {
@@ -91,6 +99,11 @@
       "label": "Izvozne dajatve",
       "source_label": "izvozne dajatve",
       "source_id": "csd"
+    },
+    "od2": {
+      "label": "OD2 (oznaka v načrtu)",
+      "source_label": "OD2",
+      "source_id": "mddsz2027"
     }
   },
   "events": [
@@ -1234,6 +1247,1557 @@
       "date": "2027-01-05",
       "plan_month": "2026-12",
       "source_id": "csd"
+    },
+    {
+      "id": "stipendije-2027-01",
+      "category": "stipendije",
+      "date": "2027-01-08",
+      "plan_month": "2027-01",
+      "source_id": "mddsz2027",
+      "source_row": 6,
+      "code": "DS, Zois STIP",
+      "cutoff": "2026-12-29"
+    },
+    {
+      "id": "starsevski-dodatek-2027-01",
+      "category": "starsevski-dodatek",
+      "date": "2027-01-13",
+      "plan_month": "2027-01",
+      "source_id": "mddsz2027",
+      "source_row": 7,
+      "code": "PRO, SD, REJ",
+      "cutoff": "2027-01-04"
+    },
+    {
+      "id": "druzinski-dodatki-2027-01",
+      "category": "druzinski-dodatki",
+      "date": "2027-01-14",
+      "plan_month": "2027-01",
+      "source_id": "mddsz2027",
+      "source_row": 9,
+      "code": "DVD, DNO",
+      "cutoff": "2027-01-05"
+    },
+    {
+      "id": "otroski-dodatek-2027-01",
+      "category": "otroski-dodatek",
+      "date": "2027-01-14",
+      "plan_month": "2027-01",
+      "source_id": "mddsz2027",
+      "source_row": 8,
+      "code": "OD",
+      "cutoff": "2027-01-04"
+    },
+    {
+      "id": "druzinski-pomocnik-2027-01",
+      "category": "druzinski-pomocnik",
+      "date": "2027-01-15",
+      "plan_month": "2027-01",
+      "source_id": "mddsz2027",
+      "source_row": 12,
+      "code": "DPID DR (poračun)",
+      "cutoff": "2027-01-05"
+    },
+    {
+      "id": "oskrbovalec-2027-01",
+      "category": "oskrbovalec",
+      "date": "2027-01-15",
+      "plan_month": "2027-01",
+      "source_id": "mddsz2027",
+      "source_row": 11,
+      "code": "DPID ODČ",
+      "cutoff": "2027-01-04"
+    },
+    {
+      "id": "starsevska-nadomestila-2027-01",
+      "category": "starsevska-nadomestila",
+      "date": "2027-01-15",
+      "plan_month": "2027-01",
+      "source_id": "mddsz2027",
+      "source_row": 10,
+      "code": "KDČ, DPID, SN",
+      "cutoff": "2027-01-05"
+    },
+    {
+      "id": "zdravstveni-prispevek-2027-01",
+      "category": "zdravstveni-prispevek",
+      "date": "2027-01-20",
+      "plan_month": "2027-01",
+      "source_id": "mddsz2027",
+      "source_row": 14,
+      "code": "Trajna DSP - OZP",
+      "cutoff": "2027-01-11"
+    },
+    {
+      "id": "socialna-pomoc-1-2027-01",
+      "category": "socialna-pomoc-1",
+      "date": "2027-01-21",
+      "plan_month": "2027-01",
+      "source_id": "mddsz2027",
+      "source_row": 15,
+      "code": "DSP I.obdelava",
+      "cutoff": "2027-01-12"
+    },
+    {
+      "id": "komunikacijski-dodatek-2027-01",
+      "category": "komunikacijski-dodatek",
+      "date": "2027-01-29",
+      "plan_month": "2027-01",
+      "source_id": "mddsz2027",
+      "source_row": 13,
+      "code": "KD",
+      "cutoff": "2027-01-08"
+    },
+    {
+      "id": "varstveni-dodatek-2027-01",
+      "category": "varstveni-dodatek",
+      "date": "2027-01-29",
+      "plan_month": "2027-01",
+      "source_id": "mddsz2027",
+      "source_row": 16,
+      "code": "VD",
+      "cutoff": "2027-01-20"
+    },
+    {
+      "id": "socialna-pomoc-2-2027-01",
+      "category": "socialna-pomoc-2",
+      "date": "2027-02-04",
+      "plan_month": "2027-01",
+      "source_id": "mddsz2027",
+      "source_row": 17,
+      "code": "DSP II.obdelava",
+      "cutoff": "2027-01-25"
+    },
+    {
+      "id": "stipendije-2027-02",
+      "category": "stipendije",
+      "date": "2027-02-10",
+      "plan_month": "2027-02",
+      "source_id": "mddsz2027",
+      "source_row": 18,
+      "code": "DS, Zois STIP",
+      "cutoff": "2027-01-27"
+    },
+    {
+      "id": "starsevski-dodatek-2027-02",
+      "category": "starsevski-dodatek",
+      "date": "2027-02-11",
+      "plan_month": "2027-02",
+      "source_id": "mddsz2027",
+      "source_row": 19,
+      "code": "PRO, SD, REJ",
+      "cutoff": "2027-01-29"
+    },
+    {
+      "id": "druzinski-dodatki-2027-02",
+      "category": "druzinski-dodatki",
+      "date": "2027-02-12",
+      "plan_month": "2027-02",
+      "source_id": "mddsz2027",
+      "source_row": 21,
+      "code": "DVD, DNO",
+      "cutoff": "2027-02-01"
+    },
+    {
+      "id": "otroski-dodatek-2027-02",
+      "category": "otroski-dodatek",
+      "date": "2027-02-12",
+      "plan_month": "2027-02",
+      "source_id": "mddsz2027",
+      "source_row": 20,
+      "code": "OD",
+      "cutoff": "2027-01-29"
+    },
+    {
+      "id": "druzinski-pomocnik-2027-02",
+      "category": "druzinski-pomocnik",
+      "date": "2027-02-15",
+      "plan_month": "2027-02",
+      "source_id": "mddsz2027",
+      "source_row": 24,
+      "code": "DPID DR (poračun)",
+      "cutoff": "2027-02-02"
+    },
+    {
+      "id": "oskrbovalec-2027-02",
+      "category": "oskrbovalec",
+      "date": "2027-02-15",
+      "plan_month": "2027-02",
+      "source_id": "mddsz2027",
+      "source_row": 23,
+      "code": "DPID ODČ",
+      "cutoff": "2027-02-01"
+    },
+    {
+      "id": "starsevska-nadomestila-2027-02",
+      "category": "starsevska-nadomestila",
+      "date": "2027-02-15",
+      "plan_month": "2027-02",
+      "source_id": "mddsz2027",
+      "source_row": 22,
+      "code": "KDČ, DPID, SN",
+      "cutoff": "2027-02-02"
+    },
+    {
+      "id": "vinjete-2027-02",
+      "category": "vinjete",
+      "date": "2027-02-16",
+      "plan_month": "2027-02",
+      "source_id": "mddsz2027",
+      "source_row": 26,
+      "code": "V, VI",
+      "cutoff": "2027-02-05"
+    },
+    {
+      "id": "zdravstveni-prispevek-2027-02",
+      "category": "zdravstveni-prispevek",
+      "date": "2027-02-18",
+      "plan_month": "2027-02",
+      "source_id": "mddsz2027",
+      "source_row": 27,
+      "code": "Trajna DSP - OZP",
+      "cutoff": "2027-02-09"
+    },
+    {
+      "id": "socialna-pomoc-1-2027-02",
+      "category": "socialna-pomoc-1",
+      "date": "2027-02-19",
+      "plan_month": "2027-02",
+      "source_id": "mddsz2027",
+      "source_row": 28,
+      "code": "DSP I.obdelava",
+      "cutoff": "2027-02-10"
+    },
+    {
+      "id": "komunikacijski-dodatek-2027-02",
+      "category": "komunikacijski-dodatek",
+      "date": "2027-02-26",
+      "plan_month": "2027-02",
+      "source_id": "mddsz2027",
+      "source_row": 25,
+      "code": "KD",
+      "cutoff": "2027-02-05"
+    },
+    {
+      "id": "varstveni-dodatek-2027-02",
+      "category": "varstveni-dodatek",
+      "date": "2027-02-26",
+      "plan_month": "2027-02",
+      "source_id": "mddsz2027",
+      "source_row": 29,
+      "code": "VD",
+      "cutoff": "2027-02-17"
+    },
+    {
+      "id": "socialna-pomoc-2-2027-02",
+      "category": "socialna-pomoc-2",
+      "date": "2027-03-04",
+      "plan_month": "2027-02",
+      "source_id": "mddsz2027",
+      "source_row": 30,
+      "code": "DSP II.obdelava",
+      "cutoff": "2027-02-23"
+    },
+    {
+      "id": "stipendije-2027-03",
+      "category": "stipendije",
+      "date": "2027-03-10",
+      "plan_month": "2027-03",
+      "source_id": "mddsz2027",
+      "source_row": 31,
+      "code": "DS, Zois STIP",
+      "cutoff": "2027-02-26"
+    },
+    {
+      "id": "starsevski-dodatek-2027-03",
+      "category": "starsevski-dodatek",
+      "date": "2027-03-11",
+      "plan_month": "2027-03",
+      "source_id": "mddsz2027",
+      "source_row": 32,
+      "code": "PRO, SD, REJ",
+      "cutoff": "2027-03-01"
+    },
+    {
+      "id": "druzinski-dodatki-2027-03",
+      "category": "druzinski-dodatki",
+      "date": "2027-03-12",
+      "plan_month": "2027-03",
+      "source_id": "mddsz2027",
+      "source_row": 34,
+      "code": "DVD, DNO",
+      "cutoff": "2027-03-02"
+    },
+    {
+      "id": "otroski-dodatek-2027-03",
+      "category": "otroski-dodatek",
+      "date": "2027-03-12",
+      "plan_month": "2027-03",
+      "source_id": "mddsz2027",
+      "source_row": 33,
+      "code": "OD",
+      "cutoff": "2027-03-01"
+    },
+    {
+      "id": "druzinski-pomocnik-2027-03",
+      "category": "druzinski-pomocnik",
+      "date": "2027-03-15",
+      "plan_month": "2027-03",
+      "source_id": "mddsz2027",
+      "source_row": 37,
+      "code": "DPID DR (poračun)",
+      "cutoff": "2027-03-02"
+    },
+    {
+      "id": "oskrbovalec-2027-03",
+      "category": "oskrbovalec",
+      "date": "2027-03-15",
+      "plan_month": "2027-03",
+      "source_id": "mddsz2027",
+      "source_row": 36,
+      "code": "DPID ODČ",
+      "cutoff": "2027-03-01"
+    },
+    {
+      "id": "starsevska-nadomestila-2027-03",
+      "category": "starsevska-nadomestila",
+      "date": "2027-03-15",
+      "plan_month": "2027-03",
+      "source_id": "mddsz2027",
+      "source_row": 35,
+      "code": "KDČ, DPID, SN",
+      "cutoff": "2027-03-02"
+    },
+    {
+      "id": "izvozne-dajatve-2027-03",
+      "category": "izvozne-dajatve",
+      "date": "2027-03-16",
+      "plan_month": "2027-03",
+      "source_id": "mddsz2027",
+      "source_row": 39,
+      "code": "ID",
+      "cutoff": "2027-03-08"
+    },
+    {
+      "id": "zdravstveni-prispevek-2027-03",
+      "category": "zdravstveni-prispevek",
+      "date": "2027-03-18",
+      "plan_month": "2027-03",
+      "source_id": "mddsz2027",
+      "source_row": 40,
+      "code": "Trajna DSP - OZP",
+      "cutoff": "2027-03-09"
+    },
+    {
+      "id": "socialna-pomoc-1-2027-03",
+      "category": "socialna-pomoc-1",
+      "date": "2027-03-19",
+      "plan_month": "2027-03",
+      "source_id": "mddsz2027",
+      "source_row": 41,
+      "code": "DSP I.obdelava",
+      "cutoff": "2027-03-10"
+    },
+    {
+      "id": "komunikacijski-dodatek-2027-03",
+      "category": "komunikacijski-dodatek",
+      "date": "2027-03-31",
+      "plan_month": "2027-03",
+      "source_id": "mddsz2027",
+      "source_row": 38,
+      "code": "KD",
+      "cutoff": "2027-03-08"
+    },
+    {
+      "id": "varstveni-dodatek-2027-03",
+      "category": "varstveni-dodatek",
+      "date": "2027-03-31",
+      "plan_month": "2027-03",
+      "source_id": "mddsz2027",
+      "source_row": 42,
+      "code": "VD",
+      "cutoff": "2027-03-19"
+    },
+    {
+      "id": "socialna-pomoc-2-2027-03",
+      "category": "socialna-pomoc-2",
+      "date": "2027-04-05",
+      "plan_month": "2027-03",
+      "source_id": "mddsz2027",
+      "source_row": 43,
+      "code": "DSP II.obdelava",
+      "cutoff": "2027-03-24"
+    },
+    {
+      "id": "stipendije-2027-04",
+      "category": "stipendije",
+      "date": "2027-04-09",
+      "plan_month": "2027-04",
+      "source_id": "mddsz2027",
+      "source_row": 44,
+      "code": "DS, Zois STIP",
+      "cutoff": "2027-03-30"
+    },
+    {
+      "id": "starsevski-dodatek-2027-04",
+      "category": "starsevski-dodatek",
+      "date": "2027-04-13",
+      "plan_month": "2027-04",
+      "source_id": "mddsz2027",
+      "source_row": 45,
+      "code": "PRO, SD, REJ",
+      "cutoff": "2027-03-31"
+    },
+    {
+      "id": "druzinski-dodatki-2027-04",
+      "category": "druzinski-dodatki",
+      "date": "2027-04-14",
+      "plan_month": "2027-04",
+      "source_id": "mddsz2027",
+      "source_row": 47,
+      "code": "DVD, DNO",
+      "cutoff": "2027-04-05"
+    },
+    {
+      "id": "otroski-dodatek-2027-04",
+      "category": "otroski-dodatek",
+      "date": "2027-04-14",
+      "plan_month": "2027-04",
+      "source_id": "mddsz2027",
+      "source_row": 46,
+      "code": "OD",
+      "cutoff": "2027-03-31"
+    },
+    {
+      "id": "druzinski-pomocnik-2027-04",
+      "category": "druzinski-pomocnik",
+      "date": "2027-04-15",
+      "plan_month": "2027-04",
+      "source_id": "mddsz2027",
+      "source_row": 50,
+      "code": "DPID DR (poračun)",
+      "cutoff": "2027-04-05"
+    },
+    {
+      "id": "oskrbovalec-2027-04",
+      "category": "oskrbovalec",
+      "date": "2027-04-15",
+      "plan_month": "2027-04",
+      "source_id": "mddsz2027",
+      "source_row": 49,
+      "code": "DPID ODČ",
+      "cutoff": "2027-04-02"
+    },
+    {
+      "id": "starsevska-nadomestila-2027-04",
+      "category": "starsevska-nadomestila",
+      "date": "2027-04-15",
+      "plan_month": "2027-04",
+      "source_id": "mddsz2027",
+      "source_row": 48,
+      "code": "KDČ, DPID, SN",
+      "cutoff": "2027-04-06"
+    },
+    {
+      "id": "zdravstveni-prispevek-2027-04",
+      "category": "zdravstveni-prispevek",
+      "date": "2027-04-19",
+      "plan_month": "2027-04",
+      "source_id": "mddsz2027",
+      "source_row": 51,
+      "code": "Trajna DSP - OZP",
+      "cutoff": "2027-04-07"
+    },
+    {
+      "id": "socialna-pomoc-1-2027-04",
+      "category": "socialna-pomoc-1",
+      "date": "2027-04-20",
+      "plan_month": "2027-04",
+      "source_id": "mddsz2027",
+      "source_row": 53,
+      "code": "DSP I.obdelava",
+      "cutoff": "2027-04-09"
+    },
+    {
+      "id": "komunikacijski-dodatek-2027-04",
+      "category": "komunikacijski-dodatek",
+      "date": "2027-04-30",
+      "plan_month": "2027-04",
+      "source_id": "mddsz2027",
+      "source_row": 52,
+      "code": "KD",
+      "cutoff": "2027-04-07"
+    },
+    {
+      "id": "varstveni-dodatek-2027-04",
+      "category": "varstveni-dodatek",
+      "date": "2027-04-30",
+      "plan_month": "2027-04",
+      "source_id": "mddsz2027",
+      "source_row": 54,
+      "code": "VD",
+      "cutoff": "2027-04-20"
+    },
+    {
+      "id": "socialna-pomoc-2-2027-04",
+      "category": "socialna-pomoc-2",
+      "date": "2027-05-03",
+      "plan_month": "2027-04",
+      "source_id": "mddsz2027",
+      "source_row": 55,
+      "code": "DSP II.obdelava",
+      "cutoff": "2027-04-21"
+    },
+    {
+      "id": "stipendije-2027-05",
+      "category": "stipendije",
+      "date": "2027-05-10",
+      "plan_month": "2027-05",
+      "source_id": "mddsz2027",
+      "source_row": 56,
+      "code": "DS, Zois STIP",
+      "cutoff": "2027-04-28"
+    },
+    {
+      "id": "starsevski-dodatek-2027-05",
+      "category": "starsevski-dodatek",
+      "date": "2027-05-12",
+      "plan_month": "2027-05",
+      "source_id": "mddsz2027",
+      "source_row": 57,
+      "code": "PRO, SD, REJ",
+      "cutoff": "2027-05-03"
+    },
+    {
+      "id": "druzinski-dodatki-2027-05",
+      "category": "druzinski-dodatki",
+      "date": "2027-05-13",
+      "plan_month": "2027-05",
+      "source_id": "mddsz2027",
+      "source_row": 59,
+      "code": "DVD, DNO",
+      "cutoff": "2027-05-04"
+    },
+    {
+      "id": "otroski-dodatek-2027-05",
+      "category": "otroski-dodatek",
+      "date": "2027-05-13",
+      "plan_month": "2027-05",
+      "source_id": "mddsz2027",
+      "source_row": 58,
+      "code": "OD",
+      "cutoff": "2027-05-03"
+    },
+    {
+      "id": "druzinski-pomocnik-2027-05",
+      "category": "druzinski-pomocnik",
+      "date": "2027-05-14",
+      "plan_month": "2027-05",
+      "source_id": "mddsz2027",
+      "source_row": 62,
+      "code": "DPID DR (poračun)",
+      "cutoff": "2027-05-04"
+    },
+    {
+      "id": "oskrbovalec-2027-05",
+      "category": "oskrbovalec",
+      "date": "2027-05-14",
+      "plan_month": "2027-05",
+      "source_id": "mddsz2027",
+      "source_row": 61,
+      "code": "DPID ODČ",
+      "cutoff": "2027-05-03"
+    },
+    {
+      "id": "starsevska-nadomestila-2027-05",
+      "category": "starsevska-nadomestila",
+      "date": "2027-05-14",
+      "plan_month": "2027-05",
+      "source_id": "mddsz2027",
+      "source_row": 60,
+      "code": "KDČ, DPID, SN",
+      "cutoff": "2027-05-04"
+    },
+    {
+      "id": "vinjete-2027-05",
+      "category": "vinjete",
+      "date": "2027-05-17",
+      "plan_month": "2027-05",
+      "source_id": "mddsz2027",
+      "source_row": 63,
+      "code": "V, VI",
+      "cutoff": "2027-05-07"
+    },
+    {
+      "id": "zdravstveni-prispevek-2027-05",
+      "category": "zdravstveni-prispevek",
+      "date": "2027-05-19",
+      "plan_month": "2027-05",
+      "source_id": "mddsz2027",
+      "source_row": 65,
+      "code": "Trajna DSP - OZP",
+      "cutoff": "2027-05-10"
+    },
+    {
+      "id": "socialna-pomoc-1-2027-05",
+      "category": "socialna-pomoc-1",
+      "date": "2027-05-20",
+      "plan_month": "2027-05",
+      "source_id": "mddsz2027",
+      "source_row": 66,
+      "code": "DSP I.obdelava",
+      "cutoff": "2027-05-11"
+    },
+    {
+      "id": "komunikacijski-dodatek-2027-05",
+      "category": "komunikacijski-dodatek",
+      "date": "2027-05-31",
+      "plan_month": "2027-05",
+      "source_id": "mddsz2027",
+      "source_row": 64,
+      "code": "KD",
+      "cutoff": "2027-05-07"
+    },
+    {
+      "id": "varstveni-dodatek-2027-05",
+      "category": "varstveni-dodatek",
+      "date": "2027-05-31",
+      "plan_month": "2027-05",
+      "source_id": "mddsz2027",
+      "source_row": 67,
+      "code": "VD",
+      "cutoff": "2027-05-19"
+    },
+    {
+      "id": "socialna-pomoc-2-2027-05",
+      "category": "socialna-pomoc-2",
+      "date": "2027-06-03",
+      "plan_month": "2027-05",
+      "source_id": "mddsz2027",
+      "source_row": 68,
+      "code": "DSP II.obdelava",
+      "cutoff": "2027-05-25"
+    },
+    {
+      "id": "stipendije-2027-06",
+      "category": "stipendije",
+      "date": "2027-06-10",
+      "plan_month": "2027-06",
+      "source_id": "mddsz2027",
+      "source_row": 69,
+      "code": "DS, Zois STIP",
+      "cutoff": "2027-05-28"
+    },
+    {
+      "id": "starsevski-dodatek-2027-06",
+      "category": "starsevski-dodatek",
+      "date": "2027-06-11",
+      "plan_month": "2027-06",
+      "source_id": "mddsz2027",
+      "source_row": 70,
+      "code": "PRO, SD, REJ",
+      "cutoff": "2027-05-31"
+    },
+    {
+      "id": "druzinski-dodatki-2027-06",
+      "category": "druzinski-dodatki",
+      "date": "2027-06-14",
+      "plan_month": "2027-06",
+      "source_id": "mddsz2027",
+      "source_row": 72,
+      "code": "DVD, DNO",
+      "cutoff": "2027-06-01"
+    },
+    {
+      "id": "otroski-dodatek-2027-06",
+      "category": "otroski-dodatek",
+      "date": "2027-06-14",
+      "plan_month": "2027-06",
+      "source_id": "mddsz2027",
+      "source_row": 71,
+      "code": "OD",
+      "cutoff": "2027-05-31"
+    },
+    {
+      "id": "druzinski-pomocnik-2027-06",
+      "category": "druzinski-pomocnik",
+      "date": "2027-06-15",
+      "plan_month": "2027-06",
+      "source_id": "mddsz2027",
+      "source_row": 75,
+      "code": "DPID DR (poračun)",
+      "cutoff": "2027-06-02"
+    },
+    {
+      "id": "oskrbovalec-2027-06",
+      "category": "oskrbovalec",
+      "date": "2027-06-15",
+      "plan_month": "2027-06",
+      "source_id": "mddsz2027",
+      "source_row": 74,
+      "code": "DPID ODČ",
+      "cutoff": "2027-06-01"
+    },
+    {
+      "id": "starsevska-nadomestila-2027-06",
+      "category": "starsevska-nadomestila",
+      "date": "2027-06-15",
+      "plan_month": "2027-06",
+      "source_id": "mddsz2027",
+      "source_row": 73,
+      "code": "KDČ, DPID, SN",
+      "cutoff": "2027-06-01"
+    },
+    {
+      "id": "izvozne-dajatve-2027-06",
+      "category": "izvozne-dajatve",
+      "date": "2027-06-16",
+      "plan_month": "2027-06",
+      "source_id": "mddsz2027",
+      "source_row": 76,
+      "code": "ID",
+      "cutoff": "2027-06-07"
+    },
+    {
+      "id": "zdravstveni-prispevek-2027-06",
+      "category": "zdravstveni-prispevek",
+      "date": "2027-06-17",
+      "plan_month": "2027-06",
+      "source_id": "mddsz2027",
+      "source_row": 78,
+      "code": "Trajna DSP - OZP",
+      "cutoff": "2027-06-08"
+    },
+    {
+      "id": "socialna-pomoc-1-2027-06",
+      "category": "socialna-pomoc-1",
+      "date": "2027-06-18",
+      "plan_month": "2027-06",
+      "source_id": "mddsz2027",
+      "source_row": 79,
+      "code": "DSP I.obdelava",
+      "cutoff": "2027-06-09"
+    },
+    {
+      "id": "komunikacijski-dodatek-2027-06",
+      "category": "komunikacijski-dodatek",
+      "date": "2027-06-30",
+      "plan_month": "2027-06",
+      "source_id": "mddsz2027",
+      "source_row": 77,
+      "code": "KD",
+      "cutoff": "2027-06-08"
+    },
+    {
+      "id": "varstveni-dodatek-2027-06",
+      "category": "varstveni-dodatek",
+      "date": "2027-06-30",
+      "plan_month": "2027-06",
+      "source_id": "mddsz2027",
+      "source_row": 80,
+      "code": "VD",
+      "cutoff": "2027-06-18"
+    },
+    {
+      "id": "socialna-pomoc-2-2027-06",
+      "category": "socialna-pomoc-2",
+      "date": "2027-07-02",
+      "plan_month": "2027-06",
+      "source_id": "mddsz2027",
+      "source_row": 81,
+      "code": "DSP II.obdelava",
+      "cutoff": "2027-06-22"
+    },
+    {
+      "id": "stipendije-2027-07",
+      "category": "stipendije",
+      "date": "2027-07-09",
+      "plan_month": "2027-07",
+      "source_id": "mddsz2027",
+      "source_row": 82,
+      "code": "DS, Zois STIP",
+      "cutoff": "2027-06-28"
+    },
+    {
+      "id": "starsevski-dodatek-2027-07",
+      "category": "starsevski-dodatek",
+      "date": "2027-07-13",
+      "plan_month": "2027-07",
+      "source_id": "mddsz2027",
+      "source_row": 83,
+      "code": "PRO, SD, REJ",
+      "cutoff": "2027-06-30"
+    },
+    {
+      "id": "druzinski-dodatki-2027-07",
+      "category": "druzinski-dodatki",
+      "date": "2027-07-14",
+      "plan_month": "2027-07",
+      "source_id": "mddsz2027",
+      "source_row": 85,
+      "code": "DVD, DNO",
+      "cutoff": "2027-07-05"
+    },
+    {
+      "id": "otroski-dodatek-2027-07",
+      "category": "otroski-dodatek",
+      "date": "2027-07-14",
+      "plan_month": "2027-07",
+      "source_id": "mddsz2027",
+      "source_row": 84,
+      "code": "OD",
+      "cutoff": "2027-06-30"
+    },
+    {
+      "id": "druzinski-pomocnik-2027-07",
+      "category": "druzinski-pomocnik",
+      "date": "2027-07-15",
+      "plan_month": "2027-07",
+      "source_id": "mddsz2027",
+      "source_row": 88,
+      "code": "DPID DR (poračun)",
+      "cutoff": "2027-07-05"
+    },
+    {
+      "id": "oskrbovalec-2027-07",
+      "category": "oskrbovalec",
+      "date": "2027-07-15",
+      "plan_month": "2027-07",
+      "source_id": "mddsz2027",
+      "source_row": 87,
+      "code": "DPID ODČ",
+      "cutoff": "2027-07-02"
+    },
+    {
+      "id": "starsevska-nadomestila-2027-07",
+      "category": "starsevska-nadomestila",
+      "date": "2027-07-15",
+      "plan_month": "2027-07",
+      "source_id": "mddsz2027",
+      "source_row": 86,
+      "code": "KDČ, DPID, SN",
+      "cutoff": "2027-07-06"
+    },
+    {
+      "id": "socialna-pomoc-1-2027-07",
+      "category": "socialna-pomoc-1",
+      "date": "2027-07-19",
+      "plan_month": "2027-07",
+      "source_id": "mddsz2027",
+      "source_row": 91,
+      "code": "DSP I.obdelava",
+      "cutoff": "2027-07-07"
+    },
+    {
+      "id": "zdravstveni-prispevek-2027-07",
+      "category": "zdravstveni-prispevek",
+      "date": "2027-07-20",
+      "plan_month": "2027-07",
+      "source_id": "mddsz2027",
+      "source_row": 90,
+      "code": "Trajna DSP - OZP",
+      "cutoff": "2027-07-06"
+    },
+    {
+      "id": "komunikacijski-dodatek-2027-07",
+      "category": "komunikacijski-dodatek",
+      "date": "2027-07-30",
+      "plan_month": "2027-07",
+      "source_id": "mddsz2027",
+      "source_row": 89,
+      "code": "KD",
+      "cutoff": "2027-07-07"
+    },
+    {
+      "id": "varstveni-dodatek-2027-07",
+      "category": "varstveni-dodatek",
+      "date": "2027-07-30",
+      "plan_month": "2027-07",
+      "source_id": "mddsz2027",
+      "source_row": 92,
+      "code": "VD",
+      "cutoff": "2027-07-20"
+    },
+    {
+      "id": "socialna-pomoc-2-2027-07",
+      "category": "socialna-pomoc-2",
+      "date": "2027-08-02",
+      "plan_month": "2027-07",
+      "source_id": "mddsz2027",
+      "source_row": 93,
+      "code": "DSP II.obdelava",
+      "cutoff": "2027-07-21"
+    },
+    {
+      "id": "stipendije-2027-08",
+      "category": "stipendije",
+      "date": "2027-08-10",
+      "plan_month": "2027-08",
+      "source_id": "mddsz2027",
+      "source_row": 94,
+      "code": "DS, Zois STIP",
+      "cutoff": "2027-07-27"
+    },
+    {
+      "id": "starsevski-dodatek-2027-08",
+      "category": "starsevski-dodatek",
+      "date": "2027-08-11",
+      "plan_month": "2027-08",
+      "source_id": "mddsz2027",
+      "source_row": 95,
+      "code": "PRO, SD, REJ",
+      "cutoff": "2027-08-02"
+    },
+    {
+      "id": "druzinski-dodatki-2027-08",
+      "category": "druzinski-dodatki",
+      "date": "2027-08-12",
+      "plan_month": "2027-08",
+      "source_id": "mddsz2027",
+      "source_row": 97,
+      "code": "DVD, DNO",
+      "cutoff": "2027-08-03"
+    },
+    {
+      "id": "otroski-dodatek-2027-08",
+      "category": "otroski-dodatek",
+      "date": "2027-08-12",
+      "plan_month": "2027-08",
+      "source_id": "mddsz2027",
+      "source_row": 96,
+      "code": "OD",
+      "cutoff": "2027-08-02"
+    },
+    {
+      "id": "starsevska-nadomestila-2027-08",
+      "category": "starsevska-nadomestila",
+      "date": "2027-08-13",
+      "plan_month": "2027-08",
+      "source_id": "mddsz2027",
+      "source_row": 98,
+      "code": "KDČ, DPID, SN",
+      "cutoff": "2027-08-03"
+    },
+    {
+      "id": "druzinski-pomocnik-2027-08",
+      "category": "druzinski-pomocnik",
+      "date": "2027-08-16",
+      "plan_month": "2027-08",
+      "source_id": "mddsz2027",
+      "source_row": 100,
+      "code": "DPID DR (poračun)",
+      "cutoff": "2027-08-03"
+    },
+    {
+      "id": "oskrbovalec-2027-08",
+      "category": "oskrbovalec",
+      "date": "2027-08-16",
+      "plan_month": "2027-08",
+      "source_id": "mddsz2027",
+      "source_row": 99,
+      "code": "DPID ODČ",
+      "cutoff": "2027-08-02"
+    },
+    {
+      "id": "zdravstveni-prispevek-2027-08",
+      "category": "zdravstveni-prispevek",
+      "date": "2027-08-18",
+      "plan_month": "2027-08",
+      "source_id": "mddsz2027",
+      "source_row": 102,
+      "code": "Trajna DSP - OZP",
+      "cutoff": "2027-08-09"
+    },
+    {
+      "id": "socialna-pomoc-1-2027-08",
+      "category": "socialna-pomoc-1",
+      "date": "2027-08-19",
+      "plan_month": "2027-08",
+      "source_id": "mddsz2027",
+      "source_row": 103,
+      "code": "DSP I.obdelava",
+      "cutoff": "2027-08-10"
+    },
+    {
+      "id": "komunikacijski-dodatek-2027-08",
+      "category": "komunikacijski-dodatek",
+      "date": "2027-08-31",
+      "plan_month": "2027-08",
+      "source_id": "mddsz2027",
+      "source_row": 101,
+      "code": "KD",
+      "cutoff": "2027-08-06"
+    },
+    {
+      "id": "varstveni-dodatek-2027-08",
+      "category": "varstveni-dodatek",
+      "date": "2027-08-31",
+      "plan_month": "2027-08",
+      "source_id": "mddsz2027",
+      "source_row": 104,
+      "code": "VD",
+      "cutoff": "2027-08-20"
+    },
+    {
+      "id": "socialna-pomoc-2-2027-08",
+      "category": "socialna-pomoc-2",
+      "date": "2027-09-03",
+      "plan_month": "2027-08",
+      "source_id": "mddsz2027",
+      "source_row": 105,
+      "code": "DSP II.obdelava",
+      "cutoff": "2027-08-25"
+    },
+    {
+      "id": "stipendije-2027-09",
+      "category": "stipendije",
+      "date": "2027-09-10",
+      "plan_month": "2027-09",
+      "source_id": "mddsz2027",
+      "source_row": 106,
+      "code": "DS, Zois STIP",
+      "cutoff": "2027-08-31"
+    },
+    {
+      "id": "starsevski-dodatek-2027-09",
+      "category": "starsevski-dodatek",
+      "date": "2027-09-13",
+      "plan_month": "2027-09",
+      "source_id": "mddsz2027",
+      "source_row": 107,
+      "code": "PRO, SD, REJ",
+      "cutoff": "2027-08-30"
+    },
+    {
+      "id": "druzinski-dodatki-2027-09",
+      "category": "druzinski-dodatki",
+      "date": "2027-09-14",
+      "plan_month": "2027-09",
+      "source_id": "mddsz2027",
+      "source_row": 109,
+      "code": "DVD, DNO",
+      "cutoff": "2027-09-01"
+    },
+    {
+      "id": "otroski-dodatek-2027-09",
+      "category": "otroski-dodatek",
+      "date": "2027-09-14",
+      "plan_month": "2027-09",
+      "source_id": "mddsz2027",
+      "source_row": 108,
+      "code": "OD",
+      "cutoff": "2027-08-30"
+    },
+    {
+      "id": "druzinski-pomocnik-2027-09",
+      "category": "druzinski-pomocnik",
+      "date": "2027-09-15",
+      "plan_month": "2027-09",
+      "source_id": "mddsz2027",
+      "source_row": 112,
+      "code": "DPID DR (poračun)",
+      "cutoff": "2027-09-02"
+    },
+    {
+      "id": "oskrbovalec-2027-09",
+      "category": "oskrbovalec",
+      "date": "2027-09-15",
+      "plan_month": "2027-09",
+      "source_id": "mddsz2027",
+      "source_row": 111,
+      "code": "DPID ODČ",
+      "cutoff": "2027-09-01"
+    },
+    {
+      "id": "starsevska-nadomestila-2027-09",
+      "category": "starsevska-nadomestila",
+      "date": "2027-09-15",
+      "plan_month": "2027-09",
+      "source_id": "mddsz2027",
+      "source_row": 110,
+      "code": "KDČ, DPID, SN",
+      "cutoff": "2027-09-06"
+    },
+    {
+      "id": "izvozne-dajatve-2027-09",
+      "category": "izvozne-dajatve",
+      "date": "2027-09-16",
+      "plan_month": "2027-09",
+      "source_id": "mddsz2027",
+      "source_row": 113,
+      "code": "ID",
+      "cutoff": "2027-09-07"
+    },
+    {
+      "id": "zdravstveni-prispevek-2027-09",
+      "category": "zdravstveni-prispevek",
+      "date": "2027-09-17",
+      "plan_month": "2027-09",
+      "source_id": "mddsz2027",
+      "source_row": 115,
+      "code": "Trajna DSP - OZP",
+      "cutoff": "2027-09-07"
+    },
+    {
+      "id": "socialna-pomoc-1-2027-09",
+      "category": "socialna-pomoc-1",
+      "date": "2027-09-20",
+      "plan_month": "2027-09",
+      "source_id": "mddsz2027",
+      "source_row": 116,
+      "code": "DSP I.obdelava",
+      "cutoff": "2027-09-08"
+    },
+    {
+      "id": "komunikacijski-dodatek-2027-09",
+      "category": "komunikacijski-dodatek",
+      "date": "2027-09-30",
+      "plan_month": "2027-09",
+      "source_id": "mddsz2027",
+      "source_row": 114,
+      "code": "KD",
+      "cutoff": "2027-09-08"
+    },
+    {
+      "id": "varstveni-dodatek-2027-09",
+      "category": "varstveni-dodatek",
+      "date": "2027-09-30",
+      "plan_month": "2027-09",
+      "source_id": "mddsz2027",
+      "source_row": 117,
+      "code": "VD",
+      "cutoff": "2027-09-21"
+    },
+    {
+      "id": "socialna-pomoc-2-2027-09",
+      "category": "socialna-pomoc-2",
+      "date": "2027-10-05",
+      "plan_month": "2027-09",
+      "source_id": "mddsz2027",
+      "source_row": 118,
+      "code": "DSP II.obdelava",
+      "cutoff": "2027-09-24"
+    },
+    {
+      "id": "stipendije-2027-10",
+      "category": "stipendije",
+      "date": "2027-10-08",
+      "plan_month": "2027-10",
+      "source_id": "mddsz2027",
+      "source_row": 119,
+      "code": "DS, Zois STIP",
+      "cutoff": "2027-09-29"
+    },
+    {
+      "id": "starsevski-dodatek-2027-10",
+      "category": "starsevski-dodatek",
+      "date": "2027-10-13",
+      "plan_month": "2027-10",
+      "source_id": "mddsz2027",
+      "source_row": 120,
+      "code": "PRO, SD, REJ",
+      "cutoff": "2027-09-29"
+    },
+    {
+      "id": "druzinski-dodatki-2027-10",
+      "category": "druzinski-dodatki",
+      "date": "2027-10-14",
+      "plan_month": "2027-10",
+      "source_id": "mddsz2027",
+      "source_row": 122,
+      "code": "DVD, DNO",
+      "cutoff": "2027-10-04"
+    },
+    {
+      "id": "otroski-dodatek-2027-10",
+      "category": "otroski-dodatek",
+      "date": "2027-10-14",
+      "plan_month": "2027-10",
+      "source_id": "mddsz2027",
+      "source_row": 121,
+      "code": "OD",
+      "cutoff": "2027-09-29"
+    },
+    {
+      "id": "druzinski-pomocnik-2027-10",
+      "category": "druzinski-pomocnik",
+      "date": "2027-10-15",
+      "plan_month": "2027-10",
+      "source_id": "mddsz2027",
+      "source_row": 125,
+      "code": "DPID DR (poračun)",
+      "cutoff": "2027-10-04"
+    },
+    {
+      "id": "oskrbovalec-2027-10",
+      "category": "oskrbovalec",
+      "date": "2027-10-15",
+      "plan_month": "2027-10",
+      "source_id": "mddsz2027",
+      "source_row": 124,
+      "code": "DPID ODČ",
+      "cutoff": "2027-10-01"
+    },
+    {
+      "id": "starsevska-nadomestila-2027-10",
+      "category": "starsevska-nadomestila",
+      "date": "2027-10-15",
+      "plan_month": "2027-10",
+      "source_id": "mddsz2027",
+      "source_row": 123,
+      "code": "KDČ, DPID, SN",
+      "cutoff": "2027-10-05"
+    },
+    {
+      "id": "vinjete-2027-10",
+      "category": "vinjete",
+      "date": "2027-10-18",
+      "plan_month": "2027-10",
+      "source_id": "mddsz2027",
+      "source_row": 126,
+      "code": "V, VI",
+      "cutoff": "2027-10-06"
+    },
+    {
+      "id": "zdravstveni-prispevek-2027-10",
+      "category": "zdravstveni-prispevek",
+      "date": "2027-10-19",
+      "plan_month": "2027-10",
+      "source_id": "mddsz2027",
+      "source_row": 129,
+      "code": "Trajna DSP - OZP",
+      "cutoff": "2027-10-08"
+    },
+    {
+      "id": "socialna-pomoc-1-2027-10",
+      "category": "socialna-pomoc-1",
+      "date": "2027-10-20",
+      "plan_month": "2027-10",
+      "source_id": "mddsz2027",
+      "source_row": 130,
+      "code": "DSP I.obdelava",
+      "cutoff": "2027-10-11"
+    },
+    {
+      "id": "stipendije-dodatna-2027-10",
+      "category": "stipendije",
+      "date": "2027-10-26",
+      "plan_month": "2027-10",
+      "source_id": "mddsz2027",
+      "source_row": 131,
+      "code": "DS - dodatna obdelava",
+      "cutoff": "2027-10-15",
+      "label": "Državne štipendije – dodatna obdelava"
+    },
+    {
+      "id": "komunikacijski-dodatek-2027-10",
+      "category": "komunikacijski-dodatek",
+      "date": "2027-10-29",
+      "plan_month": "2027-10",
+      "source_id": "mddsz2027",
+      "source_row": 128,
+      "code": "KD",
+      "cutoff": "2027-10-08"
+    },
+    {
+      "id": "od2-2027-10",
+      "category": "od2",
+      "date": "2027-10-29",
+      "plan_month": "2027-10",
+      "source_id": "mddsz2027",
+      "source_row": 127,
+      "code": "OD2",
+      "cutoff": "2027-10-19"
+    },
+    {
+      "id": "varstveni-dodatek-2027-10",
+      "category": "varstveni-dodatek",
+      "date": "2027-10-29",
+      "plan_month": "2027-10",
+      "source_id": "mddsz2027",
+      "source_row": 132,
+      "code": "VD",
+      "cutoff": "2027-10-20"
+    },
+    {
+      "id": "socialna-pomoc-2-2027-10",
+      "category": "socialna-pomoc-2",
+      "date": "2027-11-04",
+      "plan_month": "2027-10",
+      "source_id": "mddsz2027",
+      "source_row": 133,
+      "code": "DSP II.obdelava",
+      "cutoff": "2027-10-25"
+    },
+    {
+      "id": "stipendije-2027-11",
+      "category": "stipendije",
+      "date": "2027-11-10",
+      "plan_month": "2027-11",
+      "source_id": "mddsz2027",
+      "source_row": 134,
+      "code": "DS, Zois STIP",
+      "cutoff": "2027-10-29"
+    },
+    {
+      "id": "starsevski-dodatek-2027-11",
+      "category": "starsevski-dodatek",
+      "date": "2027-11-11",
+      "plan_month": "2027-11",
+      "source_id": "mddsz2027",
+      "source_row": 135,
+      "code": "PRO, SD, REJ",
+      "cutoff": "2027-11-02"
+    },
+    {
+      "id": "druzinski-dodatki-2027-11",
+      "category": "druzinski-dodatki",
+      "date": "2027-11-12",
+      "plan_month": "2027-11",
+      "source_id": "mddsz2027",
+      "source_row": 137,
+      "code": "DVD, DNO",
+      "cutoff": "2027-11-03"
+    },
+    {
+      "id": "otroski-dodatek-2027-11",
+      "category": "otroski-dodatek",
+      "date": "2027-11-12",
+      "plan_month": "2027-11",
+      "source_id": "mddsz2027",
+      "source_row": 136,
+      "code": "OD",
+      "cutoff": "2027-11-02"
+    },
+    {
+      "id": "druzinski-pomocnik-2027-11",
+      "category": "druzinski-pomocnik",
+      "date": "2027-11-15",
+      "plan_month": "2027-11",
+      "source_id": "mddsz2027",
+      "source_row": 140,
+      "code": "DPID DR (poračun)",
+      "cutoff": "2027-11-03"
+    },
+    {
+      "id": "oskrbovalec-2027-11",
+      "category": "oskrbovalec",
+      "date": "2027-11-15",
+      "plan_month": "2027-11",
+      "source_id": "mddsz2027",
+      "source_row": 139,
+      "code": "DPID ODČ",
+      "cutoff": "2027-11-02"
+    },
+    {
+      "id": "starsevska-nadomestila-2027-11",
+      "category": "starsevska-nadomestila",
+      "date": "2027-11-15",
+      "plan_month": "2027-11",
+      "source_id": "mddsz2027",
+      "source_row": 138,
+      "code": "KDČ, DPID, SN",
+      "cutoff": "2027-11-02"
+    },
+    {
+      "id": "zdravstveni-prispevek-2027-11",
+      "category": "zdravstveni-prispevek",
+      "date": "2027-11-18",
+      "plan_month": "2027-11",
+      "source_id": "mddsz2027",
+      "source_row": 142,
+      "code": "Trajna DSP - OZP",
+      "cutoff": "2027-11-09"
+    },
+    {
+      "id": "socialna-pomoc-1-2027-11",
+      "category": "socialna-pomoc-1",
+      "date": "2027-11-19",
+      "plan_month": "2027-11",
+      "source_id": "mddsz2027",
+      "source_row": 143,
+      "code": "DSP I.obdelava",
+      "cutoff": "2027-11-10"
+    },
+    {
+      "id": "stipendije-dodatna-2027-11",
+      "category": "stipendije",
+      "date": "2027-11-25",
+      "plan_month": "2027-11",
+      "source_id": "mddsz2027",
+      "source_row": 144,
+      "code": "DS - dodatna obdelava",
+      "cutoff": "2027-11-15",
+      "label": "Državne štipendije – dodatna obdelava"
+    },
+    {
+      "id": "komunikacijski-dodatek-2027-11",
+      "category": "komunikacijski-dodatek",
+      "date": "2027-11-30",
+      "plan_month": "2027-11",
+      "source_id": "mddsz2027",
+      "source_row": 141,
+      "code": "KD",
+      "cutoff": "2027-11-08"
+    },
+    {
+      "id": "varstveni-dodatek-2027-11",
+      "category": "varstveni-dodatek",
+      "date": "2027-11-30",
+      "plan_month": "2027-11",
+      "source_id": "mddsz2027",
+      "source_row": 145,
+      "code": "VD",
+      "cutoff": "2027-11-19"
+    },
+    {
+      "id": "socialna-pomoc-2-2027-11",
+      "category": "socialna-pomoc-2",
+      "date": "2027-12-02",
+      "plan_month": "2027-11",
+      "source_id": "mddsz2027",
+      "source_row": 146,
+      "code": "DSP II.obdelava",
+      "cutoff": "2027-11-23"
+    },
+    {
+      "id": "stipendije-2027-12",
+      "category": "stipendije",
+      "date": "2027-12-10",
+      "plan_month": "2027-12",
+      "source_id": "mddsz2027",
+      "source_row": 147,
+      "code": "DS, Zois STIP",
+      "cutoff": "2027-12-01"
+    },
+    {
+      "id": "starsevski-dodatek-2027-12",
+      "category": "starsevski-dodatek",
+      "date": "2027-12-13",
+      "plan_month": "2027-12",
+      "source_id": "mddsz2027",
+      "source_row": 148,
+      "code": "PRO, SD, REJ",
+      "cutoff": "2027-11-29"
+    },
+    {
+      "id": "druzinski-dodatki-2027-12",
+      "category": "druzinski-dodatki",
+      "date": "2027-12-14",
+      "plan_month": "2027-12",
+      "source_id": "mddsz2027",
+      "source_row": 150,
+      "code": "DVD, DNO",
+      "cutoff": "2027-12-01"
+    },
+    {
+      "id": "otroski-dodatek-2027-12",
+      "category": "otroski-dodatek",
+      "date": "2027-12-14",
+      "plan_month": "2027-12",
+      "source_id": "mddsz2027",
+      "source_row": 149,
+      "code": "OD",
+      "cutoff": "2027-11-29"
+    },
+    {
+      "id": "druzinski-pomocnik-2027-12",
+      "category": "druzinski-pomocnik",
+      "date": "2027-12-15",
+      "plan_month": "2027-12",
+      "source_id": "mddsz2027",
+      "source_row": 153,
+      "code": "DPID DR (poračun)",
+      "cutoff": "2027-12-02"
+    },
+    {
+      "id": "oskrbovalec-2027-12",
+      "category": "oskrbovalec",
+      "date": "2027-12-15",
+      "plan_month": "2027-12",
+      "source_id": "mddsz2027",
+      "source_row": 152,
+      "code": "DPID ODČ",
+      "cutoff": "2027-12-01"
+    },
+    {
+      "id": "starsevska-nadomestila-2027-12",
+      "category": "starsevska-nadomestila",
+      "date": "2027-12-15",
+      "plan_month": "2027-12",
+      "source_id": "mddsz2027",
+      "source_row": 151,
+      "code": "KDČ, DPID, SN",
+      "cutoff": "2027-12-06"
+    },
+    {
+      "id": "izvozne-dajatve-2027-12",
+      "category": "izvozne-dajatve",
+      "date": "2027-12-16",
+      "plan_month": "2027-12",
+      "source_id": "mddsz2027",
+      "source_row": 154,
+      "code": "ID",
+      "cutoff": "2027-12-07"
+    },
+    {
+      "id": "zdravstveni-prispevek-2027-12",
+      "category": "zdravstveni-prispevek",
+      "date": "2027-12-16",
+      "plan_month": "2027-12",
+      "source_id": "mddsz2027",
+      "source_row": 156,
+      "code": "Trajna DSP - OZP",
+      "cutoff": "2027-12-06"
+    },
+    {
+      "id": "socialna-pomoc-1-2027-12",
+      "category": "socialna-pomoc-1",
+      "date": "2027-12-17",
+      "plan_month": "2027-12",
+      "source_id": "mddsz2027",
+      "source_row": 157,
+      "code": "DSP I.obdelava",
+      "cutoff": "2027-12-07"
+    },
+    {
+      "id": "varstveni-dodatek-2027-12",
+      "category": "varstveni-dodatek",
+      "date": "2027-12-30",
+      "plan_month": "2027-12",
+      "source_id": "mddsz2027",
+      "source_row": 158,
+      "code": "VD",
+      "cutoff": "2027-12-08"
+    },
+    {
+      "id": "komunikacijski-dodatek-2027-12",
+      "category": "komunikacijski-dodatek",
+      "date": "2027-12-31",
+      "plan_month": "2027-12",
+      "source_id": "mddsz2027",
+      "source_row": 155,
+      "code": "KD",
+      "cutoff": "2027-12-08"
+    },
+    {
+      "id": "socialna-pomoc-2-2027-12",
+      "category": "socialna-pomoc-2",
+      "date": "2028-01-03",
+      "plan_month": "2027-12",
+      "source_id": "mddsz2027",
+      "source_row": 159,
+      "code": "DSP II.obdelava",
+      "cutoff": "2027-12-21"
     }
-  ]
+  ],
+  "plan_years": {
+    "zpiz": [
+      2026
+    ],
+    "social": [
+      2026,
+      2027
+    ]
+  }
 }

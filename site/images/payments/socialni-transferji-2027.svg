@@ -1,23 +1,101 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" role="img"><title>Socialni transferji 2027</title><rect width="1440" height="900" fill="#f7f9fc"/>
-<rect x="0" y="0" width="1440" height="288" rx="0" fill="#103457"/>
-<rect x="0" y="0" width="480" height="8" rx="0" fill="#ffffff"/>
-<rect x="480" y="0" width="480" height="8" rx="0" fill="#0054b8"/>
-<rect x="960" y="0" width="480" height="8" rx="0" fill="#c5253e"/>
-<text x="66" y="76" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="700" fill="#c4def4" text-anchor="start">KOLEDAR365 / SLOVENIJA</text>
-<text x="66" y="158" font-family="DejaVu Sans, sans-serif" font-size="50" font-weight="700" fill="#ffffff" text-anchor="start">Socialni transferji 2027</text>
-<text x="68" y="222" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="400" fill="#d7e7f4" text-anchor="start">Kaj je potrjeno in kje preveriti naslednje nakazilo</text>
-<rect x="65" y="338" width="620" height="398" rx="24" fill="#ffffff" stroke="#cbdcea" stroke-width="2"/>
-<rect x="97" y="374" width="60" height="7" rx="3" fill="#0054b8"/>
-<text x="97" y="426" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#0054b8" text-anchor="start">POTRJENO V NAČRTU CSD ZA 2026</text>
-<text x="97" y="507" font-family="DejaVu Sans, sans-serif" font-size="44" font-weight="700" fill="#18314f" text-anchor="start">5. januar 2027</text>
-<text x="97" y="576" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="400" fill="#647991" text-anchor="start">Denarna socialna pomoč: II. obdelava</text>
-<text x="97" y="612" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="400" fill="#647991" text-anchor="start">Izplačilo po decembrskem načrtu.</text>
-<rect x="720" y="338" width="620" height="398" rx="24" fill="#ffffff" stroke="#cbdcea" stroke-width="2"/>
-<rect x="752" y="374" width="60" height="7" rx="3" fill="#c5253e"/>
-<text x="752" y="426" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#0054b8" text-anchor="start">CELOTNI NAČRT ZA 2027</text>
-<text x="752" y="507" font-family="DejaVu Sans, sans-serif" font-size="44" font-weight="700" fill="#18314f" text-anchor="start">Čaka na objavo</text>
-<text x="752" y="576" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="400" fill="#647991" text-anchor="start">Za nove termine preverite načrt CSD</text>
-<text x="752" y="612" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="400" fill="#647991" text-anchor="start">in obvestila svojega centra.</text>
-<text x="65" y="814" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#647991" text-anchor="start">Vir: CSD Savinjsko-Šaleška in pregled terminskih planov na GOV.SI.</text>
-<text x="65" y="858" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#0054b8" text-anchor="start">Stanje objav: 11. 12. 2026</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" role="img"><title>Socialni transferji 2027 – izbrana nakazila po mesecih izplačila</title><rect width="1440" height="900" fill="#f7f9fc"/>
+<rect x="0" y="0" width="1440" height="146" rx="0" fill="#10375e"/>
+<rect x="0" y="0" width="1440" height="7" rx="0" fill="#1874ed"/>
+<text x="47" y="51" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="700" fill="#bcdcff" text-anchor="start">KOLEDAR365   /   SLOVENIJA</text>
+<text x="47" y="108" font-family="DejaVu Sans, sans-serif" font-size="46" font-weight="700" fill="#ffffff" text-anchor="start">Socialni transferji 2027</text>
+<text x="1390" y="97" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="700" fill="#dbedf4" text-anchor="end">Mesec izplačila</text>
+<rect x="34" y="165" width="1372" height="54" rx="8" fill="#dceaf2"/>
+<text x="59" y="199" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="700" fill="#18314f" text-anchor="start">Mesec</text>
+<text x="341" y="199" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#18314f" text-anchor="middle">Štipendije</text>
+<text x="582" y="199" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#18314f" text-anchor="middle">Otroški dodatek</text>
+<text x="797" y="199" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#18314f" text-anchor="middle">DSP I.</text>
+<text x="995" y="199" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#18314f" text-anchor="middle">DSP II.</text>
+<text x="1246" y="199" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#18314f" text-anchor="middle">Varstveni dodatek</text>
+<rect x="34" y="222" width="1372" height="45" rx="0" fill="#ffffff"/>
+<text x="59" y="252" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#18314f" text-anchor="start">Januar</text>
+<text x="341" y="252" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#18314f" text-anchor="middle">8.1.</text>
+<text x="582" y="252" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#18314f" text-anchor="middle">14.1.</text>
+<text x="797" y="252" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#0054b8" text-anchor="middle">21.1.</text>
+<text x="995" y="252" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#0054b8" text-anchor="middle">5.1.</text>
+<text x="1246" y="252" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#18314f" text-anchor="middle">29.1.</text>
+<rect x="34" y="268" width="1372" height="45" rx="0" fill="#eef4f8"/>
+<text x="59" y="298" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#18314f" text-anchor="start">Februar</text>
+<text x="341" y="298" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#18314f" text-anchor="middle">10.2.</text>
+<text x="582" y="298" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#18314f" text-anchor="middle">12.2.</text>
+<text x="797" y="298" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#0054b8" text-anchor="middle">19.2.</text>
+<text x="995" y="298" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#0054b8" text-anchor="middle">4.2.</text>
+<text x="1246" y="298" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#18314f" text-anchor="middle">26.2.</text>
+<rect x="34" y="314" width="1372" height="45" rx="0" fill="#ffffff"/>
+<text x="59" y="344" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#18314f" text-anchor="start">Marec</text>
+<text x="341" y="344" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#18314f" text-anchor="middle">10.3.</text>
+<text x="582" y="344" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#18314f" text-anchor="middle">12.3.</text>
+<text x="797" y="344" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#0054b8" text-anchor="middle">19.3.</text>
+<text x="995" y="344" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#0054b8" text-anchor="middle">4.3.</text>
+<text x="1246" y="344" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#18314f" text-anchor="middle">31.3.</text>
+<rect x="34" y="360" width="1372" height="45" rx="0" fill="#eef4f8"/>
+<text x="59" y="390" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#18314f" text-anchor="start">April</text>
+<text x="341" y="390" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#18314f" text-anchor="middle">9.4.</text>
+<text x="582" y="390" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#18314f" text-anchor="middle">14.4.</text>
+<text x="797" y="390" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#0054b8" text-anchor="middle">20.4.</text>
+<text x="995" y="390" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#0054b8" text-anchor="middle">5.4.</text>
+<text x="1246" y="390" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#18314f" text-anchor="middle">30.4.</text>
+<rect x="34" y="406" width="1372" height="45" rx="0" fill="#ffffff"/>
+<text x="59" y="436" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#18314f" text-anchor="start">Maj</text>
+<text x="341" y="436" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#18314f" text-anchor="middle">10.5.</text>
+<text x="582" y="436" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#18314f" text-anchor="middle">13.5.</text>
+<text x="797" y="436" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#0054b8" text-anchor="middle">20.5.</text>
+<text x="995" y="436" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#0054b8" text-anchor="middle">3.5.</text>
+<text x="1246" y="436" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#18314f" text-anchor="middle">31.5.</text>
+<rect x="34" y="452" width="1372" height="45" rx="0" fill="#eef4f8"/>
+<text x="59" y="482" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#18314f" text-anchor="start">Junij</text>
+<text x="341" y="482" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#18314f" text-anchor="middle">10.6.</text>
+<text x="582" y="482" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#18314f" text-anchor="middle">14.6.</text>
+<text x="797" y="482" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#0054b8" text-anchor="middle">18.6.</text>
+<text x="995" y="482" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#0054b8" text-anchor="middle">3.6.</text>
+<text x="1246" y="482" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#18314f" text-anchor="middle">30.6.</text>
+<rect x="34" y="498" width="1372" height="45" rx="0" fill="#ffffff"/>
+<text x="59" y="528" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#18314f" text-anchor="start">Julij</text>
+<text x="341" y="528" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#18314f" text-anchor="middle">9.7.</text>
+<text x="582" y="528" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#18314f" text-anchor="middle">14.7.</text>
+<text x="797" y="528" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#0054b8" text-anchor="middle">19.7.</text>
+<text x="995" y="528" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#0054b8" text-anchor="middle">2.7.</text>
+<text x="1246" y="528" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#18314f" text-anchor="middle">30.7.</text>
+<rect x="34" y="544" width="1372" height="45" rx="0" fill="#eef4f8"/>
+<text x="59" y="574" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#18314f" text-anchor="start">Avgust</text>
+<text x="341" y="574" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#18314f" text-anchor="middle">10.8.</text>
+<text x="582" y="574" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#18314f" text-anchor="middle">12.8.</text>
+<text x="797" y="574" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#0054b8" text-anchor="middle">19.8.</text>
+<text x="995" y="574" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#0054b8" text-anchor="middle">2.8.</text>
+<text x="1246" y="574" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#18314f" text-anchor="middle">31.8.</text>
+<rect x="34" y="590" width="1372" height="45" rx="0" fill="#ffffff"/>
+<text x="59" y="620" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#18314f" text-anchor="start">September</text>
+<text x="341" y="620" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#18314f" text-anchor="middle">10.9.</text>
+<text x="582" y="620" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#18314f" text-anchor="middle">14.9.</text>
+<text x="797" y="620" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#0054b8" text-anchor="middle">20.9.</text>
+<text x="995" y="620" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#0054b8" text-anchor="middle">3.9.</text>
+<text x="1246" y="620" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#18314f" text-anchor="middle">30.9.</text>
+<rect x="34" y="636" width="1372" height="45" rx="0" fill="#eef4f8"/>
+<text x="59" y="666" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#18314f" text-anchor="start">Oktober</text>
+<text x="341" y="666" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#18314f" text-anchor="middle">8.10. / 26.10.</text>
+<text x="582" y="666" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#18314f" text-anchor="middle">14.10.</text>
+<text x="797" y="666" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#0054b8" text-anchor="middle">20.10.</text>
+<text x="995" y="666" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#0054b8" text-anchor="middle">5.10.</text>
+<text x="1246" y="666" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#18314f" text-anchor="middle">29.10.</text>
+<rect x="34" y="682" width="1372" height="45" rx="0" fill="#ffffff"/>
+<text x="59" y="712" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#18314f" text-anchor="start">November</text>
+<text x="341" y="712" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#18314f" text-anchor="middle">10.11. / 25.11.</text>
+<text x="582" y="712" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#18314f" text-anchor="middle">12.11.</text>
+<text x="797" y="712" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#0054b8" text-anchor="middle">19.11.</text>
+<text x="995" y="712" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#0054b8" text-anchor="middle">4.11.</text>
+<text x="1246" y="712" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#18314f" text-anchor="middle">30.11.</text>
+<rect x="34" y="728" width="1372" height="45" rx="0" fill="#eef4f8"/>
+<text x="59" y="758" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#18314f" text-anchor="start">December</text>
+<text x="341" y="758" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#18314f" text-anchor="middle">10.12.</text>
+<text x="582" y="758" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#18314f" text-anchor="middle">14.12.</text>
+<text x="797" y="758" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#0054b8" text-anchor="middle">17.12.</text>
+<text x="995" y="758" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#0054b8" text-anchor="middle">2.12.</text>
+<text x="1246" y="758" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#18314f" text-anchor="middle">30.12.</text>
+<text x="45" y="813" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#647991" text-anchor="start">DSP = denarna socialna pomoč. Pri štipendijah sta oktobra in novembra dodana termina za državne štipendije.</text>
+<text x="45" y="853" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="700" fill="#18314f" text-anchor="start">Vir: GOV.SI in CSD (prenos iz decembra 2026)</text>
+<text x="1392" y="853" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="700" fill="#0054b8" text-anchor="end">koledar365.si/izplacila-socialnih-transferjev/</text>
 </svg>
