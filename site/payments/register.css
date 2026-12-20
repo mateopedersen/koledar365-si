@@ -1,0 +1,122 @@
+/* One schedule for the social transfer page. Keep shared pension styles untouched. */
+#vsebina .csd-page .payment-hero{gap:clamp(20px,4vw,54px);margin:12px 0 24px;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}
+#vsebina .csd-page .payment-hero h1{font-size:clamp(2rem,3.9vw,3.5rem);margin-bottom:16px;line-height:1.09;letter-spacing:-.035em}
+#vsebina .csd-page .payment-lead{line-height:1.5;margin-block:0 18px}
+#vsebina .csd-page .payment-actions{margin-top:0;gap:9px}
+#vsebina .csd-page .payment-actions .button{font-size:1rem;min-height:46px;padding:10px 14px}
+#vsebina .csd-page .payment-verification{margin-top:14px;gap:7px;color:#45617b}
+#vsebina .csd-page .payment-next{display:grid;grid-template-columns:minmax(0,1fr) minmax(155px,.8fr);grid-template-areas:"heading heading" "label month" "date month" "weekday month" "countdown month" "caption caption";align-items:center;gap:7px 13px;padding:18px;position:relative}
+#vsebina .csd-page .payment-next .topic-art{width:62px;position:absolute;right:14px;top:6px;margin:0;background:transparent;border:none;box-shadow:none;padding:0;pointer-events:none}
+#vsebina .csd-page .topic-art img{display:block;width:100%;height:auto}
+#vsebina .csd-page .topic-art figcaption{display:none}
+#vsebina .csd-page .payment-next-top{grid-area:heading;justify-content:start;margin:0 0 6px;font-size:.73rem;color:#365676;padding-right:58px}
+#vsebina .csd-page .payment-next h2{grid-area:label;font-size:1.05rem;line-height:1.25;margin:0}
+#vsebina .csd-page .payment-next-date{grid-area:date;font-size:clamp(1.28rem,1.8vw,1.6rem);line-height:1.2}
+#vsebina .csd-page .payment-next-weekday{grid-area:weekday;color:#3e5771;margin:0}
+#vsebina .csd-page .payment-next-countdown{grid-area:countdown;border:0;margin:0;padding:0;color:#365676;font-size:.9rem}
+#vsebina .csd-page .payment-next-month{grid-area:month;min-width:0;margin:0;gap:4px}
+#vsebina .csd-page .payment-next-month span{min-width:0!important;width:100%!important;aspect-ratio:auto!important;height:clamp(22px,1.85vw,27px)!important;padding:0!important;line-height:1!important;color:#34506b;font-size:.8rem;min-height:21px}
+#vsebina .csd-page .payment-next-month .is-payment-day{color:white}
+#vsebina .csd-page .payment-next-caption{grid-area:caption;color:#435e77;border-top:1px solid #dae4ee;padding-top:10px;margin:6px 0 0;font-size:.85rem}
+#vsebina .csd-page .csd-plan{margin:18px 0 34px}
+#vsebina .csd-page .csd-plan-head{padding:22px clamp(16px,2.5vw,32px);gap:14px}
+#vsebina .csd-page .csd-plan-head h2{margin-block:5px;font-weight:800}
+#vsebina .csd-page .csd-plan-head p{max-width:78ch}
+#vsebina .csd-plan [hidden]{display:none!important}
+#vsebina .csd-controls{display:grid;grid-template-columns:minmax(260px,1fr) minmax(190px,1.4fr) auto auto;align-items:end;gap:16px;padding:20px clamp(16px,2.5vw,32px) 8px;scroll-margin-top:110px}
+#vsebina .csd-controls>*{min-width:0}
+#vsebina .csd-controls label{display:block;color:#244563;font-size:.94rem;font-weight:730;margin:0 0 6px;line-height:1.35}
+#vsebina .csd-stepper{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:5px}
+#vsebina .csd-controls select,#vsebina .csd-page .csd-plan button{border:1px solid #b6cee5;border-radius:8px;min-width:0;height:auto;min-height:46px;margin:0;padding:9px 14px;background:#fff;color:#084884;font-size:1rem;font-weight:720;line-height:1.35;cursor:pointer}
+#vsebina .csd-controls select{width:100%;text-overflow:ellipsis;color:#173958;height:46px;padding:8px 26px 8px 9px;font-weight:610}
+#vsebina .csd-controls .csd-upcoming{display:flex;align-items:center;gap:8px;min-height:46px;margin:0;font-weight:620;cursor:pointer}
+#vsebina .csd-controls input{flex:0 0 19px;width:19px;height:19px;margin:0;accent-color:#0054b8}
+#vsebina .csd-page .csd-stepper button{font-size:1.75rem;padding:0;line-height:1;background:#eef6ff}
+#vsebina .csd-page .csd-plan button:disabled{opacity:.45;cursor:default}
+#vsebina .csd-page .csd-plan button:hover:enabled{background:#deedff;border-color:#548fce;color:#063d76}
+#vsebina .csd-page .csd-plan :is(button,a,select,summary):focus-visible{outline:3px solid #166ed1;outline-offset:2px}
+#vsebina .csd-tools,#vsebina .csd-export,#vsebina .csd-plan .csd-foot{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px;padding:12px clamp(16px,2.5vw,32px)}
+#vsebina .csd-tools{justify-content:space-between}
+#vsebina .csd-tools p{margin:0;line-height:1.45;font-weight:750;color:#10375e;flex:1 1 230px}
+#vsebina .csd-page .csd-tools button{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;padding:6px 0;font-size:.95rem}
+#vsebina .csd-page .csd-tools svg{width:19px;height:19px}
+#vsebina .csd-page .csd-plan .csd-help{padding-block:12px}
+#vsebina .csd-name{display:flex;gap:10px;align-items:center;justify-content:space-between}
+#vsebina .csd-name>div{min-width:0}
+#vsebina .csd-page .csd-name button{flex:none;white-space:nowrap;padding:6px 9px;min-height:40px;font-size:.92rem;color:#0352a3;background:#f4f9ff}
+#vsebina .csd-rows th small.csd-origin{font-weight:700;color:#744517!important}
+#vsebina .csd-rows tbody tr.is-today{box-shadow:inset 4px 0 #0054b8}
+#vsebina .csd-rows .csd-date time{white-space:nowrap}
+#vsebina .csd-page .csd-export{border-top:1px solid #d9e4ec;padding-block:18px}
+#vsebina .csd-page .csd-export button:first-child{background:#0054b8;color:white;border-color:#0054b8}
+#vsebina .csd-page .csd-export button:first-child:hover:enabled{background:#0b448b;color:white}
+#vsebina .csd-page .csd-export p{margin:0;overflow-wrap:anywhere}
+#vsebina .csd-page .csd-export p:empty{display:none}
+#vsebina .csd-page .csd-foot a{color:#0051a1;text-underline-offset:4px;font-weight:680;display:inline-flex;align-items:center;min-height:40px}
+#vsebina .csd-guide{border:1px solid #cbdff2;border-radius:12px;background:#f5f9ff;padding:0 clamp(15px,2vw,26px);margin:24px 0}
+#vsebina .csd-guide>summary{cursor:pointer;font-size:1.1rem;font-weight:760;padding:17px 0;line-height:1.35;color:#10375e}
+#vsebina .csd-guide .topic-guide{margin:5px 0;padding:0}
+#vsebina .csd-glossary .topic-fact{display:block;padding:12px 0;border:none;box-shadow:none;background:none}
+#vsebina .csd-glossary h3,#vsebina .csd-glossary p{margin:0 0 4px}
+@media screen and (max-width:1190px){
+ #vsebina .csd-controls{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:10px 18px}
+ #vsebina .csd-page [data-payment-reset]{justify-self:end}
+ #vsebina .csd-page .payment-hero{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+}
+@media screen and (max-width:920px){
+ #vsebina .csd-page .payment-hero{grid-template-columns:minmax(0,1fr)}
+ #vsebina .csd-page .payment-next .topic-art{top:3px;width:62px}
+ #vsebina .csd-page .payment-next-month{width:100%;max-width:215px;justify-self:end}
+}
+@media screen and (max-width:760px){
+ #vsebina .csd-page .payment-next .topic-art{display:none}
+ #vsebina .csd-page .payment-next-top{padding-right:0}
+ #vsebina .csd-page .payment-hero{margin-top:0;gap:16px}
+ #vsebina .csd-page .payment-next{padding:14px;grid-template-columns:minmax(0,1fr) minmax(145px,.85fr)}
+ #vsebina .csd-page .payment-next-month{gap:3px}
+ #vsebina .csd-page .payment-next-month span{font-size:.74rem}
+ #vsebina .csd-controls{grid-template-columns:minmax(0,1fr);gap:12px}
+ #vsebina .csd-page [data-payment-reset],#vsebina .csd-page .csd-export button{width:100%}
+ #vsebina .csd-page .csd-tools{gap:2px}
+ #vsebina .csd-page .csd-tools button{min-height:42px}
+ #vsebina .csd-page .csd-controls .csd-upcoming{min-height:30px}
+ #vsebina .csd-page .csd-name button{min-height:44px}
+ #vsebina .csd-page .csd-plan .csd-foot{gap:2px 14px}
+ #vsebina .csd-page .csd-foot strong{width:100%}
+}
+@media screen and (max-width:425px){
+ #vsebina .csd-page .payment-next{grid-template-columns:minmax(0,1fr);grid-template-areas:"heading" "label" "date" "weekday" "countdown" "month" "caption"}
+ #vsebina .csd-page .payment-next-month{max-width:none;margin-top:4px}
+ #vsebina .csd-page .payment-next-month span{min-height:20px;aspect-ratio:auto}
+ #vsebina .csd-page .csd-controls{padding-inline:10px}
+ #vsebina .csd-page .csd-stepper{grid-template-columns:40px minmax(0,1fr) 40px;gap:3px}
+ #vsebina .csd-page .csd-stepper select{padding-inline:7px 23px}
+}
+@media print{
+ #vsebina .csd-page .csd-plan{display:block!important;box-shadow:none;border:0;overflow:visible;margin:0}
+ #vsebina .csd-page :is(.csd-plan-head,.csd-controls,.csd-export,.csd-foot,.csd-guide,.payment-lead,.payment-verification,.csd-plan button,.csd-choices,.csd-forms){display:none!important}
+ #vsebina .csd-page .csd-tools,#vsebina .csd-page .csd-help{padding:4pt 0}
+ #vsebina .csd-page .csd-rows tr{break-inside:avoid}
+ #vsebina .csd-page .csd-rows :is(th,td,time strong,time small,th small){color:#142f46!important;font-size:10pt!important;line-height:1.2;padding:4pt;background:#fff!important}
+ #vsebina .csd-page .csd-rows :is(time strong,time small,th small){padding:0}
+ #vsebina .csd-page .csd-rows .csd-date time strong{font-weight:850}
+}
+
+#vsebina .csd-page .csd-rows .csd-divider{display:table-row;scroll-margin-top:100px;break-after:avoid}
+#vsebina .csd-page .csd-rows .csd-divider th{padding:12px clamp(16px,2.5vw,32px);background:#dcecff;color:#0b427d;font-weight:820;font-size:1.1rem;width:auto}
+@media screen and (max-width:800px){
+ #vsebina .csd-page .csd-rows .csd-divider,#vsebina .csd-page .csd-rows .csd-divider th{display:block;width:100%}
+ #vsebina .csd-page .csd-rows .csd-divider{padding:0}
+}
+
+#vsebina .csd-page .payment-verification span:last-of-type{display:none}
+#vsebina .csd-page .payment-verification a{margin-inline-start:3px}
+#vsebina .csd-page .csd-plan .csd-name button{min-width:72px}
+#vsebina .csd-page .csd-plan .csd-stepper button{font-size:1.6rem!important;font-weight:650}
+@media screen and (max-width:760px){
+ #vsebina .csd-page .payment-verification{font-size:.9rem!important;line-height:1.4}
+ #vsebina .csd-page .payment-lead{font-size:1.08rem!important;line-height:1.45!important}
+ #vsebina .csd-page .csd-plan-head p{font-size:1rem!important;line-height:1.42!important}
+ #vsebina .csd-page .csd-plan-head .csd-kicker{font-size:.82rem!important}
+ #vsebina .csd-page .payment-next-top{font-size:.68rem!important}
+}
