@@ -1,96 +1,320 @@
-/* One schedule for the social transfer page. Keep shared pension styles untouched. */
-#vsebina .csd-page .payment-hero{gap:clamp(20px,4vw,54px);margin:12px 0 24px;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}
-#vsebina .csd-page .payment-hero h1{font-size:clamp(2rem,3.9vw,3.5rem);margin-bottom:16px;line-height:1.09;letter-spacing:-.035em}
-#vsebina .csd-page .payment-lead{line-height:1.5;margin-block:0 18px}
-#vsebina .csd-page .payment-actions{margin-top:0;gap:9px}
-#vsebina .csd-page .payment-actions .button{font-size:1rem;min-height:46px;padding:10px 14px}
-#vsebina .csd-page .payment-verification{margin-top:14px;gap:7px;color:#45617b}
-#vsebina .csd-page .payment-next{display:grid;grid-template-columns:minmax(0,1fr) minmax(155px,.8fr);grid-template-areas:"heading heading" "label month" "date month" "weekday month" "countdown month" "caption caption";align-items:center;gap:7px 13px;padding:18px;position:relative}
-#vsebina .csd-page .payment-next .topic-art{width:62px;position:absolute;right:14px;top:6px;margin:0;background:transparent;border:none;box-shadow:none;padding:0;pointer-events:none}
-#vsebina .csd-page .topic-art img{display:block;width:100%;height:auto}
-#vsebina .csd-page .topic-art figcaption{display:none}
-#vsebina .csd-page .payment-next-top{grid-area:heading;justify-content:start;margin:0 0 6px;font-size:.73rem;color:#365676;padding-right:58px}
-#vsebina .csd-page .payment-next h2{grid-area:label;font-size:1.05rem;line-height:1.25;margin:0}
-#vsebina .csd-page .payment-next-date{grid-area:date;font-size:clamp(1.28rem,1.8vw,1.6rem);line-height:1.2}
-#vsebina .csd-page .payment-next-weekday{grid-area:weekday;color:#3e5771;margin:0}
-#vsebina .csd-page .payment-next-countdown{grid-area:countdown;border:0;margin:0;padding:0;color:#365676;font-size:.9rem}
-#vsebina .csd-page .payment-next-month{grid-area:month;min-width:0;margin:0;gap:4px}
-#vsebina .csd-page .payment-next-month span{min-width:0!important;width:100%!important;aspect-ratio:auto!important;height:clamp(22px,1.85vw,27px)!important;padding:0!important;line-height:1!important;color:#34506b;font-size:.8rem;min-height:21px}
-#vsebina .csd-page .payment-next-month .is-payment-day{color:white}
-#vsebina .csd-page .payment-next-caption{grid-area:caption;color:#435e77;border-top:1px solid #dae4ee;padding-top:10px;margin:6px 0 0;font-size:.85rem}
-#vsebina .csd-page .csd-plan{margin:18px 0 34px}
-#vsebina .csd-page .csd-plan-head{padding:22px clamp(16px,2.5vw,32px);gap:14px}
-#vsebina .csd-page .csd-plan-head h2{margin-block:5px;font-weight:800}
-#vsebina .csd-page .csd-plan-head p{max-width:78ch}
-#vsebina .csd-plan [hidden]{display:none!important}
-#vsebina .csd-controls{display:grid;grid-template-columns:minmax(260px,1fr) minmax(190px,1.4fr) auto auto;align-items:end;gap:16px;padding:20px clamp(16px,2.5vw,32px) 8px;scroll-margin-top:110px}
-#vsebina .csd-controls>*{min-width:0}
-#vsebina .csd-controls label{display:block;color:#244563;font-size:.94rem;font-weight:730;margin:0 0 6px;line-height:1.35}
-#vsebina .csd-stepper{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:5px}
-#vsebina .csd-controls select,#vsebina .csd-page .csd-plan button{border:1px solid #b6cee5;border-radius:8px;min-width:0;height:auto;min-height:46px;margin:0;padding:9px 14px;background:#fff;color:#084884;font-size:1rem;font-weight:720;line-height:1.35;cursor:pointer}
-#vsebina .csd-controls select{width:100%;text-overflow:ellipsis;color:#173958;height:46px;padding:8px 26px 8px 9px;font-weight:610}
-#vsebina .csd-controls .csd-upcoming{display:flex;align-items:center;gap:8px;min-height:46px;margin:0;font-weight:620;cursor:pointer}
-#vsebina .csd-controls input{flex:0 0 19px;width:19px;height:19px;margin:0;accent-color:#0054b8}
-#vsebina .csd-page .csd-stepper button{font-size:1.75rem;padding:0;line-height:1;background:#eef6ff}
-#vsebina .csd-page .csd-plan button:disabled{opacity:.45;cursor:default}
-#vsebina .csd-page .csd-plan button:hover:enabled{background:#deedff;border-color:#548fce;color:#063d76}
-#vsebina .csd-page .csd-plan :is(button,a,select,summary):focus-visible{outline:3px solid #166ed1;outline-offset:2px}
-#vsebina .csd-tools,#vsebina .csd-export,#vsebina .csd-plan .csd-foot{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px;padding:12px clamp(16px,2.5vw,32px)}
-#vsebina .csd-tools{justify-content:space-between}
-#vsebina .csd-tools p{margin:0;line-height:1.45;font-weight:750;color:#10375e;flex:1 1 230px}
-#vsebina .csd-page .csd-tools button{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;padding:6px 0;font-size:.95rem}
-#vsebina .csd-page .csd-tools svg{width:19px;height:19px}
-#vsebina .csd-page .csd-plan .csd-help{padding-block:12px}
-#vsebina .csd-name{display:flex;gap:10px;align-items:center;justify-content:space-between}
-#vsebina .csd-name>div{min-width:0}
-#vsebina .csd-page .csd-name button{flex:none;white-space:nowrap;padding:6px 9px;min-height:40px;font-size:.92rem;color:#0352a3;background:#f4f9ff}
-#vsebina .csd-rows th small.csd-origin{font-weight:700;color:#744517!important}
-#vsebina .csd-rows tbody tr.is-today{box-shadow:inset 4px 0 #0054b8}
-#vsebina .csd-rows .csd-date time{white-space:nowrap}
-#vsebina .csd-page .csd-export{border-top:1px solid #d9e4ec;padding-block:18px}
-#vsebina .csd-page .csd-export button:first-child{background:#0054b8;color:white;border-color:#0054b8}
-#vsebina .csd-page .csd-export button:first-child:hover:enabled{background:#0b448b;color:white}
-#vsebina .csd-page .csd-export p{margin:0;overflow-wrap:anywhere}
-#vsebina .csd-page .csd-export p:empty{display:none}
-#vsebina .csd-page .csd-foot a{color:#0051a1;text-underline-offset:4px;font-weight:680;display:inline-flex;align-items:center;min-height:40px}
-#vsebina .csd-guide{border:1px solid #cbdff2;border-radius:12px;background:#f5f9ff;padding:0 clamp(15px,2vw,26px);margin:24px 0}
-#vsebina .csd-guide>summary{cursor:pointer;font-size:1.1rem;font-weight:760;padding:17px 0;line-height:1.35;color:#10375e}
-#vsebina .csd-guide .topic-guide{margin:5px 0;padding:0}
-#vsebina .csd-glossary .topic-fact{display:block;padding:12px 0;border:none;box-shadow:none;background:none}
-#vsebina .csd-glossary h3,#vsebina .csd-glossary p{margin:0 0 4px}
-@media screen and (max-width:1190px){
- #vsebina .csd-controls{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:10px 18px}
- #vsebina .csd-page [data-payment-reset]{justify-self:end}
- #vsebina .csd-page .payment-hero{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+/* The 2027 transfer register. The pension calendar uses the shared page styles. */
+#vsebina .csd-page [hidden] {display:none!important}
+#vsebina .csd-page {
+  --gutter:clamp(14px,2vw,26px);
+  --section-gap:clamp(16px,2vw,24px);
+  --border:#ccdeee; --ink:#123653; --action:#0054b8;
+  --k365-control-height:46px;
 }
-@media screen and (max-width:920px){
- #vsebina .csd-page .payment-hero{grid-template-columns:minmax(0,1fr)}
- #vsebina .csd-page .payment-next .topic-art{top:3px;width:62px}
- #vsebina .csd-page .payment-next-month{width:100%;max-width:215px;justify-self:end}
-}
-@media screen and (max-width:760px){
- #vsebina .csd-page .payment-next .topic-art{display:none}
- #vsebina .csd-page .payment-next-top{padding-right:0}
- #vsebina .csd-page .payment-hero{margin-top:0;gap:16px}
- #vsebina .csd-page .payment-next{padding:14px;grid-template-columns:minmax(0,1fr) minmax(145px,.85fr)}
- #vsebina .csd-page .payment-next-month{gap:3px}
- #vsebina .csd-page .payment-next-month span{font-size:.74rem}
- #vsebina .csd-controls{grid-template-columns:minmax(0,1fr);gap:12px}
- #vsebina .csd-page [data-payment-reset],#vsebina .csd-page .csd-export button{width:100%}
- #vsebina .csd-page .csd-tools{gap:2px}
- #vsebina .csd-page .csd-tools button{min-height:42px}
- #vsebina .csd-page .csd-controls .csd-upcoming{min-height:30px}
- #vsebina .csd-page .csd-name button{min-height:44px}
- #vsebina .csd-page .csd-plan .csd-foot{gap:2px 14px}
- #vsebina .csd-page .csd-foot strong{width:100%}
-}
-@media screen and (max-width:425px){
- #vsebina .csd-page .payment-next{grid-template-columns:minmax(0,1fr);grid-template-areas:"heading" "label" "date" "weekday" "countdown" "month" "caption"}
- #vsebina .csd-page .payment-next-month{max-width:none;margin-top:4px}
- #vsebina .csd-page .payment-next-month span{min-height:20px;aspect-ratio:auto}
- #vsebina .csd-page .csd-controls{padding-inline:10px}
- #vsebina .csd-page .csd-stepper{grid-template-columns:40px minmax(0,1fr) 40px;gap:3px}
- #vsebina .csd-page .csd-stepper select{padding-inline:7px 23px}
+#vsebina .csd-page .csd-rows .csd-divider{scroll-margin-top:105px;break-after:avoid}
+#vsebina .csd-page .csd-rows .csd-divider th{width:auto;padding:10px var(--gutter);color:#0b427d;background:#dcecff;font-size:1.08rem;font-weight:800}
+#vsebina .csd-page .csd-rows th small.csd-origin{font-weight:700;color:#744517!important}
+#vsebina .csd-page .csd-rows tbody tr.is-today{box-shadow:inset 4px 0 #0054b8}
+#vsebina .csd-page .csd-rows .csd-date time{white-space:nowrap}
+@media screen {
+  #vsebina .csd-page {
+    display:grid;grid-template-columns:minmax(0,1fr);row-gap:var(--section-gap);
+    padding:0;margin-block:0;line-height:1.45;
+  }
+  #vsebina .csd-page > :is(.payment-hero,.csd-plan,.csd-forms,.csd-guide,.payment-faq,.payment-source) {margin:0!important;min-width:0;scroll-margin-top:96px}
+  #vsebina .csd-page :is(.csd-plan,.payment-hero,.payment-faq,.payment-source,.csd-guide) {border-radius:16px}
+  #vsebina .csd-page :is(button,select,a):focus-visible {outline:3px solid #146ac3;outline-offset:2px}
+  #vsebina .csd-page :is(.button,.csd-file,.csd-direct,.csd-plan button,.csd-explain,.csd-foot a) {
+    display:inline-flex;justify-content:center;align-items:center;gap:6px;
+    min-width:0;min-height:var(--k365-control-height);margin:0;padding:8px 10px;
+    border-radius:9px;text-align:center;font-size:1rem!important;line-height:1.25!important;
+    font-weight:720;white-space:normal;overflow-wrap:normal;text-wrap:balance;
+  }
+  #vsebina .csd-page :is(.csd-plan button,.csd-controls select,.csd-foot a,.csd-form-actions .csd-explain) {
+    background-color:#fff;border:1px solid #b6cee5;color:#084884;cursor:pointer;text-decoration:none;
+  }
+  #vsebina .csd-page :is(.csd-plan button:enabled,.csd-foot a,.csd-form-actions .csd-explain):hover {
+    background:#deedff;border-color:#548fce;color:#063d76;text-decoration:none
+  }
+  #vsebina .csd-page .csd-plan button:disabled{opacity:.46;cursor:default}
+
+  /* Heading and next date */
+  #vsebina .csd-page .payment-hero {
+    display:grid;grid-template-columns:minmax(0,1.26fr) minmax(0,1fr);
+    gap:var(--gutter);padding:var(--gutter);align-items:center;
+  }
+  #vsebina .csd-page .payment-hero-copy{min-width:0;container-type:inline-size}
+  #vsebina .csd-page .payment-kicker{margin:0 0 10px;font-size:.82rem!important;line-height:1.4;gap:8px}
+  #vsebina .csd-page .payment-hero h1 {
+    font-size:clamp(1.88rem,3.55vw,3.25rem);line-height:1.09;letter-spacing:-.036em;
+    margin:0 0 12px;max-width:22ch;overflow-wrap:normal
+  }
+  #vsebina .csd-page .payment-lead{font-size:1.1rem!important;line-height:1.45!important;margin:0 0 16px}
+  #vsebina .csd-page .payment-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;gap:8px;margin:0}
+  #vsebina .csd-page .payment-actions a.button{width:100%;padding:8px 4px!important;line-height:1.22!important}
+  #vsebina .csd-page .payment-verification{gap:4px 7px;margin:12px 0 0;color:#405d76;font-size:.9rem!important;line-height:1.4!important}
+  #vsebina .csd-page .payment-verification span:last-of-type{display:none}
+  #vsebina .csd-page .payment-verification a{margin-left:4px}
+  @container (max-width:525px){
+    #vsebina .csd-page .payment-actions a.button{font-size:.925rem!important}
+  }
+  @container (max-width:445px){
+    #vsebina .csd-page .payment-actions{grid-template-columns:minmax(0,1fr);gap:6px}
+    #vsebina .csd-page .payment-actions a.button{font-size:1rem!important}
+  }
+  #vsebina .csd-page .payment-next {
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(155px,.76fr);
+    grid-template-areas:"heading heading" "label month" "date month" "weekday month" "countdown month" "caption caption";
+    align-items:center;gap:5px 12px;min-width:0;position:relative;
+    margin:0;padding:16px 18px;border-radius:12px;
+  }
+  #vsebina .csd-page .payment-next .topic-art{width:52px;position:absolute;right:14px;top:7px;margin:0;background:transparent;border:none;box-shadow:none;padding:0;pointer-events:none}
+  #vsebina .csd-page .topic-art img{display:block;width:100%;height:auto}
+  #vsebina .csd-page .topic-art figcaption{display:none}
+  #vsebina .csd-page .payment-next-top{grid-area:heading;justify-content:start;gap:7px;margin:0 0 6px;font-size:.76rem;color:#365676;padding-right:54px}
+  #vsebina .csd-page .payment-year{font-size:.86rem;padding:3px 7px}
+  #vsebina .csd-page .payment-next h2{grid-area:label;font-size:1.2rem!important;line-height:1.25;margin:0;letter-spacing:-.02em}
+  #vsebina .csd-page .payment-next-date{grid-area:date;font-size:clamp(1.2rem,1.72vw,1.6rem);line-height:1.2;letter-spacing:-.02em}
+  #vsebina .csd-page .payment-next :is(.payment-next-weekday,.payment-next-countdown,.payment-next-caption){font-size:.96rem!important;line-height:1.4!important;margin:0;padding:0;color:#385774}
+  #vsebina .csd-page .payment-next-weekday{grid-area:weekday}
+  #vsebina .csd-page .payment-next-countdown{grid-area:countdown;border:0}
+  #vsebina .csd-page .payment-next .payment-next-caption{grid-area:caption;border-top:1px solid #dae4ee;padding-top:9px;margin-top:6px}
+  #vsebina .csd-page .payment-next-month{grid-area:month;min-width:0;width:100%;max-width:240px;justify-self:end;margin:0;gap:3px}
+  #vsebina .csd-page .payment-next-month span{min-width:0!important;min-height:0;width:100%!important;aspect-ratio:auto!important;height:clamp(22px,1.72vw,27px)!important;padding:0!important;line-height:1!important;color:#34506b;font-size:.8rem}
+  #vsebina .csd-page .payment-next-month .is-payment-day{color:white}
+
+  /* A common inset and control baseline for the entire register */
+  #vsebina .csd-page .csd-plan-head{padding:18px var(--gutter);gap:12px}
+  #vsebina .csd-page .csd-plan-head>div{flex:1 1 350px}
+  #vsebina .csd-page .csd-plan-head h2{margin:4px 0 6px;color:#fff}
+  #vsebina .csd-page .csd-plan-head p{font-size:1rem!important;line-height:1.4!important}
+  #vsebina .csd-page .csd-plan-head .csd-kicker{font-size:.8rem!important}
+  #vsebina .csd-page .csd-plan .csd-file{width:var(--action-width);flex:none}
+  #vsebina .csd-page .csd-plan{--action-width:184px}
+  #vsebina .csd-page :is(.csd-controls,.csd-tools,.csd-help,.csd-export,.csd-foot,.csd-choices){padding-inline:var(--gutter)}
+  #vsebina .csd-page .csd-controls{
+    display:grid;grid-template-columns:minmax(295px,1fr) minmax(220px,1.3fr) auto var(--action-width);
+    align-items:end;gap:12px 16px;padding-block:16px 0;scroll-margin-top:96px;
+  }
+  #vsebina .csd-page .csd-controls>*{min-width:0}
+  #vsebina .csd-page .csd-controls>div{display:flex;flex-direction:column;align-self:stretch}
+  #vsebina .csd-page .csd-stepper{flex:1;align-items:center}
+  #vsebina .csd-page .csd-select{min-width:0;position:relative;flex:1;align-self:stretch;display:grid;grid-template-columns:minmax(0,1fr)}
+  #vsebina .csd-page .csd-value{display:none}
+  #vsebina .csd-page .csd-value:not(:empty){
+    display:flex;align-items:center;min-height:var(--k365-control-height);padding:7px 30px 7px 11px;
+    font-weight:610;font-size:1rem!important;line-height:1.25!important;overflow-wrap:break-word;
+    border:1px solid #b6cee5;border-radius:9px;color:#173958;background:#fff;position:relative;
+  }
+  #vsebina .csd-page .csd-value:not(:empty)::after{
+    content:"";position:absolute;right:13px;top:50%;width:7px;height:7px;margin-top:-6px;
+    border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)
+  }
+  #vsebina .csd-page .csd-value:not(:empty)+select{--k365-control-height:100%;position:absolute;inset:0;height:100%;opacity:0;overflow:hidden}
+  #vsebina .csd-page .csd-select:focus-within .csd-value{outline:3px solid #146ac3;outline-offset:2px}
+  #vsebina .csd-page .csd-select:hover .csd-value{border-color:#548fce}
+  #vsebina .csd-page .csd-controls label{display:block;color:#244563;font-size:.95rem!important;font-weight:720;margin:0 0 6px;line-height:1.35!important}
+  #vsebina .csd-page .csd-stepper{display:grid;grid-template-columns:var(--k365-control-height) minmax(0,1fr) var(--k365-control-height);gap:6px}
+  #vsebina .csd-page .csd-controls select{width:100%;min-width:0;text-overflow:ellipsis;color:#173958;padding:8px 30px 8px 11px;font-size:1rem!important;font-weight:610;line-height:1.25!important}
+  #vsebina .csd-page .csd-controls .csd-upcoming{display:flex;align-items:center;gap:8px;min-height:var(--k365-control-height);margin:0;font-weight:650;cursor:pointer}
+  #vsebina .csd-page .csd-controls input{flex:0 0 19px;width:19px;height:19px;margin:0;accent-color:#0054b8}
+  #vsebina .csd-page .csd-plan .csd-stepper button{align-self:stretch;height:auto;font-size:1.6rem!important;padding:0!important;line-height:1!important;background:#eef6ff}
+  #vsebina .csd-page .csd-tools{display:grid;grid-template-columns:minmax(0,1fr) var(--action-width);align-items:center;gap:8px 16px;padding-block:10px 14px}
+  #vsebina .csd-page .csd-tools p{margin:0;font-size:1.04rem!important;line-height:1.38!important;font-weight:750;color:#10375e}
+  #vsebina .csd-page .csd-tools svg{width:18px;height:18px}
+  #vsebina .csd-page .csd-plan .csd-help{padding-block:11px;line-height:1.45!important;font-size:1rem!important}
+  #vsebina .csd-page .csd-choices:not([hidden]){margin:0;padding-block:12px;border:0;border-radius:0;border-top:1px solid var(--border)}
+  #vsebina .csd-page [data-csd-links]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:8px;margin:8px 0 0}
+  #vsebina .csd-page [data-csd-links] a{height:100%;padding:10px 14px}
+  #vsebina .csd-page [data-csd-links]:has(a:only-child){grid-template-columns:minmax(0,1fr)}
+  #vsebina .csd-page [data-csd-links]:has(a:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
+  #vsebina .csd-page .csd-name{display:flex;gap:10px;align-items:center;justify-content:space-between}
+  #vsebina .csd-page .csd-name>div{min-width:0}
+  #vsebina .csd-page .csd-plan .csd-name button{flex:0 0 78px;white-space:nowrap;padding:6px!important;font-size:.95rem!important;color:#0352a3;background:#f4f9ff}
+  #vsebina .csd-page .csd-rows :is(th,td){font-size:1rem;line-height:1.36}
+  #vsebina .csd-page .csd-rows th:first-child{padding-left:var(--gutter)}
+  #vsebina .csd-page .csd-rows th small{margin-top:2px}
+  #vsebina .csd-page .csd-export{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:center;border-top:1px solid var(--border);padding-block:14px}
+  #vsebina .csd-page .csd-export button{height:100%}
+  #vsebina .csd-page .csd-export button:first-child{background:#0054b8;color:white;border-color:#0054b8}
+  #vsebina .csd-page .csd-export button:first-child:hover:enabled{background:#0b448b;color:white}
+  #vsebina .csd-page .csd-export p{grid-column:1/-1;margin:0;overflow-wrap:anywhere}
+  #vsebina .csd-page .csd-export p:empty{display:none}
+  #vsebina .csd-page .csd-plan .csd-foot{display:grid;align-items:center;grid-template-columns:max-content repeat(3,minmax(0,1fr));gap:10px;padding-block:14px}
+  #vsebina .csd-page .csd-foot a{height:100%}
+  #vsebina .csd-page .csd-foot strong{padding-right:6px}
+
+  /* Form descriptions and their actions share a row on wide cards. */
+  #vsebina .csd-page .csd-forms>header{margin:0 0 14px}
+  #vsebina .csd-page .csd-forms>header p{max-width:100%;font-size:1.04rem!important;line-height:1.5!important}
+  #vsebina .csd-page .csd-form-grid{gap:16px}
+  #vsebina .csd-page .csd-form-group{min-width:0}
+  #vsebina .csd-page .csd-form-group h3{padding:13px 16px;font-size:1.19rem;line-height:1.25}
+  #vsebina .csd-page .csd-form-group li{
+    display:grid;grid-template-columns:minmax(0,1fr) 150px;
+    gap:10px 16px;align-items:center;align-content:center;padding:13px 16px;
+  }
+  #vsebina .csd-page .csd-form-copy{min-width:0}
+  #vsebina .csd-page .csd-form-copy h4{font-size:1.08rem;line-height:1.32;text-wrap:pretty;overflow-wrap:break-word}
+  #vsebina .csd-page .csd-form-copy p{font-size:1rem!important;line-height:1.42!important;margin:5px 0 0}
+  #vsebina .csd-page .csd-form-group .csd-form-actions{
+    display:grid;grid-template-columns:minmax(0,1fr);gap:6px;margin:0;padding:0;align-self:center;
+  }
+  #vsebina .csd-page .csd-form-group .csd-form-actions :is(.csd-direct,.csd-explain){
+    width:100%;height:100%;min-height:44px!important;justify-self:stretch;
+    font-size:.955rem!important;padding:8px 6px!important;gap:4px;grid-column:auto
+  }
+  #vsebina .csd-page .csd-form-actions .csd-direct span{font-size:1.05em}
+  #vsebina .csd-page .csd-local{margin-top:14px;padding:13px 16px;line-height:1.48!important;font-size:1rem!important}
+  #vsebina .csd-page :is(.csd-guide,.payment-faq,.payment-source){padding:var(--gutter)}
+  #vsebina .csd-page :is(.payment-faq,.payment-source,.csd-forms,.csd-plan,.csd-guide) h2{
+    font-size:clamp(1.36rem,2.2vw,1.85rem)!important;line-height:1.2;letter-spacing:-.025em
+  }
+  #vsebina .csd-page .csd-guide{border:1px solid var(--border);border-radius:12px;background:#f4f8fc;padding-block:0}
+  #vsebina .csd-page .csd-guide>summary,#vsebina .csd-page .payment-faq details summary{
+    display:flex;align-items:center;justify-content:space-between;gap:14px;
+    cursor:pointer;font-size:1.08rem!important;font-weight:720;line-height:1.4!important;
+    margin:0;min-height:48px;padding:13px 0;color:#10375e;list-style:none;text-align:left
+  }
+  #vsebina .csd-page :is(.csd-guide,.payment-faq details)>summary::-webkit-details-marker{display:none}
+  #vsebina .csd-page :is(.csd-guide,.payment-faq details)>summary::after{
+    content:'';flex:none;width:8px;height:8px;border:solid #0054b8;border-width:0 2px 2px 0;
+    transform:rotate(45deg);margin:-4px 4px 0 0
+  }
+  #vsebina .csd-page :is(.csd-guide,.payment-faq details)[open]>summary::after{transform:rotate(225deg);margin-top:4px}
+  #vsebina .csd-page .csd-guide .topic-guide{margin:0;padding:16px 0 0;background:none;border:0;border-radius:0;border-top:1px solid var(--border)}
+  #vsebina .csd-page .csd-guide .topic-section-heading{margin:0 0 10px}
+  #vsebina .csd-page .csd-guide .topic-section-heading h2{margin:4px 0}
+  #vsebina .csd-page .csd-guide .topic-guide-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start;gap:var(--gutter)}
+  #vsebina .csd-page .csd-glossary .topic-fact{display:block;padding:10px 0;border:none;box-shadow:none;background:none}
+  #vsebina .csd-page .csd-glossary h3,#vsebina .csd-page .csd-glossary p{margin:0 0 4px}
+  #vsebina .csd-page .csd-guide h3{font-size:1.18rem!important;margin-bottom:6px}
+  #vsebina .csd-page .csd-guide .topic-checklist{padding:16px;background:white}
+  #vsebina .csd-page .csd-guide .topic-checklist label{padding-block:8px}
+  #vsebina .csd-page .csd-guide p{font-size:1.065rem!important;line-height:1.45!important}
+  #vsebina .csd-page .csd-guide>p{margin:10px 0}
+  #vsebina .csd-page .csd-guide>p:last-child{margin-bottom:18px}
+  #vsebina .csd-page .payment-faq h2{margin:0 0 8px}
+  #vsebina .csd-page .payment-faq details{padding:0;margin:0}
+  #vsebina .csd-page .payment-faq details:last-child{border:0}
+  #vsebina .csd-page .payment-faq details p{margin:0 0 15px;line-height:1.55!important}
+  #vsebina .csd-page .payment-faq{padding-bottom:10px}
+  #vsebina .csd-page .payment-source{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.15fr) minmax(0,.82fr);gap:var(--gutter)}
+  #vsebina .csd-page .payment-source>section{padding:0 0 0 var(--gutter);border:0;border-left:1px solid var(--border);min-width:0}
+  #vsebina .csd-page .payment-source :is(h2,h3){font-size:1.3rem!important;margin:0 0 10px;line-height:1.3;font-weight:800;color:var(--ink)}
+  #vsebina .csd-page .payment-source p:not(.payment-kicker){font-size:1.065rem!important;line-height:1.5!important;margin:0 0 9px}
+  #vsebina .csd-page .payment-source p:last-child{margin-bottom:0}
+  #vsebina .csd-page .payment-source section a{display:block;margin:0;padding:6px 0;font-size:1rem!important;line-height:1.36;min-height:0;font-weight:680}
+  #vsebina .csd-page .payment-source section h3+a{padding-top:0}
+  #vsebina .csd-page .payment-source .csd-feedback a:first-of-type{border-top:1px solid var(--border);padding-top:12px}
+  #vsebina .csd-page ~ :is(.planning-notebook,.editorial-note){
+    padding:clamp(14px,2vw,26px);margin:clamp(16px,2vw,24px) auto;
+    max-width:1440px;width:100%;box-sizing:border-box;
+  }
+  #vsebina .csd-page ~ .planning-notebook .planning-copy{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 22px;align-items:center}
+  #vsebina .csd-page ~ .planning-notebook .planning-copy :is(h2,p){max-width:none;margin:0}
+  #vsebina .csd-page ~ .planning-notebook .planning-next{grid-column:2;grid-row:1/3;max-width:24ch;margin:0}
+  #vsebina .csd-page ~ .editorial-note .editorial-note__intro{max-width:none}
+  #vsebina .csd-page ~ .editorial-note .editorial-note__links{grid-template-columns:repeat(4,minmax(0,1fr))}
+  @media(min-width:1100px){
+    #vsebina .csd-page ~ .editorial-note .editorial-note__intro{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
+    #vsebina .csd-page ~ .editorial-note .editorial-note__intro h2{grid-column:1/-1}
+  }
+  @media(max-width:1199px){
+    #vsebina .csd-page .payment-hero{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
+    #vsebina .csd-page .csd-controls{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 14px}
+    #vsebina .csd-page [data-payment-reset]{justify-self:end;width:var(--action-width)}
+    #vsebina .csd-page .payment-source{grid-template-columns:repeat(2,minmax(0,1fr))}
+    #vsebina .csd-page .payment-source .csd-feedback{grid-column:1/-1;border:0;border-top:1px solid var(--border);padding:14px 0 0;display:flex;align-items:center;gap:6px 18px;flex-wrap:wrap}
+    #vsebina .csd-page .csd-feedback h3{width:100%;margin-bottom:0}
+    #vsebina .csd-page .payment-source .csd-feedback p{margin:0;flex:1 1 300px}
+    #vsebina .csd-page .payment-source .csd-feedback a:first-of-type{padding-top:6px;border:0}
+    #vsebina .csd-page ~ .editorial-note .editorial-note__links{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media(max-width:999px){
+    #vsebina .csd-page .payment-hero{grid-template-columns:minmax(0,1fr);gap:16px}
+    #vsebina .csd-page .payment-hero h1{max-width:none}
+    #vsebina .csd-page .payment-next{grid-template-columns:minmax(0,1fr) minmax(166px,.7fr)}
+    #vsebina .csd-page .csd-form-grid{grid-template-columns:minmax(0,1fr)}
+    #vsebina .csd-page .csd-form-group{display:block;grid-row:auto}
+    #vsebina .csd-page .csd-form-group ul{display:block}
+    #vsebina .csd-page .csd-form-group li{grid-template-columns:minmax(0,1fr) minmax(150px,40%)}
+    #vsebina .csd-page .csd-form-group .csd-form-actions{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+    #vsebina .csd-page .csd-form-group .csd-form-actions a:only-child{grid-column:1/-1}
+    #vsebina .csd-page .csd-form-actions a:last-child:nth-child(3){grid-column:1/-1}
+    #vsebina .csd-page .csd-form-actions a{font-size:.93rem!important}
+    #vsebina .csd-page .payment-source .csd-feedback p{flex:1 1 100%}
+    #vsebina .csd-page ~ .planning-notebook .planning-copy{display:block}
+    #vsebina .csd-page ~ .planning-notebook .planning-next{margin-top:10px;max-width:none}
+  }
+  @media(max-width:800px){
+    #vsebina .csd-page .csd-rows tbody tr{padding:12px var(--gutter);gap:8px}
+    #vsebina .csd-page .csd-rows tbody th:first-child{padding:0}
+    #vsebina .csd-page .csd-rows tbody td{align-items:flex-start;justify-content:flex-start;gap:3px}
+    #vsebina .csd-page .csd-rows tbody td>span{margin:0;font-size:.86rem}
+    #vsebina .csd-page .csd-rows .csd-divider,#vsebina .csd-page .csd-rows .csd-divider th{display:block;width:100%}
+    #vsebina .csd-page .csd-rows .csd-divider th:first-child{padding:10px var(--gutter)}
+    #vsebina .csd-page .csd-rows .csd-divider{padding:0}
+    #vsebina .csd-page .csd-guide .topic-guide-grid{grid-template-columns:minmax(0,1fr)}
+    #vsebina .csd-page .csd-controls{grid-template-columns:minmax(275px,1fr) minmax(0,1fr)}
+    #vsebina .csd-page .payment-source{grid-template-columns:minmax(0,1fr)}
+    #vsebina .csd-page .payment-source>section{padding:14px 0 0;border:0;border-top:1px solid var(--border)}
+    #vsebina .csd-page .payment-source .payment-source-note{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 16px}
+    #vsebina .csd-page .payment-source-note h3{grid-column:1/-1}
+    #vsebina .csd-page .payment-source section.payment-source-note a{padding:5px 0}
+  }
+  @media(max-width:760px){
+    #vsebina .csd-page .payment-next .topic-art{display:none}
+    #vsebina .csd-page .payment-next-top{padding-right:0}
+    #vsebina .csd-page .payment-next-month span{font-size:.75rem}
+    #vsebina .csd-page .csd-form-group li{grid-template-columns:minmax(0,1fr) 145px}
+    #vsebina .csd-page .csd-form-group .csd-form-actions{grid-template-columns:minmax(0,1fr)}
+    #vsebina .csd-page .csd-plan .csd-foot{grid-template-columns:repeat(3,minmax(0,1fr))}
+    #vsebina .csd-page .csd-foot strong{grid-column:1/-1}
+  }
+  @media(max-width:650px){
+    #vsebina .csd-page .csd-controls{grid-template-columns:minmax(0,1fr);gap:10px}
+    #vsebina .csd-page .csd-plan .csd-file,#vsebina .csd-page [data-payment-reset]{width:100%}
+    #vsebina .csd-page .csd-controls .csd-upcoming{min-height:32px}
+    #vsebina .csd-page .csd-tools{grid-template-columns:minmax(0,1fr);gap:10px}
+    #vsebina .csd-page .csd-tools p{font-size:1rem!important}
+    #vsebina .csd-page .csd-tools button{grid-row:1}
+    #vsebina .csd-page .csd-plan-head{padding-block:14px}
+    #vsebina .csd-page .csd-form-group li{grid-template-columns:minmax(0,1fr);gap:10px;padding:14px}
+    #vsebina .csd-page .csd-form-group .csd-form-actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+    #vsebina .csd-page .csd-form-group .csd-form-actions a{font-size:.92rem!important}
+    #vsebina .csd-page .csd-choices [data-csd-links],#vsebina .csd-page [data-csd-links]:has(a:nth-child(3):last-child){grid-template-columns:minmax(0,1fr)}
+    #vsebina .csd-page .payment-source .payment-source-note{display:block}
+    #vsebina .csd-page .payment-verification{font-size:.86rem!important}
+    #vsebina .csd-page .payment-next{padding:13px;gap:5px 10px;grid-template-columns:minmax(0,1fr) 160px}
+    #vsebina .csd-page .payment-hero h1{font-size:clamp(1.7rem,6vw,2rem)}
+    #vsebina .csd-page .payment-lead{font-size:1rem!important;margin-bottom:12px}
+    #vsebina .csd-page .payment-next h2{font-size:1.1rem!important}
+    #vsebina .csd-page .payment-next :is(.payment-next-caption,.payment-next-weekday,.payment-next-countdown){font-size:.915rem!important}
+    #vsebina .csd-page ~ .editorial-note .editorial-note__links{grid-template-columns:minmax(0,1fr)}
+  }
+  @media(max-width:590px){
+    #vsebina .csd-page .csd-plan .csd-foot{grid-template-columns:minmax(0,1fr);gap:7px}
+  }
+  @media(max-width:480px){
+    #vsebina .csd-page{--k365-control-height:44px;--gutter:12px}
+    #vsebina .csd-page .payment-next{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"heading heading" "label label" "date weekday" "countdown countdown" "month month" "caption caption"}
+    #vsebina .csd-page .payment-next-month{max-width:none;margin-top:3px}
+    #vsebina .csd-page .payment-next-month span{font-size:.8rem}
+    #vsebina .csd-page .payment-next .payment-next-caption{margin-top:4px}
+    #vsebina .csd-page .csd-stepper{gap:4px}
+    #vsebina .csd-page .csd-stepper .csd-value{padding-inline:6px 22px}
+    #vsebina .csd-page .csd-stepper .csd-value::after{right:9px}
+    #vsebina .csd-page .csd-export{gap:7px}
+    #vsebina .csd-page .csd-plan .csd-export button{padding-inline:5px!important;font-size:.94rem!important}
+    #vsebina .csd-page .csd-form-group li{padding:12px}
+    #vsebina .csd-page .csd-form-group h3{padding:12px}
+    #vsebina .csd-page .payment-faq details summary,#vsebina .csd-page .csd-guide summary{font-size:1rem!important}
+    #vsebina .csd-page .csd-plan .csd-name button{flex-basis:72px}
+    #vsebina .csd-page .csd-form-actions .csd-direct span{display:none}
+  }
+  @media(max-width:365px){
+    #vsebina .csd-page .csd-export{grid-template-columns:minmax(0,1fr)}
+    #vsebina .csd-page .csd-rows tbody tr{gap:5px}
+    #vsebina .csd-page .csd-rows tbody td{align-items:center;justify-content:space-between;gap:6px}
+    #vsebina .csd-page .csd-rows tbody td time{text-align:right}
+    #vsebina .csd-page .payment-next{grid-template-areas:"heading heading" "label label" "date date" "weekday weekday" "countdown countdown" "month month" "caption caption"}
+  }
 }
 @media print{
  #vsebina .csd-page .csd-plan{display:block!important;box-shadow:none;border:0;overflow:visible;margin:0}
@@ -100,23 +324,4 @@
  #vsebina .csd-page .csd-rows :is(th,td,time strong,time small,th small){color:#142f46!important;font-size:10pt!important;line-height:1.2;padding:4pt;background:#fff!important}
  #vsebina .csd-page .csd-rows :is(time strong,time small,th small){padding:0}
  #vsebina .csd-page .csd-rows .csd-date time strong{font-weight:850}
-}
-
-#vsebina .csd-page .csd-rows .csd-divider{display:table-row;scroll-margin-top:100px;break-after:avoid}
-#vsebina .csd-page .csd-rows .csd-divider th{padding:12px clamp(16px,2.5vw,32px);background:#dcecff;color:#0b427d;font-weight:820;font-size:1.1rem;width:auto}
-@media screen and (max-width:800px){
- #vsebina .csd-page .csd-rows .csd-divider,#vsebina .csd-page .csd-rows .csd-divider th{display:block;width:100%}
- #vsebina .csd-page .csd-rows .csd-divider{padding:0}
-}
-
-#vsebina .csd-page .payment-verification span:last-of-type{display:none}
-#vsebina .csd-page .payment-verification a{margin-inline-start:3px}
-#vsebina .csd-page .csd-plan .csd-name button{min-width:72px}
-#vsebina .csd-page .csd-plan .csd-stepper button{font-size:1.6rem!important;font-weight:650}
-@media screen and (max-width:760px){
- #vsebina .csd-page .payment-verification{font-size:.9rem!important;line-height:1.4}
- #vsebina .csd-page .payment-lead{font-size:1.08rem!important;line-height:1.45!important}
- #vsebina .csd-page .csd-plan-head p{font-size:1rem!important;line-height:1.42!important}
- #vsebina .csd-page .csd-plan-head .csd-kicker{font-size:.82rem!important}
- #vsebina .csd-page .payment-next-top{font-size:.68rem!important}
 }
