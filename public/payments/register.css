@@ -44,12 +44,14 @@
     font-size:clamp(1.88rem,3.55vw,3.25rem);line-height:1.09;letter-spacing:-.036em;
     margin:0 0 12px;max-width:22ch;overflow-wrap:normal
   }
-  #vsebina .csd-page .payment-lead{font-size:1.1rem!important;line-height:1.45!important;margin:0 0 16px}
+  #vsebina .csd-page .payment-hero .payment-lead{font-size:1.1rem!important;line-height:1.45!important;margin:0 0 16px}
   #vsebina .csd-page .payment-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;gap:8px;margin:0}
   #vsebina .csd-page .payment-actions a.button{width:100%;padding:8px 4px!important;line-height:1.22!important}
   #vsebina .csd-page .payment-verification{gap:4px 7px;margin:12px 0 0;color:#405d76;font-size:.9rem!important;line-height:1.4!important}
+  #vsebina .csd-page .payment-verification time,
+  #vsebina .csd-page .payment-source time{font:inherit!important}
   #vsebina .csd-page .payment-verification span:last-of-type{display:none}
-  #vsebina .csd-page .payment-verification a{margin-left:4px}
+  #vsebina .csd-page .payment-verification a{margin:0;font-size:inherit!important;line-height:inherit!important}
   @container (max-width:525px){
     #vsebina .csd-page .payment-actions a.button{font-size:.925rem!important}
   }
@@ -280,10 +282,12 @@
     #vsebina .csd-page .csd-form-group .csd-form-actions a{font-size:.92rem!important}
     #vsebina .csd-page .csd-choices [data-csd-links],#vsebina .csd-page [data-csd-links]:has(a:nth-child(3):last-child){grid-template-columns:minmax(0,1fr)}
     #vsebina .csd-page .payment-source .payment-source-note{display:block}
-    #vsebina .csd-page .payment-verification{font-size:.86rem!important}
+    #vsebina .csd-page .payment-verification{font-size:.875rem!important;display:block;line-height:1.5!important;margin-top:10px}
+    #vsebina .csd-page .payment-verification a{display:inline-block;margin-left:4px}
+    #vsebina .csd-page .payment-verification time{white-space:nowrap}
     #vsebina .csd-page .payment-next{padding:13px;gap:5px 10px;grid-template-columns:minmax(0,1fr) 160px}
     #vsebina .csd-page .payment-hero h1{font-size:clamp(1.7rem,6vw,2rem)}
-    #vsebina .csd-page .payment-lead{font-size:1rem!important;margin-bottom:12px}
+    #vsebina .csd-page .payment-hero .payment-lead{font-size:1rem!important;line-height:1.4!important;letter-spacing:-.01em;margin-bottom:12px;text-wrap:balance}
     #vsebina .csd-page .payment-next h2{font-size:1.1rem!important}
     #vsebina .csd-page .payment-next :is(.payment-next-caption,.payment-next-weekday,.payment-next-countdown){font-size:.915rem!important}
     #vsebina .csd-page ~ .editorial-note .editorial-note__links{grid-template-columns:minmax(0,1fr)}
@@ -293,6 +297,7 @@
   }
   @media(max-width:480px){
     #vsebina .csd-page{--k365-control-height:44px;--gutter:12px}
+    #vsebina .csd-page .payment-verification a{display:block;width:fit-content;margin:2px 0 0}
     #vsebina .csd-page .payment-next{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"heading heading" "label label" "date weekday" "countdown countdown" "month month" "caption caption"}
     #vsebina .csd-page .payment-next-month{max-width:none;margin-top:3px}
     #vsebina .csd-page .payment-next-month span{font-size:.8rem}
