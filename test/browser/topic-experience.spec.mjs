@@ -19,8 +19,9 @@ for(const [path,topic] of Object.entries(topics)) {
       const decoded=await art.evaluate(async img=>{await img.decode();return {width:img.naturalWidth,ratio:img.getBoundingClientRect().width/img.getBoundingClientRect().height};});expect(decoded.width).toBeGreaterThan(0);expect(decoded.ratio).toBeCloseTo(520/360,1);
     }
     const svgResponse=await page.request.get(await art.getAttribute('src'));expect(svgResponse.status()).toBe(200);expect(svgResponse.headers()['content-type']).toContain('image/svg+xml');const svg=await svgResponse.text();expect(svg).toContain('width="520" height="360" viewBox="0 0 520 360"');
+    if (path==='/izplacila-socialnih-transferjev/') await root.locator('.csd-guide summary').click();
     const guide=root.locator('.topic-guide');await guide.scrollIntoViewIfNeeded();
-    await expect(guide.locator('tbody tr')).toHaveCount(3);
+    await expect(guide.locator(path==='/izplacila-socialnih-transferjev/' ? '.csd-glossary .topic-fact' : 'tbody tr')).toHaveCount(3);
     await expect(guide.locator('a[href="'+topic.sourceUrl+'"]')).toHaveCount(1);
     const checklist=root.locator('[data-topic-checklist]');await expect(checklist).toHaveAttribute('data-ready','true');
     await checklist.locator('[data-topic-check="0"]').check();await expect(checklist.locator('output')).toHaveText('Opravljeno: 1 od 3');
@@ -72,7 +73,15 @@ test('large specialist record cards fit full dates and names at 320 and 390 pixe
  for(const width of [320,390]){
   await page.setViewportSize({width,height:900});
   for(const path of ['/soncni-mrk/','/lunin-mrk/','/izplacila-pokojnin/','/izplacila-socialnih-transferjev/']){
-   await page.goto(path);const table=page.locator('.topic-experience .mobile-record-table').first();await expect(table).toBeVisible();
+   await page.goto(path);
+   if (path === '/izplacila-socialnih-transferjev/') {
+     const records=page.locator('.csd-rows tbody tr:visible');
+     await expect(records.first()).toBeVisible();
+     expect(await records.evaluateAll(items=>items.every(row=>[...row.cells].every(c=>c.clientWidth>=110&&c.scrollWidth<=c.clientWidth+1)&&[...row.querySelectorAll('time strong')].every(d=>d.getClientRects().length===1)))).toBe(true);
+     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+     continue;
+   }
+   const table=page.locator('.topic-experience .mobile-record-table').first();await expect(table).toBeVisible();
    const rows=await table.locator('tbody tr:visible').evaluateAll(rows=>rows.slice(0,4).map(row=>[...row.cells].map(cell=>({width:cell.getBoundingClientRect().width,client:cell.clientWidth,scroll:cell.scrollWidth,font:parseFloat(getComputedStyle(cell).fontSize)}))));
    expect(rows.length).toBeGreaterThan(0);
    for(const row of rows)for(const cell of row){expect(cell.width,`${path} ${width}px`).toBeGreaterThan(180);expect(cell.scroll,`${path} ${width}px`).toBeLessThanOrEqual(cell.client+1);expect(cell.font).toBeGreaterThanOrEqual(18);}

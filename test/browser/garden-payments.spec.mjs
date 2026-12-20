@@ -97,12 +97,15 @@ test('2027 pension limits and transfer publication status stay distinct from con
   await expect(page.locator('#kako-do-izplacila').getByRole('link', {name: 'Uradna zahteva in dokazila'})).toBeVisible();
 
   await page.goto('/izplacila-socialnih-transferjev/');
-  await expect(page.locator('[data-payment-2027-month]')).toHaveCount(12);
-  await expect(page.locator('[data-pay-period]')).toHaveCount(12);
+  await expect(page.locator('article.payment-page table')).toHaveCount(1);
+  await expect(page.locator('[data-payment-month] option[value^="2027-"]')).toHaveCount(12);
+  await page.locator('.csd-jump').click();
+  await expect(page.locator('[data-csd-group]:visible')).toHaveCount(12);
+  await expect(page.locator('[data-payment-row]:visible')).toHaveCount(154);
   await expect(page.locator('[data-payment-download]')).toHaveAttribute('href','/payments/socialni-transferji-2027.ics');
   await expect(page.locator('[data-plan-row]')).toHaveCount(154);
   await expect(page.locator('[data-plan-row="159"] .csd-date time')).toHaveAttribute('datetime','2028-01-03');
-  await page.locator('[data-pay-period="2027-10"]').click();
+  await page.locator('[data-payment-month]').selectOption('2027-10');
   await expect(page.locator('[data-payment-row]:visible')).toHaveCount(15);
   const forms = page.locator('#kako-do-izplacila');
   await expect(forms.locator('[data-csd-action="online"]')).toHaveCount(12);
@@ -114,11 +117,21 @@ test('2027 pension limits and transfer publication status stay distinct from con
   await expect(page.locator('.payment-actions .csd-jump')).toHaveAttribute('href','#terminski-plan-2027');
 });
 
-test('the 12 payment cards stay uniform across published and provisional schedules', async ({page}) => {
+test('the pension cards stay uniform and the social schedule fits each viewport', async ({page}) => {
   for (const path of ['/izplacila-socialnih-transferjev/', '/izplacila-pokojnin/']) {
     await page.goto(path);
     await dismiss(page);
     await page.evaluate(() => document.fonts.ready);
+    if (path === '/izplacila-socialnih-transferjev/') {
+      await page.locator('[data-payment-reset]').click();
+      for (const width of [320,390,768,1024,1440]) {
+        await page.setViewportSize({width,height:900});
+        await expect(page.locator('[data-csd-group]:visible')).toHaveCount(12);
+        expect(await page.locator('.csd-plan :is(button,td,th,select)').evaluateAll(nodes =>
+          nodes.filter(n => n.clientWidth && n.scrollWidth>n.clientWidth+1).map(n=>n.textContent))).toEqual([]);
+      }
+      continue;
+    }
     const cards = page.locator('[data-payment-2027-month]');
     await expect(cards).toHaveCount(12);
     for (const width of [320, 390, 768, 1024, 1440]) {

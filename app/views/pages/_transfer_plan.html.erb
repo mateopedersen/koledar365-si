@@ -1,34 +1,100 @@
-<% planned = guide.plan.group_by { |e| e.fetch('plan_month') } %>
-<section class="csd-plan" id="terminski-plan-2027" aria-labelledby="csd-plan-title">
-  <header class="csd-plan-head">
+<% months = guide.events.map { |e| e.fetch('date')[0,7] }.uniq.sort %>
+<section class="csd-plan" id="terminski-plan-2027" aria-labelledby="csd-plan-title" data-print-output data-csd-register>
+  <header class="csd-plan-head" id="koledar-2027">
     <div>
-      <p class="csd-kicker">GOV.SI <span aria-hidden="true">/</span> 12 MESECEV</p>
+      <p class="csd-kicker">GOV.SI <span aria-hidden="true">/</span> TERMINSKI NAČRT</p>
       <h2 id="csd-plan-title">Celotna tabela izplačil 2027</h2>
-      <p>Izberite mesec iz terminskega plana. Datum nakazila je označen modro.</p>
+      <p>Če se mesec načrta razlikuje od meseca nakazila, je naveden ob prejemku.</p>
     </div>
     <a class="csd-file" href="<%= guide.source.fetch('url') %>"><span aria-hidden="true">↓</span> Izvirnik (Excel)</a>
   </header>
-  <p class="csd-help"><strong>Rok za vnos na CSD</strong> velja do 15. ure, ob petkih do 14. ure. To je rok za center, ne za oddajo vaše vloge. Kratice so povzete iz izvirnika.</p>
-  <% planned.each do |key, events| %>
-    <% number = key.last(2); name = CalendarEngine::MONTHS.fetch(number.to_i - 1).capitalize %>
-    <details class="csd-month" id="plan-<%= key %>" <%= 'open' if key == guide.initial_month %>>
-      <summary><span class="csd-no"><%= number %></span><strong><%= name %> 2027</strong><span class="csd-size"><%= events.size %> postavk</span><span aria-hidden="true" class="csd-expand"></span></summary>
-      <table class="csd-rows">
-        <caption class="sr-only">Načrt za <%= name.downcase %> 2027. Roki za vnos na centru in datumi izplačil.</caption>
-        <thead><tr><th scope="col">Vrsta prejemka</th><th scope="col">Rok za vnos na CSD</th><th scope="col">Datum izplačila</th></tr></thead>
-        <tbody>
-        <% events.each do |e| %>
-          <tr data-plan-row="<%= e.fetch('source_row') %>">
-            <th scope="row"><%= guide.label(e) %><small><%= e.fetch('code') %></small></th>
-            <% %w[cutoff date].each do |field| %>
-              <% d = Date.iso8601(e.fetch(field)) %>
-              <td class="csd-<%= field %>"><span><%= field == 'date' ? 'Izplačilo' : 'Vnos na CSD' %></span><time datetime="<%= d.iso8601 %>"><strong><%= d.strftime('%-d. %-m. %Y') %></strong> <small><%= CalendarEngine::DAYS.fetch(d.cwday - 1) %></small></time></td>
-            <% end %>
+  <div id="koledar-izplacil" class="csd-controls" data-csd-controls hidden>
+    <div class="csd-period">
+      <label for="payment-month">Mesec nakazila</label>
+      <div class="csd-stepper">
+        <button type="button" data-csd-step="-1" aria-label="Prejšnji mesec">‹</button>
+        <select id="payment-month" data-payment-month>
+          <option value="plan-2027">Celoten načrt 2027</option>
+          <option value="all">Vsi datumi</option>
+          <% months.group_by { |key| key[0,4] }.each do |year, periods| %>
+            <optgroup label="<%= year %>">
+              <% periods.each do |key| %>
+                <option value="<%= key %>" <%= 'selected' if key == guide.initial_month %>><%= CalendarEngine::MONTHS.fetch(key.last(2).to_i - 1).capitalize %> <%= year %></option>
+              <% end %>
+            </optgroup>
+          <% end %>
+        </select>
+        <button type="button" data-csd-step="1" aria-label="Naslednji mesec">›</button>
+      </div>
+    </div>
+    <div class="csd-benefit">
+      <label for="payment-benefit">Vrsta prejemka</label>
+      <select id="payment-benefit" data-payment-benefit>
+        <option value="all">Vsi prejemki</option>
+        <% guide.categories.each do |id,category| %><option value="<%= id %>"><%= category['label'] %></option><% end %>
+      </select>
+    </div>
+    <label class="csd-upcoming"><input type="checkbox" data-payment-upcoming> Samo prihodnji termini</label>
+    <button type="button" data-payment-reset>Pokaži celoten načrt</button>
+  </div>
+  <div class="csd-tools">
+    <p data-payment-count role="status" aria-live="polite">Terminski načrt za leto 2027</p>
+    <button type="button" data-payment-print hidden><%= ui_icon('print') %> Natisni / shrani PDF</button>
+  </div>
+  <p class="csd-help" id="csd-help"><strong>Rok za vnos na CSD</strong> velja za center, ne za oddajo vaše vloge. Vnos se zaključi ob 15. uri, ob petkih ob 14. uri.</p>
+  <aside hidden class="csd-choices" data-csd-choices aria-label="Vloge za izbrani prejemek">
+    <strong>Vloge za izbrani prejemek</strong>
+    <div data-csd-links></div>
+  </aside>
+  <table class="csd-rows" aria-describedby="csd-help" role="table">
+    <caption class="sr-only">Socialni transferji po datumu nakazila in roki za vnos na CSD</caption>
+    <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Vrsta prejemka</th><th role="columnheader" scope="col">Rok za vnos na CSD</th><th role="columnheader" scope="col">Datum izplačila</th></tr></thead>
+    <tbody role="rowgroup">
+      <% last_plan = nil %>
+      <% (guide.events.reject { |event| event['source_row'] } + guide.plan).each do |e| %>
+        <% date = Date.iso8601(e.fetch('date')); plan = Date.iso8601(e.fetch('plan_month') + '-01') %>
+        <% if e['source_row'] && e.fetch('plan_month') != last_plan %>
+          <% last_plan = e.fetch('plan_month') %>
+          <tr class="csd-divider" id="plan-<%= last_plan %>" data-csd-group="<%= last_plan %>" role="row">
+            <th scope="rowgroup" colspan="3" role="rowheader"><%= l(plan, format: '%B %Y').capitalize %></th>
           </tr>
         <% end %>
-        </tbody>
-      </table>
-    </details>
-  <% end %>
-  <p class="csd-foot">Druga obdelava denarne socialne pomoči za december 2027 ima datum izplačila <strong>3. 1. 2028</strong>. Oznako OD2 za oktober smo ohranili tako, kot je zapisana v načrtu.</p>
+        <tr role="row" data-payment-row="<%= e.fetch('id') %>" data-date="<%= e['date'] %>" data-category="<%= e['category'] %>"<% if e['source_row'] %> data-plan-row="<%= e.fetch('source_row') %>"<% else %> hidden<% end %>>
+          <th scope="row" role="rowheader">
+            <div class="csd-name">
+              <div><%= guide.label(e) %>
+                <% if e['code'] %><small><%= e.fetch('code') %></small><% end %>
+                <% if e['plan_month'] != e['date'][0,7] %><small class="csd-origin">Načrt za <%= l(plan, format: '%B %Y') %></small><% end %>
+              </div>
+              <button type="button" hidden data-payment-event="<%= e['id'] %>" aria-label="＋ ICS, dodaj v koledar (<%= guide.label(e) %>, <%= date.strftime('%-d.%-m.%Y') %>)">＋ ICS</button>
+            </div>
+          </th>
+          <% %w[cutoff date].each do |field| %>
+            <td role="cell" class="csd-<%= field %>">
+              <span aria-hidden="true"><%= field == 'date' ? 'Izplačilo' : 'Vnos na CSD' %></span>
+              <% if e[field] %>
+                <% d = Date.iso8601(e.fetch(field)) %>
+                <time datetime="<%= d.iso8601 %>"><strong><%= d.strftime('%-d.%-m.%Y') %></strong> <small><%= CalendarEngine::DAYS.fetch(d.cwday - 1) %></small></time>
+              <% else %>
+                <small>Ni podatka v arhivu</small>
+              <% end %>
+            </td>
+          <% end %>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+  <p class="payment-empty" data-payment-empty hidden>Za izbrani prejemek v tem obdobju ni izplačil. Izberite drug mesec ali celoten načrt.</p>
+  <div class="csd-export" hidden>
+    <button type="button" data-payment-filtered-ics>Prenesi izbor (ICS)</button>
+    <button type="button" data-payment-share>Kopiraj povezavo do izbora</button>
+    <p class="payment-status" data-payment-status role="status"></p>
+  </div>
+  <noscript><p>Prikazan je celoten načrt za 2027. Za filtre in prenos posameznih terminov vključite JavaScript.</p></noscript>
+  <div class="csd-foot" id="pregled-izplacil">
+    <strong>Letni pregled</strong>
+    <a href="/images/payments/socialni-transferji-2027.webp" download>Slika za 2027 ↓</a>
+    <a href="/images/payments/socialni-transferji-2026.webp" download>Slika za 2026 ↓</a>
+    <a href="/payments/socialni-transferji-2026.ics" download>Arhiv 2026 (ICS) ↓</a>
+  </div>
 </section>
