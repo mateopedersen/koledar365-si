@@ -13,6 +13,9 @@ function init(root){
   const body = register?.querySelector('tbody');
   const planRows = body ? [...body.children] : [];
   const byId = new Map(planRows.filter(row => row.dataset.paymentRow).map(row => [row.dataset.paymentRow, row]));
+  const filterLabels = [...root.querySelectorAll('.csd-select')].map(field => ({
+    select: field.querySelector('select'), label: field.querySelector('.csd-value')
+  }));
   let planOrder = true;
   const choices = get('[data-csd-choices]');
   const formEntries = [...root.querySelectorAll('[data-csd-benefits]')];
@@ -77,6 +80,10 @@ function init(root){
   function update() {
     const today = sloveniaToday();
     const category = benefit?.value || 'all';
+    // Native select text is single-line on narrow screens. Let the visible label wrap.
+    for (const {select, label} of filterLabels) {
+      label.textContent = select.selectedOptions[0]?.textContent || '';
+    }
     showForms(category);
     const fullPlan = register && month.value === 'plan-2027';
     const pool = fullPlan ? data.events.filter(event => event.source_id === 'mddsz2027') : data.events;

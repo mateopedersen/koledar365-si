@@ -4,7 +4,7 @@
     <div>
       <p class="csd-kicker">GOV.SI <span aria-hidden="true">/</span> TERMINSKI NAČRT</p>
       <h2 id="csd-plan-title">Celotna tabela izplačil 2027</h2>
-      <p>Če se mesec načrta razlikuje od meseca nakazila, je naveden ob prejemku.</p>
+      <p>Če je nakazilo v drugem mesecu, je mesec načrta naveden ob prejemku.</p>
     </div>
     <a class="csd-file" href="<%= guide.source.fetch('url') %>"><span aria-hidden="true">↓</span> Izvirnik (Excel)</a>
   </header>
@@ -13,33 +13,39 @@
       <label for="payment-month">Mesec nakazila</label>
       <div class="csd-stepper">
         <button type="button" data-csd-step="-1" aria-label="Prejšnji mesec">‹</button>
-        <select id="payment-month" data-payment-month>
-          <option value="plan-2027">Celoten načrt 2027</option>
-          <option value="all">Vsi datumi</option>
-          <% months.group_by { |key| key[0,4] }.each do |year, periods| %>
-            <optgroup label="<%= year %>">
-              <% periods.each do |key| %>
-                <option value="<%= key %>" <%= 'selected' if key == guide.initial_month %>><%= CalendarEngine::MONTHS.fetch(key.last(2).to_i - 1).capitalize %> <%= year %></option>
-              <% end %>
-            </optgroup>
-          <% end %>
-        </select>
+        <div class="csd-select">
+          <span class="csd-value" aria-hidden="true"></span>
+          <select id="payment-month" data-payment-month>
+            <option value="plan-2027">Celoten načrt 2027</option>
+            <option value="all">Vsi datumi</option>
+            <% months.group_by { |key| key[0,4] }.each do |year, periods| %>
+              <optgroup label="<%= year %>">
+                <% periods.each do |key| %>
+                  <option value="<%= key %>" <%= 'selected' if key == guide.initial_month %>><%= CalendarEngine::MONTHS.fetch(key.last(2).to_i - 1).capitalize %> <%= year %></option>
+                <% end %>
+              </optgroup>
+            <% end %>
+          </select>
+        </div>
         <button type="button" data-csd-step="1" aria-label="Naslednji mesec">›</button>
       </div>
     </div>
     <div class="csd-benefit">
       <label for="payment-benefit">Vrsta prejemka</label>
-      <select id="payment-benefit" data-payment-benefit>
-        <option value="all">Vsi prejemki</option>
-        <% guide.categories.each do |id,category| %><option value="<%= id %>"><%= category['label'] %></option><% end %>
-      </select>
+      <div class="csd-select">
+        <span class="csd-value" aria-hidden="true"></span>
+        <select id="payment-benefit" data-payment-benefit>
+          <option value="all">Vsi prejemki</option>
+          <% guide.categories.each do |id,category| %><option value="<%= id %>"><%= category['label'] %></option><% end %>
+        </select>
+      </div>
     </div>
     <label class="csd-upcoming"><input type="checkbox" data-payment-upcoming> Samo prihodnji termini</label>
-    <button type="button" data-payment-reset>Pokaži celoten načrt</button>
+    <button type="button" data-payment-reset>Celoten načrt</button>
   </div>
   <div class="csd-tools">
     <p data-payment-count role="status" aria-live="polite">Terminski načrt za leto 2027</p>
-    <button type="button" data-payment-print hidden><%= ui_icon('print') %> Natisni / shrani PDF</button>
+    <button type="button" data-payment-print hidden><%= ui_icon('print') %> Tiskanje / PDF</button>
   </div>
   <p class="csd-help" id="csd-help"><strong>Rok za vnos na CSD</strong> velja za center, ne za oddajo vaše vloge. Vnos se zaključi ob 15. uri, ob petkih ob 14. uri.</p>
   <aside hidden class="csd-choices" data-csd-choices aria-label="Vloge za izbrani prejemek">
@@ -76,7 +82,7 @@
                 <% d = Date.iso8601(e.fetch(field)) %>
                 <time datetime="<%= d.iso8601 %>"><strong><%= d.strftime('%-d.%-m.%Y') %></strong> <small><%= CalendarEngine::DAYS.fetch(d.cwday - 1) %></small></time>
               <% else %>
-                <small>Ni podatka v arhivu</small>
+                <small>Ni podatka</small>
               <% end %>
             </td>
           <% end %>
@@ -86,8 +92,8 @@
   </table>
   <p class="payment-empty" data-payment-empty hidden>Za izbrani prejemek v tem obdobju ni izplačil. Izberite drug mesec ali celoten načrt.</p>
   <div class="csd-export" hidden>
-    <button type="button" data-payment-filtered-ics>Prenesi izbor (ICS)</button>
-    <button type="button" data-payment-share>Kopiraj povezavo do izbora</button>
+    <button type="button" data-payment-filtered-ics aria-label="Prenesi ICS za izbrane termine">Prenesi ICS</button>
+    <button type="button" data-payment-share>Kopiraj povezavo</button>
     <p class="payment-status" data-payment-status role="status"></p>
   </div>
   <noscript><p>Prikazan je celoten načrt za 2027. Za filtre in prenos posameznih terminov vključite JavaScript.</p></noscript>

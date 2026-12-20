@@ -11,8 +11,10 @@
           <% entries.each do |name, description, id, files| %>
             <% instructions = guide.application_instructions(id) %>
             <li data-csd-benefits="<%= guide.application_categories(id).join(' ') %>">
-              <h4><%= name %></h4>
-              <% if description %><p><%= description %></p><% end %>
+              <div class="csd-form-copy">
+                <h4><%= name %></h4>
+                <% if description %><p><%= description %></p><% end %>
+              </div>
               <div class="csd-form-actions">
                 <% guide.application_actions(id, files).each do |kind, label, action| %>
                   <a class="csd-direct" href="<%= action %>" data-csd-action="<%= kind %>" aria-label="<%= label %> – <%= name %>"><%= label %> <span aria-hidden="true"><%= kind == :online ? '→' : '↓' %></span></a>
