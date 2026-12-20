@@ -13,9 +13,33 @@ function init(root){
   const body = register?.querySelector('tbody');
   const planRows = body ? [...body.children] : [];
   const byId = new Map(planRows.filter(row => row.dataset.paymentRow).map(row => [row.dataset.paymentRow, row]));
-  const filterLabels = [...root.querySelectorAll('.csd-select')].map(field => ({
-    select: field.querySelector('select'), label: field.querySelector('.csd-value')
-  }));
+  // Use a single native control, including when only cached styles are available.
+  // On narrow screens keep long benefit names in the results and shorten the menu.
+  if (register && benefit && typeof ResizeObserver === 'function') {
+    const compact = {
+      'plan-2027': 'Načrt 2027',
+      'starsevski-dodatek': 'Dodatek, rojstvo in rejnine',
+      'druzinski-dodatki': 'Velika družina in nega otroka',
+      'starsevska-nadomestila': 'Starševska nadomestila',
+      'oskrbovalec': 'Družinski oskrbovalec',
+      'druzinski-pomocnik': 'Poračun za pomočnika',
+      'zdravstveni-prispevek': 'Prispevek pri trajni DSP',
+      'socialna-pomoc-1': 'Socialna pomoč – I. obdelava',
+      'socialna-pomoc-2': 'Socialna pomoč – II. obdelava'
+    };
+    const fitLabels = new ResizeObserver(entries => {
+      for (const {target, contentRect} of entries) {
+        const narrow = contentRect.width < (target === month ? 165 : 400);
+        for (const option of target.options) {
+          if (!compact[option.value]) continue;
+          if (narrow) option.label = compact[option.value];
+          else option.removeAttribute('label');
+        }
+      }
+    });
+    fitLabels.observe(month);
+    fitLabels.observe(benefit);
+  }
   let planOrder = true;
   const choices = get('[data-csd-choices]');
   const formEntries = [...root.querySelectorAll('[data-csd-benefits]')];
@@ -80,10 +104,6 @@ function init(root){
   function update() {
     const today = sloveniaToday();
     const category = benefit?.value || 'all';
-    // Native select text is single-line on narrow screens. Let the visible label wrap.
-    for (const {select, label} of filterLabels) {
-      label.textContent = select.selectedOptions[0]?.textContent || '';
-    }
     showForms(category);
     const fullPlan = register && month.value === 'plan-2027';
     const pool = fullPlan ? data.events.filter(event => event.source_id === 'mddsz2027') : data.events;

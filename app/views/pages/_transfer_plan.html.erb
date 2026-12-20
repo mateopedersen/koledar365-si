@@ -12,33 +12,31 @@
     <div class="csd-period">
       <label for="payment-month">Mesec nakazila</label>
       <div class="csd-stepper">
-        <button type="button" data-csd-step="-1" aria-label="Prejšnji mesec">‹</button>
-        <div class="csd-select">
-          <span class="csd-value" aria-hidden="true"></span>
-          <select id="payment-month" data-payment-month>
-            <option value="plan-2027">Celoten načrt 2027</option>
-            <option value="all">Vsi datumi</option>
-            <% months.group_by { |key| key[0,4] }.each do |year, periods| %>
-              <optgroup label="<%= year %>">
-                <% periods.each do |key| %>
-                  <option value="<%= key %>" <%= 'selected' if key == guide.initial_month %>><%= CalendarEngine::MONTHS.fetch(key.last(2).to_i - 1).capitalize %> <%= year %></option>
-                <% end %>
-              </optgroup>
-            <% end %>
-          </select>
-        </div>
-        <button type="button" data-csd-step="1" aria-label="Naslednji mesec">›</button>
+        <button type="button" data-csd-step="-1" aria-label="Prejšnji mesec">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15.5 5 8.5 12l7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <select id="payment-month" data-payment-month>
+          <option value="plan-2027">Celoten načrt 2027</option>
+          <option value="all">Vsi datumi</option>
+          <% months.group_by { |key| key[0,4] }.each do |year, periods| %>
+            <optgroup label="<%= year %>">
+              <% periods.each do |key| %>
+                <option value="<%= key %>" <%= 'selected' if key == guide.initial_month %>><%= CalendarEngine::MONTHS.fetch(key.last(2).to_i - 1).capitalize %> <%= year %></option>
+              <% end %>
+            </optgroup>
+          <% end %>
+        </select>
+        <button type="button" data-csd-step="1" aria-label="Naslednji mesec">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8.5 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
       </div>
     </div>
     <div class="csd-benefit">
       <label for="payment-benefit">Vrsta prejemka</label>
-      <div class="csd-select">
-        <span class="csd-value" aria-hidden="true"></span>
-        <select id="payment-benefit" data-payment-benefit>
-          <option value="all">Vsi prejemki</option>
-          <% guide.categories.each do |id,category| %><option value="<%= id %>"><%= category['label'] %></option><% end %>
-        </select>
-      </div>
+      <select id="payment-benefit" data-payment-benefit>
+        <option value="all">Vsi prejemki</option>
+        <% guide.categories.each do |id,category| %><option value="<%= id %>"><%= category['label'] %></option><% end %>
+      </select>
     </div>
     <label class="csd-upcoming"><input type="checkbox" data-payment-upcoming> Samo prihodnji termini</label>
     <button type="button" data-payment-reset>Celoten načrt</button>

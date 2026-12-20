@@ -124,9 +124,20 @@ test('the pension cards stay uniform and the social schedule fits each viewport'
     await page.evaluate(() => document.fonts.ready);
     if (path === '/izplacila-socialnih-transferjev/') {
       await page.locator('[data-payment-reset]').click();
-      for (const width of [320,390,768,1024,1440]) {
+      for (const width of [320,390,470,768,1024,1440]) {
         await page.setViewportSize({width,height:900});
         await expect(page.locator('[data-csd-group]:visible')).toHaveCount(12);
+        const filters = page.locator('[data-csd-controls]');
+        await expect(filters.locator('select')).toHaveCount(2);
+        await expect(filters.locator('.csd-stepper > select, .csd-benefit > select')).toHaveCount(2);
+        await expect(filters.locator('.csd-value')).toHaveCount(0);
+        const centered = await filters.evaluate(el => {
+          const [prev, month, next] = [...el.querySelectorAll('.csd-stepper > *')].map(n => n.getBoundingClientRect());
+          return [prev, next].every(b => Math.abs(b.height - month.height) < 1 && Math.abs(b.y - month.y) < 1)
+            && Math.abs((month.x - prev.right) - (next.x - month.right)) < 1
+            && [...el.querySelectorAll('select')].every(n => getComputedStyle(n).textAlign === 'center');
+        });
+        expect(centered, 'Payment filter alignment at ' + width).toBe(true);
         expect(await page.locator('.csd-plan :is(button,td,th,select)').evaluateAll(nodes =>
           nodes.filter(n => n.clientWidth && n.scrollWidth>n.clientWidth+1).map(n=>n.textContent))).toEqual([]);
       }

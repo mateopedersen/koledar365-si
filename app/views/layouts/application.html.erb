@@ -52,7 +52,16 @@
 <% if %w[moon_phases astronomy_events].include?(@section) %><%= stylesheet_link_tag 'astronomy' %><%= javascript_include_tag 'astronomy',defer:true,data:{static_keep:true} %><% end %>
 <% if %w[education_calendar school_timetable].include?(@section) %><link rel="stylesheet" href="/education/experience.css"><script type="module" src="/education/<%= @section=='school_timetable' ? 'timetable-page':'experience' %>.mjs"></script><% end %>
 <% if @section=='garden_calendar' %><link rel="stylesheet" href="/garden/experience.css?v=20261124-controls"><script type="module" src="/garden/experience.mjs"></script><% end %>
-<% if @section=='payment_calendar' %><link rel="stylesheet" href="/payments/experience.css"><% if page_path=='/izplacila-socialnih-transferjev/' %><link rel="stylesheet" href="/payments/social-2027.css"><link rel="stylesheet" href="/payments/register.css"><% end %><script type="module" src="/payments/experience.mjs"></script><% end %>
+<% if @section=='payment_calendar' %>
+  <link rel="stylesheet" href="/payments/experience.css">
+  <% if page_path=='/izplacila-socialnih-transferjev/' %>
+    <link rel="stylesheet" href="/payments/social-2027.css">
+    <link rel="stylesheet" href="/payments/register.css?v=20261220-native">
+    <script type="module" src="/payments/experience.mjs?v=20261220-native"></script>
+  <% else %>
+    <script type="module" src="/payments/experience.mjs"></script>
+  <% end %>
+<% end %>
 <% if @section=='methodology' %><link rel="stylesheet" href="/garden/experience.css?v=20261124-controls"><% end %>
 <%= stylesheet_link_tag 'print' %>
 <%= stylesheet_link_tag 'readability' %>

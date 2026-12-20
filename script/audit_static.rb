@@ -103,7 +103,8 @@ Dir[site.join('**/*.html')].sort.each do |file|
  }
  if (contract=expansion_modules[relative])
   selector,src=contract
-  fail_with.call('Expanded tool or its browser module is missing') unless doc.at_css(selector) && doc.at_css("script[type=module][src='#{src}']") && site.join(src.delete_prefix('/')).file?
+  module_present = doc.css('script[type=module][src]').any? { |node| node['src'].split('?', 2).first == src }
+  fail_with.call('Expanded tool or its browser module is missing') unless doc.at_css(selector) && module_present && site.join(src.delete_prefix('/')).file?
  end
  if relative=='kalkulator-delovnih-dni/index.html'
   fail_with.call('Workday calculator must retain both interactive modes') unless doc.at_css('[data-workday-calculator]') && doc.css('[data-wdc-mode]').map { |node|node['data-wdc-mode'] }.sort==%w[range shift] && doc.css('[data-wdc-form]').map { |node|node['data-wdc-form'] }.sort==%w[range shift]
