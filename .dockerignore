@@ -3,6 +3,7 @@
 # Ignore git directory.
 /.git/
 /.gitignore
+/.venv/
 
 # Ignore bundler config.
 /.bundle
@@ -44,3 +45,4 @@
 /Dockerfile*
 
 /site/
+/script/pillow/__pycache__/

@@ -48,6 +48,7 @@ jobs:
           pnpm install --frozen-lockfile
           pnpm exec playwright install --with-deps chromium webkit firefox
           python3 -m pip install -r requirements-qa.txt
+          python3 script/pillow/verify.py --audit
       - name: Repeat Firefox and complete every remaining gate
         env:
           K365_BASE_URL: http://127.0.0.1:19783

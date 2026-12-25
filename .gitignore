@@ -32,3 +32,6 @@
 /reports/css-performance-*/**/screenshots/
 /reports/css-performance-*/**/*.json.gz
 /reports/css-performance-*/**/*.css.gz
+
+/.venv/
+/script/pillow/__pycache__/

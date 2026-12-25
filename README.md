@@ -6,9 +6,13 @@ Gerçek tamamlanma durumu ve bilinen engeller **STATUS.md** içinde tutulur. Yer
 
 ## Yerelde başlatma
 
-Ruby 4.0.7, Bundler, PostgreSQL istemci kütüphanesi, Poppler ve Pillow/WebP desteği gerekir. Geliştirme ve testte SQLite kullanılabilir.
+Ruby 4.0.7, Bundler, PostgreSQL istemci kütüphanesi, Poppler ve Pillow/WebP desteği gerekir. Geliştirme ve testte SQLite kullanılabilir. [Pillow güvenlik düzeltmesi](script/pillow/README.md) için C derleyicisi ve Python geliştirme başlıkları gerekir. Kurulum komutlarını proje kökünden çalıştırın.
 
 ```sh
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements-qa.txt
+.venv/bin/python script/pillow/verify.py
+export PYTHON_BIN="$PWD/.venv/bin/python"
 bundle install
 bundle exec rails db:prepare
 bundle exec rails server -b 127.0.0.1 -p 3650
@@ -17,7 +21,7 @@ bundle exec rails server -b 127.0.0.1 -p 3650
 Ayrı terminalde işçiyi başlatın:
 
 ```sh
-PDFTOPPM_BIN=/usr/bin/pdftoppm PYTHON_BIN=/usr/bin/python3 bundle exec ruby bin/jobs
+PDFTOPPM_BIN=/usr/bin/pdftoppm PYTHON_BIN="$PWD/.venv/bin/python" bundle exec ruby bin/jobs
 ```
 
 Platformunuzdaki gerçek yürütülebilir dosya yollarını kullanın. Yönetim adresi `/upravljanje/`; dışa aktarma için işçi zorunludur.
