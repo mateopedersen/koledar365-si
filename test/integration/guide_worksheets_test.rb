@@ -38,7 +38,7 @@ class GuideWorksheetsTest < ActionDispatch::IntegrationTest
       assert rows.flatten.none? { |value| value.match?(/\A[\s]*[=+@-]/) }
       rows
     end
-    assert_equal 24, files.length
+    assert_equal 26, files.length
     assert_equal files.length, files.uniq.length
     get '/delovni-listi/ni-vodnika.csv'
     assert_response :not_found
