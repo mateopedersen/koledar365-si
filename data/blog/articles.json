@@ -1,4 +1,237 @@
 {
+  "prvi-teden-2027": {
+    "editorial_date": "2026-12-26",
+    "category": "Načrtovanje časa",
+    "title": "Kdaj se začne prvi teden leta 2027?",
+    "description": "Prvi januar je v 53. tednu leta 2026. Preverite januarske datume, oznake tednov ISO, razpored izmen in delitev ur med december in januar.",
+    "lead": "Prvi teden leta 2027 po ISO traja od ponedeljka, 4. januarja, do nedelje, 10. januarja. Kaj to pomeni za ljudi, ki delajo po tednih, ure pa seštevajo ob koncu meseca?",
+    "sections": [
+      {
+        "heading": "En petek, dve pravilni letnici",
+        "paragraphs": [
+          "Predstavljajte si, da v petek, 1. januarja, zaključite popis opreme. Na list napišete datum 1. 1. 2027, v skupni mapi pa iščete poročilo za prvi teden leta 2027. Mapa je prazna. Sodelavka je isti popis že vpisala v zadnjo vrstico za leto 2026. Kdo je naredil napako?",
+          "Oba zapisa sta lahko pravilna. Datum popisa sodi v januar 2027. Če zbirate podatke po celih tednih od ponedeljka do nedelje in uporabljate številčenje ISO, je popis del 53. tedna leta 2026. Teden se je začel v ponedeljek, 28. decembra, in se konča v nedeljo, 3. januarja. V njem so štirje decembrski in trije januarski dnevi.",
+          "V naslov mape bi zato napisal »2026-W53, od 28. 12. do 3. 1.«. Na samem popisnem listu naj ostane dejanski datum. Tako boste februarja našli oba podatka, tudi če sodelavke, ki je uredila mapo, takrat ne bo v službi."
+        ]
+      },
+      {
+        "heading": "Četrtek razreši dvom",
+        "paragraphs": [
+          "Ko imate pred seboj stenski koledar brez številk tednov, poiščite četrtek v vrstici, ki vas zanima. Leto tega četrtka je leto tedna po ISO. Preverite le, da se stolpci začnejo s ponedeljkom. Na koledarju, ki se začne z nedeljo, morate nedeljo prišteti k prejšnji vrstici.",
+          "Zakaj ravno četrtek? Je srednji dan sedemdnevnega tedna. Če pade na 31. december, so v starem letu vsaj ponedeljek, torek, sreda in četrtek. Če pade na 1. januar, pripadajo novemu letu vsaj četrtek, petek, sobota in nedelja. Vedno odloča večina dni.",
+          "Za prvi teden leta si lahko zapomnite še eno bližnjico. Odprite januar in poiščite četrti dan v mesecu. Teden, v katerem je 4. januar, je vedno prvi. Leta 2027 je ta datum kar ponedeljek. V nedeljo, 10. januarja, je tako prvi teden že skoraj mimo, čeprav je od novega leta preteklo več kot sedem dni."
+        ]
+      },
+      {
+        "heading": "Kaj pomeni naročilo za drugi teden",
+        "paragraphs": [
+          "V sporočilu piše, da bodo police pripeljali v drugem tednu januarja. Na mesečnem koledarju je v prvi vrstici petek z novoletnim praznikom. Če štejete vrstice, boste prostor izpraznili za čas od 4. do 10. januarja. Dobavitelj pa lahko z drugim tednom misli na obdobje od 11. do 17. januarja.",
+          "Ne ugibajte, katero nastavitev uporablja njegov program. V odgovor napišite »Ali lahko pričakujemo dostavo v torek, 12. januarja 2027, med 9. in 12. uro?« Če dneva še ne more potrditi, prosite vsaj za ponedeljek in nedeljo, ki omejujeta predvideni teden.",
+          "Podobno ravnajte pri rezervaciji prostora. V obvestilu udeležencem je datum pomembnejši od številke tedna. Številko obdržite za tiste, ki usklajujejo več skupin ali iščejo pravo vrstico v načrtu."
+        ]
+      },
+      {
+        "heading": "Štirje prehodi za preverjanje koledarja",
+        "paragraphs": [
+          "Odprite letni pogled in prepišite spodnje primere na delovni list. V zadnji stolpec dodajte oznako, ki jo prikaže vaš telefon ali službeni program. Če se podatka razlikujeta, najprej preverite začetek tedna in način, po katerem program izbira prvi teden leta.",
+          "Posebej zanimiv je zadnji primer. V ponedeljek, 31. decembra 2029, boste morda med datotekami že potrebovali mapo za leto 2030. Četrtek tega tedna bo 3. januarja 2030. Težava se torej lahko pojavi tudi pri decembrskem poročilu, še preden obesite nov koledar.",
+          "Nastavitev, pri kateri je prvi dan ponedeljek, sama po sebi še ne zagotavlja pravilnega rezultata. Program lahko za prvi teden še vedno šteje vsako vrstico, v kateri je 1. januar. Petek na začetku leta 2027 je dober preizkus prav zato, ker se pristopa takrat razlikujeta."
+        ],
+        "worksheet": {
+          "title": "Preizkus številčenja tednov ob novem letu",
+          "columns": [
+            "Datum",
+            "Četrtek v istem tednu",
+            "Teden po ISO",
+            "Moj koledar"
+          ],
+          "rows": [
+            [
+              "1. 1. 2027",
+              "31. 12. 2026",
+              "2026-W53"
+            ],
+            [
+              "1. 1. 2028",
+              "30. 12. 2027",
+              "2027-W52"
+            ],
+            [
+              "1. 1. 2029",
+              "4. 1. 2029",
+              "2029-W01"
+            ],
+            [
+              "31. 12. 2029",
+              "3. 1. 2030",
+              "2030-W01"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Kako razdeliti ure med meseca",
+        "paragraphs": [
+          "Recimo, da ste v ponedeljek in sredo vsakokrat dve uri urejali fotografije, v soboto pa še tri ure pregledovali napise. Za tedenski pregled vas zanima, koliko dela ste opravili v sedmih dneh. Vpišete sedem ur. V decembrski mesečni pregled sodijo štiri ure, v januarskega tri.",
+          "Če vseh sedem ur prepišete v december in nato tri sobotne ure še v januar, boste pri seštevanju dobili deset ur. Napako najlažje preprečite tako, da ima vsak delovni dan svojo vrstico z datumom, številom ur in oznako tedna. Iz istih vrstic potem pripravite dva različna pregleda.",
+          "Pri izvozu v preglednico preverite tudi prvo vrstico za januar. Kadar dobite številko 53 in ji preprosto pripišete leto iz datuma, nastane napačna oznaka 2027-W53. Leto tedna določite po pripadajočem četrtku. Za razvrščanje po času zapišite prvi teden z dvema mestoma, kot W01, da se pri razvrščanju besedila deseti teden ne vrine pred drugega."
+        ]
+      },
+      {
+        "heading": "Kaj se zgodi z izmenami na štirinajst dni",
+        "paragraphs": [
+          "Skupina se sestane vsak drugi ponedeljek. Zadnji sestanek pred novim letom je 28. decembra 2026, v 53. tednu. Če na novem koledarju obkrožite vse lihe tedne, boste prvič znova sedeli skupaj že 4. januarja. Med sestankoma bo samo sedem dni.",
+          "Od zadnjega potrjenega termina odštejte ali prištejte štirinajst dni. Naslednja ponedeljka sta 11. in 25. januar. Oba sodita v soda tedna. Kdor v telefonu ureja ponavljanje, naj zato izbere ponovitev na dva tedna in pred shranjevanjem pogleda naslednje tri datume.",
+          "Enak premislek pomaga, če si dve družini izmenjujeta prevoze na trening. Pred počitnicami se dogovorite še, ali prosti ponedeljek šteje v zaporedje. Če se izmenjujete ob vsaki dejanski vožnji, lahko odpoved spremeni voznika. Če si delite vnaprej določene termine, odpovedani datum samo prečrtate. V obeh primerih ob prvi januarski vožnji zapišite ime človeka, ki pride po otroke."
+        ]
+      },
+      {
+        "heading": "Ko si koledar delite z nekom v tujini",
+        "paragraphs": [
+          "Pred skupnim načrtovanjem pošljite sliko enega samega tedna z vidnimi datumi. Prosite sodelavca, naj na svojem koledarju označi isto obdobje. Včasih se že pri tem pokaže, da ima nekdo vključene številke tednov, drugi pa vidi samo dneve v mesecu. Dogovor o obliki vabila vam potem prihrani pojasnjevanje ob vsaki spremembi.",
+          "Za srečanje na daljavo dodajte še časovni pas. Če bo isti klic pri vas v ponedeljek malo po polnoči, je lahko pri sogovorniku še nedelja. Vsak naj v svojem koledarju preveri lokalni datum. Za skupni zapisnik vnaprej izberite, po katerem kraju boste določili datum sestanka in s tem tudi mapo za poročilo."
+        ]
+      }
+    ],
+    "related": [
+      "/tedenski-koledar/",
+      "/stevilka-tedna/",
+      "/dnevni-planer/",
+      "/druzinski-planer/"
+    ],
+    "sources": [
+      "iso",
+      "iso-week"
+    ],
+    "image_alt": "Odprt tedenski planer s pisalom na svetli mizi",
+    "photo": {
+      "credit": "cottonbro studio",
+      "source": "https://www.pexels.com/photo/pen-on-top-of-a-planner-7439132/",
+      "license": "Pexels License",
+      "license_url": "https://www.pexels.com/license/",
+      "original_url": "https://images.pexels.com/photos/7439132/pexels-photo-7439132.jpeg",
+      "original_sha256": "8b27d0a702539039510a0126d3eb97a5a165963a3acc82b14eddeddd12fd9e7a",
+      "webp_sha256": "2dbceb4ab590dfc2266864ab2481b55271fdbb20f76a2e44b3c11baa8a451da4",
+      "changes": "Izrez, prilagoditev velikosti in pretvorba v WebP."
+    },
+    "related_articles": [
+      "/blog/tedenski-koledar-pregled-v-30-minutah/",
+      "/blog/dnevni-planer-casovni-bloki/"
+    ]
+  },
+  "koledar-gospodinjskih-opravil": {
+    "editorial_date": "2026-12-26",
+    "category": "Šola in družina",
+    "title": "Koledar gospodinjskih opravil za štiri tedne",
+    "description": "Razdelite delo doma s štiritedenskim razporedom. Januarski primer za štiri osebe pokaže, kako zamenjati dežurstvo in nadaljevati v naslednjem mesecu.",
+    "lead": "Kdo ta teden opere brisače in kdo preveri zaloge? Na enem listu lahko vodite razpored za ves mesec, zabeležite posamezne menjave in se dogovorite, kdaj je opravilo res končano.",
+    "sections": [
+      {
+        "heading": "Najprej preštejte poti do končanega opravila",
+        "paragraphs": [
+          "V soboto zjutraj so bile rjuhe oprane, zvečer pa na postelji še vedno ni bilo sveže posteljnine. Na seznamu je ob besedi »pranje« stala kljukica. Prav takšni drobni zapleti so dober material za prvi družinski koledar gospodinjskih opravil. Preden razdelite delo, se pogovorite, kaj mora biti na koncu drugače.",
+          "Pri posteljnini lahko ena oseba sleče posteljo, opere perilo, ga posuši in preobleče posteljo. V stanovanju brez sušilnega stroja bo zadnji korak morda prišel na vrsto šele naslednji dan. Če imate rezervni komplet, lahko posteljo preoblečete takoj. V koledarju zato potrebujete tudi podatek, kje je čista prevleka.",
+          "Vzemite list in zapišite tri opravila, pri katerih se delo doma pogosto ustavi na pol poti. Pri vsakem dopišite zadnji vidni korak. »Odpadki« lahko pomeni, da so vreče odnesene, nova vrečka je v košu in prazna embalaža ne stoji več pri vratih. Tak dogovor lahko preverite brez dolge razprave o tem, kdo je kaj mislil."
+        ]
+      },
+      {
+        "heading": "Kaj mora imeti uro in kaj lahko počaka do nedelje",
+        "paragraphs": [
+          "Na koledar najprej vnesite termine, ki so odvisni od drugih ljudi. Sem sodijo dogovorjeni prevzem naročila, obisk serviserja ali skupna uporaba pralnice. Prepišite uro, do katere morate nekaj pripraviti. Če imate pralnico rezervirano ob sedmih zjutraj, je smiselno perilo razvrstiti že prejšnji večer.",
+          "Za druga dela zadostuje časovni okvir. Brisače so lahko zložene kadar koli med sredo popoldne in petkom zvečer. Kdor je ta teden zanje odgovoren, naj sam izbere trenutek. Če bi vsako zlaganje dobilo svojo uro, bi morali ob podaljšanem treningu popravljati polovico urnika.",
+          "Najkrajša vsakodnevna opravila napišite na listek tam, kjer jih opravite. Ob pomivalnem stroju je prostor za dogovor, kdo ga prazni zjutraj. Na mesečnem koledarju naj bo vidno predvsem, kateri teden se odgovornost zamenja. Tako boste med vsakdanjimi opravki še vedno opazili obisk serviserja."
+        ]
+      },
+      {
+        "heading": "Poskus za štiri osebe in štiri ponedeljke",
+        "paragraphs": [
+          "V našem primeru si stanovanje delijo Ana, Bor, Cene in Dora. Delo razdelijo na štiri področja. Kuhinja vključuje delovno površino in pomivalno korito po večerji. Perilo zajema skupne brisače in kuhinjske krpe. Na hodniku je treba posesati predpražnik in pobrisati tla. Pri zalogah je treba preveriti, kaj zmanjkuje, dopolniti nakupovalni seznam in ob naslednjem nakupu pospraviti skupne potrebščine.",
+          "Začnejo v ponedeljek, 4. januarja 2027. Imena v vsaki vrstici spodnjega lista so vedno v istem vrstnem redu po opravilih. Prvo ime prevzame kuhinjo, drugo perilo, tretje hodnik in četrto zaloge. Naslednji ponedeljek se prvo ime preseli na konec. Po štirih tednih je vsak enkrat opravil vsako vrsto dela.",
+          "Če ste doma trije, lahko hodnik in zaloge združite ter pripravite tritedenski krog. Najprej pa preverite, ali lahko oseba, ki prevzame zaloge, res pride do trgovine. Otrok lahko pregleda predal s krpami in dopiše manjkajoče stvari, nakup pa naj ostane pri odraslem, ki ga dejansko lahko opravi."
+        ],
+        "worksheet": {
+          "title": "Razpored za januar 2027",
+          "columns": [
+            "Ponedeljek",
+            "Kuhinja, perilo, hodnik, zaloge",
+            "Pregled v nedeljo",
+            "Dogovorjene menjave"
+          ],
+          "rows": [
+            [
+              "4. januar",
+              "Ana, Bor, Cene, Dora",
+              "10. januar"
+            ],
+            [
+              "11. januar",
+              "Bor, Cene, Dora, Ana",
+              "17. januar"
+            ],
+            [
+              "18. januar",
+              "Cene, Dora, Ana, Bor",
+              "24. januar"
+            ],
+            [
+              "25. januar",
+              "Dora, Ana, Bor, Cene",
+              "31. januar"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Kako zapisati menjavo, da velja samo enkrat",
+        "paragraphs": [
+          "V četrtek, 14. januarja, bo Bor na poti. Ta teden skrbi za kuhinjo. Z Doro se dogovori, da bo ona po četrtkovi večerji pospravila kuhinjo, on pa bo v soboto namesto nje očistil hodnik. Pri četrtku zapišeta »kuhinja, Dora«, pri soboti »hodnik, Bor«. Vrstica za ponedeljek ostane nespremenjena.",
+          "V skupnem elektronskem koledarju odprite posamezni dogodek. Če se prikaže vprašanje, za katere ponovitve velja popravek, izberite samo ta termin. Nato odprite naslednji teden in preverite, kdo je na vrsti. Na papirju se dobro obnese svinčnik, pri katerem ostane osnovni razpored čitljiv tudi po več menjavah.",
+          "Menjavo potrdite še z osebo, ki bo delo prevzela. Vpis v skupni planer je lahko viden šele zvečer. Če se je treba dogovoriti do kosila, je kratek pogovor precej zanesljivejši od obvestila, ki ga nihče ni odprl."
+        ]
+      },
+      {
+        "heading": "Kdo opazi, da je detergenta le še za en stroj",
+        "paragraphs": [
+          "Pri prvem pregledu vprašajte, kdo je med tednom iskal navodila za pranje, preveril odpiralni čas trgovine ali opazil, da je treba zamenjati vrečko v sesalniku. Tudi ta čas spada k opravilu. Pogosto ga porabi ista oseba, čeprav se imena v razpredelnici lepo izmenjujejo.",
+          "Pri skupnih zalogah določite preprosto pravilo. Ko odprete zadnji zavitek vrečk, na seznam takoj napišite velikost in količino. Oseba, zadolžena za zaloge, nato preveri seznam pred odhodom. Če se določena vrsta vrečk ne prilega košu, fotografirajte oznako na ustreznem zavitku in jo shranite ob seznamu.",
+          "Pri presoji obremenitve si pomagajte z oceno časa. Deset minut pospravljanja po sedmih večerjah je skupaj sedemdeset minut. Enkratno sesanje hodnika lahko traja petnajst minut. Če nekdo za stalno prevzame kuhinjo, mu pri drugem delu pustite več prostora. V poskusnem mesecu zadošča že groba ocena."
+        ]
+      },
+      {
+        "heading": "Kaj prenesti v februar",
+        "paragraphs": [
+          "V nedeljo, 31. januarja, naj vsak pove, katero opravilo je bilo najtežje uskladiti z drugimi obveznostmi. Če so se menjave vrstile ob četrtkih, poglejte četrtkov urnik. Morda je dovolj, da tisti večer vnaprej določite drugo osebo, preostanek kroga pa obdržite.",
+          "Prvi februar je leta 2027 ponedeljek, zato lahko prvi januarski razpored brez težav ponovite. Marca se štiritedenski krog spet začne prvega dne v mesecu, vendar ima marec še peti ponedeljek. Dne 29. marca se začne nov krog, ki se nadaljuje aprila. Če bi s prvim aprilom imena še enkrat postavili na začetek, bi ista oseba dvakrat zapored prevzela kuhinjo.",
+          "Na hladilniku pustite zadnjo vrstico prejšnjega meseca, dokler vsi ne prepišejo novih zadolžitev. Ko boste naslednjič pripravljali planer, boste takoj videli, kdo je bil nazadnje na vrsti in kdaj se zamenja dežurstvo."
+        ]
+      }
+    ],
+    "related": [
+      "/druzinski-planer/",
+      "/solski-urnik/",
+      "/tedenski-koledar/",
+      "/dnevni-planer/"
+    ],
+    "sources": [
+      "ics",
+      "iso"
+    ],
+    "image_alt": "Papirni koledar in beležka z barvno označenimi opravili",
+    "photo": {
+      "credit": "Ahmed",
+      "source": "https://www.pexels.com/photo/woman-hand-with-marker-over-calendar-and-notepad-19915770/",
+      "license": "Pexels License",
+      "license_url": "https://www.pexels.com/license/",
+      "original_url": "https://images.pexels.com/photos/19915770/pexels-photo-19915770.jpeg",
+      "original_sha256": "666efde8e9cb960bb0a7116690d55cb3f1c9bdf6be72b27ca71c727354e67f5f",
+      "webp_sha256": "e456136d560c79f0d2620b907ad271a345a133097dab5ee421b922087802ce83",
+      "changes": "Izrez, prilagoditev velikosti in pretvorba v WebP."
+    },
+    "related_articles": [
+      "/blog/druzinski-planer-odgovornosti-prevozi/",
+      "/blog/dopust-s-prazniki-in-solskim-letom/"
+    ]
+  },
   "dan-zastave-ljubljana-geoss": {
     "category": "Prazniki in dogodki",
     "title": "Dan slovenske zastave 2027. Na Wolfovo ali na Slivno?",
