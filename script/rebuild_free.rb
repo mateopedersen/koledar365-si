@@ -1,5 +1,6 @@
 # Deterministic public build. PDF/WebP catalogue bytes have already passed both gates.
 require 'json';require 'fileutils';require 'rbconfig';require 'bundler'
+require_relative '../lib/retired_asset_redirects'
 root=File.expand_path('..',__dir__);Dir.chdir(root)
 def run!(*command)
   raise "Build failed: #{command.first(3).join(' ')}" unless system(*command)
@@ -41,11 +42,13 @@ run!('ruby','script/package_browser_vendors.rb')
 # Make the replacement catalogue and immutable image assets available to the
 # renderer before it generates the 52 public gallery pages and image sitemap.
 run!(ENV.fetch('PYTHON_BIN','python3'),'script/prepare_calendar_collection.py')
+previous_clients = RetiredAssetRedirects.clients_in(Pathname.new('site'))
 run!('bundle','exec','ruby','script/export_pages.rb')
 run!('bundle','exec','ruby','script/lunar/sync_verified_assets.rb')
 run!('bundle','exec','ruby','script/build_seo_publication.rb')
 run!('bundle','exec','ruby','script/build_admin_page.rb')
 run!('bundle','exec','ruby','script/package_social.rb')
+RetiredAssetRedirects.write(Pathname.new('site'), previous_clients: previous_clients)
 run!('bundle','exec','ruby','script/format_numeric_dates.rb')
 # Reuse the verified public catalogue on CI; original rendering folders are private build caches.
 run!('bundle','exec','ruby','script/validate_catalog_sources.rb')

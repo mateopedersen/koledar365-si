@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 75
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 3
       - name: Require identical runtime to the already checked candidate
@@ -32,11 +32,11 @@ jobs:
           # The preceding run passed PostgreSQL, production boot, calendar data,
           # all 1,224 Chromium renders, 782 geometry, 144 axe and 144 WebKit checks.
           # It stopped only at Firefox's screenshot dimension limit.
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '24.22.1'
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-python@v5
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
         with:
           python-version: '3.12'
       - name: Install pinned browser and export QA dependencies
@@ -62,7 +62,7 @@ jobs:
           done
           curl --fail "$K365_BASE_URL/robots.txt"
           bash script/verify_release_tail.sh
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: remaining-release-evidence

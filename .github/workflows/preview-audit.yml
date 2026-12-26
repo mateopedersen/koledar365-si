@@ -23,21 +23,21 @@ jobs:
     env:
       PREVIEW_TARGET: reports/css-performance-2026-10-23/preview-target.json
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
         with:
           python-version: '3.12'
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '24.22.1'
       - name: Verify all preview HTML, CSS, JavaScript and discovery files against trusted hashes
         env:
           K365_PREVIEW_GITHUB_TOKEN: ${{ github.token }}
         run: python3 script/test_preview_source.py && python3 script/test_horoscope_parity.py && python3 script/verify_remote_preview.py "$PREVIEW_TARGET"
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '24.22.1'
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - name: Prepare real browser checks
         run: |
           # Keep signed Ubuntu packages, avoiding the stalled Azure mirror.
@@ -69,7 +69,7 @@ jobs:
                   if row.get('issues'):
                       print(json.dumps({'file':str(file),'route':row.get('route'),'width':row.get('width'),'issues':row['issues'],'errors':row.get('errors'),'failedRequests':row.get('failedRequests')},ensure_ascii=False))
           PY
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: cloudflare-preview-${{ github.sha }}
