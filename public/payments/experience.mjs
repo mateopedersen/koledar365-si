@@ -1,9 +1,13 @@
 import {sloveniaToday,dateLabel,calendarICS,download} from '../garden/calendar-tools.mjs';
+// Today's transfers stay in the register. Only the pension calendar includes today as next.
+function isUpcoming(event,today) {
+  return event.source_id === 'zpiz' ? event.date >= today : event.date > today;
+}
 export function filterPayments(events,{category='all',month='all',upcoming=true,today=sloveniaToday()}={}) {
-  return events.filter(event=>(category==='all'||event.category===category)&&(month==='all'||event.date.startsWith(month))&&(!upcoming||event.date>=today));
+  return events.filter(event=>(category==='all'||event.category===category)&&(month==='all'||event.date.startsWith(month))&&(!upcoming||isUpcoming(event,today)));
 }
 export function nextPayment(events,category='all',today=sloveniaToday()) {
-  return events.filter(event=>(category==='all'||event.category===category)&&event.date>=today).sort((a,b)=>a.date.localeCompare(b.date)||a.id.localeCompare(b.id))[0]||null;
+  return events.filter(event=>(category==='all'||event.category===category)&&isUpcoming(event,today)).sort((a,b)=>a.date.localeCompare(b.date)||a.id.localeCompare(b.id))[0]||null;
 }
 export function paymentEvents(events,categories,sources){return events.map(event=>({id:event.id,date:event.date,title:event.label || categories[event.category].label,description:`Objavljeni datum izplačila; mesec izvornega plana: ${event.plan_month}. Vir: ${sources[event.source_id].title}\n${sources[event.source_id].url}\nUvoz ICS je kopija, ki se ne posodablja samodejno. Datum ne potrjuje osebne upravičenosti ali ure priliva.`}));}
 
@@ -96,7 +100,7 @@ function init(root){
     date.textContent=next?dateLabel(next.date):'Ni potrjenega prihodnjega termina';
     if(next)date.setAttribute('datetime',next.date);else date.removeAttribute('datetime');
     get('[data-payment-next-weekday]').textContent=next?dateLabel(next.date,{weekday:'long'}):'';
-    if(next){const days=Math.round((Date.parse(next.date+'T12:00:00Z')-Date.parse(today+'T12:00:00Z'))/86400000);countdown.textContent=days===0?'Danes, po objavljenem terminskem planu.':`Do objavljenega termina: ${days} ${days===1?'dan':days===2?'dneva':days===3||days===4?'dni':'dni'}.`;get('.payment-year').textContent=next.date.slice(0,4);
+    if(next){const days=Math.round((Date.parse(next.date+'T12:00:00Z')-Date.parse(today+'T12:00:00Z'))/86400000);countdown.textContent=days===0?'Danes, po objavljenem terminskem planu.':`Do objavljenega termina: ${days} ${days===1?'dan':'dni'}.`;get('.payment-year').textContent=next.date.slice(0,4);
       const [year,monthNumber,day]=next.date.split('-').map(Number),total=new Date(Date.UTC(year,monthNumber,0)).getUTCDate();mini.replaceChildren();
       for(let d=1;d<=total;d++){const cell=document.createElement('span');cell.textContent=d;if(d===1)cell.style.gridColumnStart=String((new Date(Date.UTC(year,monthNumber-1,1)).getUTCDay()+6)%7+1);cell.className=d===day?'is-payment-day':'';mini.append(cell);}mini.hidden=false;
     }else{countdown.textContent='Preverite mesečni pregled in nove objave pri ZPIZ oziroma CSD.';get('.payment-year').textContent=data.overview_year;mini.hidden=true;}
@@ -175,6 +179,17 @@ function init(root){
   get('[data-payment-filtered-ics]').addEventListener('click',()=>{download(calendarICS(paymentEvents(visible,data.categories,data.sources),'Izplačila · Koledar365',{stamp:'20261219T000000Z'}),'izbrana-izplacila.ics','text/calendar;charset=utf-8');status.textContent=`Koledar vsebuje ${visible.length} prikazanih terminov. Uvoz ni samodejna naročnina.`;});
   get('[data-payment-print]').addEventListener('click',()=>window.print());
   get('[data-payment-share]').addEventListener('click',async()=>{const url=new URL(location.href);url.search='';if(benefit&&benefit.value!=='all')url.searchParams.set('prejemek',benefit.value);if(social2027||month.value!=='all')url.searchParams.set('mesec',month.value);if(register||!upcoming.checked)url.searchParams.set('prihodnji',upcoming.checked?'1':'0');url.hash=register?'terminski-plan-2027':'koledar-izplacil';try{await navigator.clipboard.writeText(url.href);status.textContent='Povezava do izbora je kopirana.';}catch{status.textContent='Povezava do izbora: '+url.href;}});
-  update();root.dataset.ready='true';setInterval(update,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)update();});
+  update();
+  root.dataset.ready='true';
+  let renderedDay = sloveniaToday();
+  function refreshDay() {
+    const day = sloveniaToday();
+    if (day === renderedDay) return;
+    renderedDay = day;
+    update();
+  }
+  setInterval(refreshDay, 60000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshDay(); });
+  window.addEventListener('pageshow', event => { if (event.persisted) refreshDay(); });
 }
 if(typeof document!=='undefined')document.querySelectorAll('[data-payment-calendar]').forEach(init);

@@ -36,6 +36,18 @@ test('every gardening window references a recorded Slovene source and explicit m
   assert.equal(garden.plants.length,16);
   for(const plant of garden.plants)for(const task of plant.tasks){assert.ok(garden.sources[task.source]);assert.ok(task.months.length);assert.ok(task.months.every(m=>Number.isInteger(m)&&m>=1&&m<=12));assert.ok(task.window.trim().length>0);}
 });
+test('CSD rolls to the next payment date at Ljubljana midnight and keeps today in the register',()=>{
+  const rows=payments.events.filter(e=>e.source_id!=='zpiz');
+  const before=sloveniaToday(new Date('2026-12-28T22:59:59Z'));
+  const today=sloveniaToday(new Date('2026-12-28T23:00:00Z'));
+  assert.equal(nextPayment(rows,'all',before).date,'2026-12-29');
+  assert.equal(nextPayment(rows,'all',today).date,'2026-12-31');
+  assert.equal(nextPayment(rows,'socialna-pomoc-2',today).date,'2027-01-05');
+  assert.equal(nextPayment(rows,'all','2026-12-31').date,'2027-01-05');
+  assert.ok(filterPayments(rows,{today,upcoming:false}).some(e=>e.date===today));
+  assert.ok(filterPayments(rows,{today}).every(e=>e.date>today));
+  assert.equal(nextPayment(payments.events.filter(e=>e.source_id==='zpiz'),'all',today).date,today);
+});
 test('published pensions preserve December 29 rather than estimating the last weekday',()=>{
   const rows=payments.events.filter(e=>e.source_id==='zpiz');assert.equal(rows.length,12);
   assert.equal(rows.at(-1).date,'2026-12-29');

@@ -33,7 +33,10 @@ class PaymentCalendar
   def source = self.class.data.fetch('sources').fetch(source_id)
   def events = self.class.data.fetch('events').select{|event|source_ids.include?(event.fetch('source_id'))}
   def categories = self.class.data.fetch('categories').select{|_,category|source_ids.include?(category.fetch('source_id'))}
-  def next_event = events.find{|event|event.fetch('date')>=@today.iso8601}
+  def next_event
+    first_date = (pension? ? @today : @today.next_day).iso8601
+    events.find { |event| event.fetch('date') >= first_date }
+  end
   def label(event) = event.fetch('label') { categories.fetch(event.fetch('category')).fetch('label') }
   def calendar_path(category=nil) = "/payments/#{category || (pension? ? 'pokojnine':'socialni-transferji')}-#{pension? ? 2026 : OVERVIEW_YEAR}.ics"
   def payload
