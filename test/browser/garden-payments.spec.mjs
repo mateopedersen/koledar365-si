@@ -82,6 +82,12 @@ test('the payment date and all month cells remain readable together on phones an
 test('payment coverage ends honestly and preserves the single January carry-over',async({page})=>{
   await page.clock.setFixedTime(new Date('2027-01-06T12:00:00Z'));await page.goto('/izplacila-pokojnin/');await dismiss(page);
   await expect(page.locator('[data-payment-next-date]')).toContainText('Ni potrjenega');await expect(page.locator('[data-payment-next-date]')).not.toHaveAttribute('datetime',/\d/);
+  await expect(page.locator('[data-payment-upcoming]')).not.toBeChecked();
+  await expect(page.locator('[data-payment-row]:visible')).toHaveCount(12);
+  await page.goto('/izplacila-pokojnin/?prihodnji=1');
+  await expect(page.locator('[data-payment-upcoming]')).toBeChecked();
+  await expect(page.locator('[data-payment-empty]')).toBeVisible();
+  await expect(page.locator('[data-payment-row]:visible')).toHaveCount(0);
   await page.goto('/izplacila-socialnih-transferjev/?mesec=2027-01&prihodnji=0');
   await expect(page.locator('[data-payment-row]:visible')).toHaveCount(12);
   await expect(page.locator('[data-payment-row]:visible').first()).toContainText(/december 2026/i);

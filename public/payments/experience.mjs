@@ -92,7 +92,13 @@ function init(root){
     window.addEventListener('hashchange', fromAnchor);
     if (!requestedMonth) queueMicrotask(fromAnchor);
     register.querySelectorAll('[data-csd-controls], [data-payment-print], [data-payment-event], .csd-export').forEach(el => el.hidden = false);
-  } else if(params.get('prihodnji')==='0')upcoming.checked=false;
+  } else {
+    // Keep the published schedule readable after its final confirmed date.
+    // Explicit filters, including shared selections, still take precedence.
+    const selection = params.get('prihodnji');
+    upcoming.checked = selection === '1' || (selection !== '0' &&
+      filterPayments(data.events, {month: month.value, category: benefit?.value || 'all'}).length > 0);
+  }
   let visible=[];
   function updateNext(today,category){
     const next=nextPayment(data.events,category,today),date=get('[data-payment-next-date]'),countdown=get('[data-payment-next-countdown]'),mini=get('.payment-next-month');
@@ -178,7 +184,7 @@ function init(root){
   root.querySelectorAll('[data-payment-event]').forEach(button=>button.addEventListener('click',()=>{const event=data.events.find(item=>item.id===button.dataset.paymentEvent);download(calendarICS(paymentEvents([event],data.categories,data.sources),'Izplačilo · Koledar365',{stamp:'20261219T000000Z'}),`${event.id}.ics`,'text/calendar;charset=utf-8');status.textContent='Termin je pripravljen za uvoz v koledar.';}));
   get('[data-payment-filtered-ics]').addEventListener('click',()=>{download(calendarICS(paymentEvents(visible,data.categories,data.sources),'Izplačila · Koledar365',{stamp:'20261219T000000Z'}),'izbrana-izplacila.ics','text/calendar;charset=utf-8');status.textContent=`Koledar vsebuje ${visible.length} prikazanih terminov. Uvoz ni samodejna naročnina.`;});
   get('[data-payment-print]').addEventListener('click',()=>window.print());
-  get('[data-payment-share]').addEventListener('click',async()=>{const url=new URL(location.href);url.search='';if(benefit&&benefit.value!=='all')url.searchParams.set('prejemek',benefit.value);if(social2027||month.value!=='all')url.searchParams.set('mesec',month.value);if(register||!upcoming.checked)url.searchParams.set('prihodnji',upcoming.checked?'1':'0');url.hash=register?'terminski-plan-2027':'koledar-izplacil';try{await navigator.clipboard.writeText(url.href);status.textContent='Povezava do izbora je kopirana.';}catch{status.textContent='Povezava do izbora: '+url.href;}});
+  get('[data-payment-share]').addEventListener('click',async()=>{const url=new URL(location.href);url.search='';if(benefit&&benefit.value!=='all')url.searchParams.set('prejemek',benefit.value);if(social2027||month.value!=='all')url.searchParams.set('mesec',month.value);url.searchParams.set('prihodnji',upcoming.checked?'1':'0');url.hash=register?'terminski-plan-2027':'koledar-izplacil';try{await navigator.clipboard.writeText(url.href);status.textContent='Povezava do izbora je kopirana.';}catch{status.textContent='Povezava do izbora: '+url.href;}});
   update();
   root.dataset.ready='true';
   let renderedDay = sloveniaToday();
